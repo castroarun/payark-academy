@@ -7,6 +7,7 @@ import type { CourseSummary } from "@/lib/course-summary";
 import { useCourses } from "@/lib/use-courses";
 import { Icon, ICONS, SiteTopBar, Thumb } from "@/components/site/SiteParts";
 import PracticeCards from "@/components/practice/PracticeCards";
+import ResearchCard from "@/components/research/ResearchCard";
 
 // ─────────────────────────────────────────────────────────────
 // Dashboard: a "continue learning" card for the course you're furthest
@@ -132,6 +133,14 @@ export default function Home({ name }: { name: string }) {
             <Link href="/practice" className="faint" style={{ fontSize: 13 }}>Quiz rounds, mocks and viva drills, scored</Link>
           </div>
           <PracticeCards />
+        </section>
+
+        <section aria-labelledby="research">
+          <div className="section-head">
+            <h2 id="research">Research Lab</h2>
+            <Link href="/research" className="faint" style={{ fontSize: 13 }}>A paper a day for 90 days, with a journal and a chat</Link>
+          </div>
+          <ResearchCard />
         </section>
 
         <section aria-labelledby="my-progress">

@@ -1,8 +1,41 @@
 # TODO — PayArk Academy
 
-Cross-session source of truth for pending work. Last updated: 2026-11-07.
+Cross-session source of truth for pending work. Last updated: 2026-12-04.
 
 ## In progress
+
+### "Research Lab": a paper a day for 90 days (built 2026-12-04)
+- **Why:** Arun wants to learn to read, judge and use research (critical appraisal), one paper a day,
+  with a journal, Q&A and a logged chat per paper.
+- **Done:**
+  - Paper list: 100 papers (84 on Days 2–85, 16 spares), each checked 2026-12-04 against its PubMed
+    record (right paper, not retracted, free full text; citations from NIH iCite). Review copy in Arun's
+    Sheet "Research Lab: 90-day paper list (review)": https://claude.ai/artifact/9cWE4Z4fZvEiuoXM2KChZv
+    Data: `src/data/research/papers.ts` (generated from that list; regenerate, don't hand-edit).
+  - Same evening: added heart health (6), women's health (pregnancy, postpartum, menopause), children &
+    teens, and conditions (knee OA, low back pain, cancer survivors); 12 swapped in, displaced ones to
+    spares, 12 weakest spares dropped, still 100. Day 1 expanded into a full foundations lesson, plus a
+    field guide at `/research/guide` (`src/data/research/guide.ts`): designs with strong/weak signs,
+    10-question scorecard, bias and statistics glossaries, where to check a paper.
+  - Material written for Days 1–3 (`src/data/research/days/`): brief, three-pass reading guide,
+    worked appraisal + key numbers, quiz with a reason for every option. Days 2–3 written from the
+    PMC full text.
+  - Pages: `/research` (today, streak, 90-day map, journal export/import), `/research/day/[day]`
+    (Brief · Read with timers · Journal · Compare · Quiz · Discuss), `/research/papers` (the list as a
+    sortable, filterable table with your own status/trust/quiz columns). Dashboard card + nav link.
+  - A day opens when the one before is complete (journal submitted + quiz, if the day has one).
+    Days without written material can still be read, journalled and discussed.
+  - Chat: `src/app/api/research/chat/route.ts` streams from the Anthropic API with the paper's PMC full
+    text, the brief, the journal and (after submission) the worked appraisal. Gated by a passcode.
+    Needs `ANTHROPIC_API_KEY` and `RESEARCH_CHAT_PASSCODE` in Vercel (optional `RESEARCH_CHAT_MODEL`).
+  - Progress in localStorage `payark-research-v1` (`src/lib/research-progress.ts`), chat included.
+  - Checked: tsc, eslint, dev-server click-through (Day 1 complete → Day 2 opens, Compare unlock,
+    quiz, chat error path with a fake key) at desktop and 390px.
+- **Next:**
+  - [ ] Arun reviews the Sheet (Keep / Swap); lock the list and regenerate `papers.ts`
+  - [ ] Write material for Days 4–14, then a batch every ~2 weeks (update the Sheet's status)
+  - [ ] Add the env vars in Vercel and try a real chat
+  - [ ] Move journal + chat to Supabase once it's set up (cross-device)
 
 ### "Practice" section: INFS CPT exam coach (built 2026-11-09)
 - **Why:** Arun is preparing for the INFS Certified Personal Trainer exam and wanted scored,
