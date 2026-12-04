@@ -1,0 +1,127 @@
+import type { DayMaterial } from "../types";
+
+// Day 2: Murad et al. 2016, "New evidence pyramid" (Evid Based Med). PMID 27339128.
+// Written from the full text (PMC4975798), read 2026-12-04.
+
+export const DAY02: DayMaterial = {
+  day: 2,
+  pmid: "27339128",
+  brief: [
+    {
+      heading: "Why this paper first",
+      body: "Yesterday you met the evidence pyramid. This two-page paper, by evidence-based-medicine researchers at the Mayo Clinic, argues the pyramid is too simple, and shows how the field now thinks about it. It's short and has no statistics to wrestle with, so today is about the ideas you'll use for the next 88 days.",
+    },
+    {
+      heading: "The methods idea",
+      body: "**Study design is a starting point for how much to trust a result, not the answer.** A trial can be rated down (poor blinding, imprecise result) and an observational study rated up (a huge, consistent effect). That's the GRADE approach, which you'll read properly on Day 19.",
+    },
+    {
+      heading: "What to look for",
+      body: "- The two changes the authors make to the pyramid, and the reason for each.\n- Their two examples: one where trials are rated *down*, one where non-randomised evidence is rated *up*.\n- What they say a systematic review *is*, if not the top of the pyramid.\n- This is an opinion piece. Ask: what kind of evidence supports an opinion piece?",
+    },
+  ],
+  passes: {
+    pass1: ["Read the abstract and look at Figure 1 (three pyramids, A to C).", "In one sentence: what are they proposing?"],
+    pass2: ["Read the two \"Rationale for modification\" sections.", "Note each example and its numbers (the relative risk of 0.95 and its interval; the 9% / 19% / 46% mortality figures)."],
+    pass3: ["Read \"Implications and limitations\".", "What could go wrong if a reader took the new pyramid too far?"],
+  },
+  journal: [
+    { id: "pico", label: "What kind of paper is this, and what is it arguing?", hint: "This isn't a study, so PICO doesn't fit. Name the article type and the claim.", kind: "long" },
+    { id: "result", label: "The two modifications, in your words", hint: "One line each, with the reason.", kind: "long" },
+    { id: "flags", label: "Weaknesses or things to watch", hint: "What kind of evidence is an opinion piece? What does the new pyramid not tell you?", kind: "long" },
+    { id: "trust", label: "How far do you trust the argument? (1–5)", kind: "trust" },
+    { id: "change", label: "What this changes for you", hint: "How will you read tomorrow's meta-analysis differently?", kind: "long" },
+    { id: "lesson", label: "One methods lesson", kind: "short" },
+  ],
+  keyNumbers: [
+    { label: "Article type", value: "Perspective / commentary (no new data)" },
+    { label: "Example 1 (rated down)", value: "Meta-analysis of 5 RCTs, glucose control in hospital: RR 0.95 (95% CI 0.72 to 1.25), poor concealment and blinding" },
+    { label: "Example 2 (not top of the pyramid)", value: "Meta-analysis of 112 case series: mortality 9% vs 19% vs 46% by repair type" },
+  ],
+  appraisal: [
+    {
+      heading: "What it is",
+      body: "A perspective article (no new data) from the Mayo Clinic evidence-based practice group, published in *Evidence-Based Medicine* (BMJ). It argues for two changes to the familiar pyramid of study designs.",
+    },
+    {
+      heading: "The argument",
+      body: "- **Change 1: the lines between designs become wavy.** Following GRADE, certainty depends on risk of bias, imprecision, inconsistency, indirectness and publication bias, not on design alone. Their example: five RCTs on intensive glucose control in hospital pooled to RR 0.95 (95% CI 0.72 to 1.25). The interval includes a sizeable benefit *and* a sizeable harm, and most trials had weak allocation concealment and blinding, so the evidence is rated down despite being RCTs. In the other direction, hip replacement for disabling osteoarthritis has never needed an RCT; the effect is so large and consistent that the observational evidence is rated up.\n- **Change 2: systematic reviews come off the top.** A review is a *lens* for viewing other studies, not a design of its own. A meta-analysis of 112 surgical case series (mortality 9% vs 19% vs 46%) is still case-series evidence with heavy confounding; pooling didn't make it trial-grade.",
+    },
+    {
+      heading: "Strengths",
+      body: "- Clear, concrete examples for each point, with numbers.\n- Matches how guideline bodies now work (GRADE is used by WHO, Cochrane and many others).\n- The authors name a cost of their own idea: treating reviews only as a lens may undersell their power to *discover* things single studies can't (for example a rare side effect).",
+    },
+    {
+      heading: "Weaknesses and what to watch",
+      body: "- **It's an opinion piece.** It sits low on any pyramid itself: argument and examples, not data. Its value is in how well the reasoning holds, which here is well.\n- The examples are hand-picked. They show the pyramid *can* mislead; they don't show how often.\n- The new pyramid is less usable as a quick rule. Wavy lines tell you to judge each body of evidence, but not how. You need GRADE (Day 19) to fill that in.\n- Some people read \"design doesn't decide quality\" as \"all designs are equal\". The authors don't say that: randomisation still removes confounding that no observational analysis can fully remove.",
+    },
+    {
+      heading: "What it means for you",
+      body: "From tomorrow, when you read a meta-analysis, judge two things separately: (1) was the *review* done well (search, selection, risk-of-bias assessment), and (2) how good is the *evidence it pooled*? A well-done review of weak studies gives a precise answer you still can't trust much.",
+    },
+    {
+      heading: "Trust rating",
+      body: "**4/5** as an argument. It's well reasoned and matches mainstream practice; it's still one group's perspective, supported by examples rather than a systematic study.",
+    },
+  ],
+  quiz: [
+    {
+      id: "d2q1",
+      q: "What is the first change Murad and colleagues make to the pyramid?",
+      options: [
+        { text: "Put RCTs above systematic reviews.", why: "They don't reorder the designs; they change what the boundaries mean." },
+        { text: "Make the lines between designs wavy, because certainty can be rated up or down within a design.", why: "Right. This reflects GRADE: risk of bias, imprecision, inconsistency and indirectness move evidence up or down." },
+        { text: "Remove observational studies from the pyramid.", why: "No. Observational evidence can even be rated up, as in their hip replacement example." },
+        { text: "Add animal studies above case series.", why: "Not part of their proposal." },
+      ],
+      answer: 1,
+    },
+    {
+      id: "d2q2",
+      q: "A meta-analysis of five RCTs reports RR 0.95 (95% CI 0.72 to 1.25). Why do the authors say this evidence shouldn't rank high?",
+      options: [
+        { text: "Five trials is too few for any meta-analysis.", why: "Five can be plenty if they're good and consistent. The problems here are specific." },
+        { text: "The interval spans both a meaningful benefit and a meaningful harm, and most trials lacked proper concealment and blinding.", why: "Right: imprecision plus risk of bias. Both are GRADE reasons to rate down." },
+        { text: "Relative risks can't be pooled.", why: "They can, and routinely are." },
+        { text: "Because 0.95 is less than 1, the treatment is harmful.", why: "An RR below 1 means a lower rate in the treated group, and anyway the interval crosses 1." },
+      ],
+      answer: 1,
+    },
+    {
+      id: "d2q3",
+      q: "Why do the authors take systematic reviews off the top of the pyramid?",
+      options: [
+        { text: "Reviews are usually biased by their authors.", why: "Not their argument." },
+        { text: "A review is a way of looking at other studies, so its trustworthiness depends on what it pools.", why: "Right. A meta-analysis of case series is still case-series evidence." },
+        { text: "Reviews are out of date by the time they're published.", why: "Sometimes true, but not why they move them." },
+        { text: "Single large trials always beat reviews.", why: "They don't claim this." },
+      ],
+      answer: 1,
+    },
+    {
+      id: "d2q4",
+      q: "Where does this paper itself sit as evidence?",
+      options: [
+        { text: "At the top: it's about the pyramid.", why: "Being about evidence doesn't make it strong evidence." },
+        { text: "Low: it's a perspective piece. Its weight comes from the quality of its reasoning and examples.", why: "Right. Judge an argument by its logic and examples, not by design labels." },
+        { text: "Same as an RCT, because it's peer-reviewed.", why: "Peer review checks quality; it doesn't change the type of evidence." },
+        { text: "It can't be appraised at all.", why: "It can: you just appraise the argument rather than the data." },
+      ],
+      answer: 1,
+    },
+    {
+      id: "d2q5",
+      q: "Hip replacement for disabling arthritis has no RCT against no surgery. According to the paper, how certain is the evidence it works?",
+      options: [
+        { text: "Very low, because there's no RCT.", why: "That's the old pyramid's logic, which the paper argues against." },
+        { text: "It can be rated up, because the effect is large and consistent even in non-randomised studies.", why: "Right. A large, consistent effect is one of GRADE's reasons to rate observational evidence up." },
+        { text: "Unknown until an RCT is done.", why: "The authors say we're already quite certain." },
+        { text: "Moderate, because surgery always works.", why: "No intervention always works; the reason is the size and consistency of the effect." },
+      ],
+      answer: 1,
+    },
+  ],
+  links: [
+    { title: "GRADE (Day 19): Guyatt et al. 2008, BMJ", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2335261/", note: "The framework behind the wavy lines." },
+  ],
+};
