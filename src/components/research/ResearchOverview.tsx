@@ -56,6 +56,7 @@ export default function ResearchOverview() {
             <div className="row wrap">
               <Link className="btn primary" href={dayHref(today)}>{dayRecord(progress, today).startedAt ? "Continue" : "Start"} Day {today} <Icon d={ICONS.arrow} /></Link>
               <Link className="btn" href={`${RESEARCH.basePath}/papers`}>Paper list</Link>
+              <Link className="btn" href={`${RESEARCH.basePath}/guide`}>Field guide</Link>
             </div>
           </div>
           <div className="rl-hero-stats">

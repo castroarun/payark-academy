@@ -12,6 +12,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-04.
     record (right paper, not retracted, free full text; citations from NIH iCite). Review copy in Arun's
     Sheet "Research Lab: 90-day paper list (review)": https://claude.ai/artifact/9cWE4Z4fZvEiuoXM2KChZv
     Data: `src/data/research/papers.ts` (generated from that list; regenerate, don't hand-edit).
+  - Same evening: added heart health (6), women's health (pregnancy, postpartum, menopause), children &
+    teens, and conditions (knee OA, low back pain, cancer survivors); 12 swapped in, displaced ones to
+    spares, 12 weakest spares dropped, still 100. Day 1 expanded into a full foundations lesson, plus a
+    field guide at `/research/guide` (`src/data/research/guide.ts`): designs with strong/weak signs,
+    10-question scorecard, bias and statistics glossaries, where to check a paper.
   - Material written for Days 1–3 (`src/data/research/days/`): brief, three-pass reading guide,
     worked appraisal + key numbers, quiz with a reason for every option. Days 2–3 written from the
     PMC full text.

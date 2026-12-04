@@ -410,6 +410,7 @@ export default function DayView({ day }: { day: number }) {
             <h1>{m?.title ?? (p ? `${p.firstAuthor} ${p.year}` : dayTitle(day))}</h1>
           </div>
           <div className="row" style={{ gap: 8 }}>
+            <Link className="btn small" href={`${RESEARCH.basePath}/guide`}>Field guide</Link>
             {complete && <span className="pill ok">Complete</span>}
             {day > 1 && <Link className="btn small" href={dayHref(day - 1)}>← Day {day - 1}</Link>}
             {day < RESEARCH.totalDays && complete && <Link className="btn small primary" href={dayHref(day + 1)}>Day {day + 1} →</Link>}
@@ -445,7 +446,7 @@ export default function DayView({ day }: { day: number }) {
                 <section className="card pad stack" style={{ gap: 8 }}>
                   <span className="label">Further reading</span>
                   <ul className="rl-list">
-                    {m.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.title}</a>{l.note && <span className="faint"> · {l.note}</span>}</li>)}
+                    {m.links.map((l) => <li key={l.url}><a href={l.url} {...(l.url.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>{l.title}</a>{l.note && <span className="faint"> · {l.note}</span>}</li>)}
                   </ul>
                 </section>
               )}

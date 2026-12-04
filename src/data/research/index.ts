@@ -21,7 +21,7 @@ export const RESEARCH = {
 };
 
 export const PHASES = [
-  { id: "start", days: [1, 1] as const, title: "Start", blurb: "How to read a research paper." },
+  { id: "start", days: [1, 1] as const, title: "Start", blurb: "Foundations: how to read and judge a research paper." },
   { id: "reviews", days: [2, 30] as const, title: "Phase 1 · Reviews", blurb: "Meta-analyses and systematic reviews: the map of each field." },
   { id: "trials", days: [31, 60] as const, title: "Phase 2 · Trials", blurb: "Randomised trials, many of them the ones the reviews pooled." },
   { id: "real", days: [61, 85] as const, title: "Phase 3 · Real world", blurb: "Cohorts, Mendelian randomisation and the traps of observational data." },
