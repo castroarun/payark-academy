@@ -1,9 +1,10 @@
 import { LLM } from "@/data/llm/curriculum";
 import { HEALTHSPAN } from "@/data/healthspan/curriculum";
+import { PODCASTS } from "@/data/podcasts/curriculum";
 import type { Track } from "./types";
 
 /** Every video course played in the shared lesson player, in dashboard order. */
-export const TRACKS = { llm: LLM, healthspan: HEALTHSPAN } satisfies Record<string, Track>;
+export const TRACKS = { llm: LLM, healthspan: HEALTHSPAN, podcasts: PODCASTS } satisfies Record<string, Track>;
 
 export type TrackId = keyof typeof TRACKS;
 
