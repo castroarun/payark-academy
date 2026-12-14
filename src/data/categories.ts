@@ -7,7 +7,7 @@
 
 export const CATEGORIES = [
   { id: "technology", label: "Technology" },
-  { id: "health", label: "Health & fitness" },
+  { id: "health", label: "Health & nutrition" },
   { id: "fintech", label: "Fintech" },
 ] as const;
 

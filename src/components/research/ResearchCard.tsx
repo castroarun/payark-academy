@@ -13,7 +13,6 @@ export default function ResearchCard() {
   const p = paperForDay(today);
   const pct = Math.round((100 * done) / RESEARCH.totalDays);
   return (
-    <div className="courses">
       <Link href={dayHref(today)} className="card prac-card">
         <div className="thumb">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -21,7 +20,7 @@ export default function ResearchCard() {
           <span className="badge">Day {today} / {RESEARCH.totalDays}</span>
         </div>
         <div className="course-body">
-          <span className="label">Research skills · Health &amp; fitness</span>
+          <span className="label">Health &amp; nutrition · Research skills</span>
           <h3>{RESEARCH.title}</h3>
           <p className="muted clamp2" style={{ fontSize: 14 }}>Today: {p ? `${p.firstAuthor} ${p.year}, ${dayTitle(today)}` : dayTitle(today)}</p>
           <p className="mono faint">{done} of {RESEARCH.totalDays} days done · {streak(progress)}-day streak</p>
@@ -32,6 +31,5 @@ export default function ResearchCard() {
           </div>
         </div>
       </Link>
-    </div>
   );
 }

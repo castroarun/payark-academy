@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { CATEGORIES, categoryLabel, type CategoryId } from "@/data/categories";
 import type { CourseSummary } from "@/lib/course-summary";
 import { useCourses } from "@/lib/use-courses";
 import { Icon, ICONS, SiteTopBar, Thumb } from "@/components/site/SiteParts";
 import PracticeCards from "@/components/practice/PracticeCards";
+import Course from "./CourseCard";
 import ResearchCard from "@/components/research/ResearchCard";
 
 // ─────────────────────────────────────────────────────────────
 // Dashboard: a "continue learning" card for the course you're furthest
-// into, every course as a card (filter by category), and a few totals.
+// into, then the courses by section (Payments & technology, Health &
+// nutrition, INFS CPT exam prep), and a few totals.
 // Same look as the course player (styles in src/app/llm/llm.css).
 // Every number shown is worked out from the progress saved in this browser.
 // ─────────────────────────────────────────────────────────────
@@ -46,40 +46,8 @@ function Hero({ c }: { c: CourseSummary }) {
   );
 }
 
-function Course({ c }: { c: CourseSummary }) {
-  return (
-    <Link href={c.started ? c.continueHref : c.overviewHref} className="card course">
-      <Thumb id={c.thumbId} badge={`${c.moduleCount} modules`} />
-      <div className="course-body">
-        <span className="label">{categoryLabel(c.category)}</span>
-        <h3>{c.title}</h3>
-        <p className="muted clamp2" style={{ fontSize: 14 }}>{c.tagline}</p>
-        <p className="mono faint">{c.meta}</p>
-        <div className="row">
-          <div className="bar grow" role="progressbar" aria-valuenow={c.pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${c.title} progress`}>
-            <span style={{ width: `${c.pct}%` }} />
-          </div>
-          <span className="mono faint">{c.pct}%</span>
-        </div>
-        <div className="course-next">
-          <div className="row" style={{ gap: 8 }}>
-            <span className="dot" style={{ background: c.color }} aria-hidden="true" />
-            <span className="grow" style={{ fontWeight: 600 }}>
-              {c.started ? "Next" : "Starts with"}: {c.moduleLine}
-            </span>
-          </div>
-          <p className="faint" style={{ marginTop: 2, paddingLeft: 16 }}>
-            {c.modulesDone} of {c.moduleCount} modules done
-          </p>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
 export default function Home({ name }: { name: string }) {
   const courses = useCourses();
-  const [filter, setFilter] = useState<CategoryId | "all">("all");
 
   // The course you're furthest into; if nothing is started yet, the first course.
   const score = (c: CourseSummary) => c.pct + c.modulePct / 100;
@@ -88,9 +56,8 @@ export default function Home({ name }: { name: string }) {
   const modulesDone = courses.reduce((n, c) => n + c.modulesDone, 0);
   const videos = courses.reduce((n, c) => n + c.videosWatched, 0);
 
-  // Only categories that have a course get a tab.
-  const tabs = CATEGORIES.filter((cat) => courses.some((c) => c.category === cat.id));
-  const shown = filter === "all" ? courses : courses.filter((c) => c.category === filter);
+  const health = courses.filter((c) => c.category === "health");
+  const other = courses.filter((c) => c.category !== "health");
 
   return (
     <>
@@ -105,42 +72,33 @@ export default function Home({ name }: { name: string }) {
 
         <Hero c={hero} />
 
-        <section aria-labelledby="my-courses">
+        <section aria-labelledby="sec-tech">
           <div className="section-head">
-            <h2 id="my-courses">My courses ({courses.length})</h2>
-            <span className="faint" style={{ fontSize: 13 }}>{started} started</span>
-          </div>
-          <div className="filters" role="group" aria-label="Filter by category">
-            <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-              All <span className="faint">{courses.length}</span>
-            </button>
-            {tabs.map((cat) => (
-              <button key={cat.id} type="button" aria-pressed={filter === cat.id} onClick={() => setFilter(cat.id)}>
-                {cat.label} <span className="faint">{courses.filter((c) => c.category === cat.id).length}</span>
-              </button>
-            ))}
+            <h2 id="sec-tech">Payments &amp; technology</h2>
+            <span className="faint" style={{ fontSize: 13 }}>{other.filter((c) => c.started).length} of {other.length} started</span>
           </div>
           <div className="courses">
-            {shown.map((c) => (
-              <Course key={c.id} c={c} />
-            ))}
+            {other.map((c) => <Course key={c.id} c={c} />)}
           </div>
         </section>
 
-        <section aria-labelledby="practice">
+        <section aria-labelledby="sec-health">
           <div className="section-head">
-            <h2 id="practice">Practice</h2>
-            <Link href="/practice" className="faint" style={{ fontSize: 13 }}>Quiz rounds, mocks and viva drills, scored</Link>
+            <h2 id="sec-health">Health &amp; nutrition</h2>
+            <Link href="/health" className="faint" style={{ fontSize: 13 }}>Longevity course, daily podcasts and a paper a day</Link>
+          </div>
+          <div className="courses">
+            {health.map((c) => <Course key={c.id} c={c} />)}
+            <ResearchCard />
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-cpt">
+          <div className="section-head">
+            <h2 id="sec-cpt">INFS CPT exam prep</h2>
+            <Link href="/practice" className="faint" style={{ fontSize: 13 }}>Certified Personal Trainer revision: quiz rounds, mocks and viva drills</Link>
           </div>
           <PracticeCards />
-        </section>
-
-        <section aria-labelledby="research">
-          <div className="section-head">
-            <h2 id="research">Research Lab</h2>
-            <Link href="/research" className="faint" style={{ fontSize: 13 }}>A paper a day for 90 days, with a journal and a chat</Link>
-          </div>
-          <ResearchCard />
         </section>
 
         <section aria-labelledby="my-progress">

@@ -233,7 +233,7 @@ function HomeView({ set, p, allQ, go, startQuiz, startViva }: { set: PracticeSet
       <nav className="crumb" aria-label="Breadcrumb">
         <Link href="/">← All courses</Link>
         <span aria-hidden="true">·</span>
-        <Link href="/practice">Practice</Link>
+        <Link href="/practice">INFS CPT exam prep</Link>
       </nav>
 
       <div className="row wrap" style={{ justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>

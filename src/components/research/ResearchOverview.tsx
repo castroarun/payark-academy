@@ -38,9 +38,9 @@ export default function ResearchOverview() {
     <>
       <SiteTopBar />
       <main className="dash">
-        <nav className="crumb" aria-label="Breadcrumb"><Link href="/">← All courses</Link></nav>
+        <nav className="crumb" aria-label="Breadcrumb"><Link href="/health">← Health &amp; Nutrition</Link></nav>
         <div className="stack" style={{ gap: 6 }}>
-          <span className="label">Health &amp; fitness · Research skills</span>
+          <span className="label">Health &amp; nutrition · Research skills</span>
           <h1>{RESEARCH.title}</h1>
           <p className="muted" style={{ maxWidth: 760 }}>{RESEARCH.tagline}</p>
         </div>

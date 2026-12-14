@@ -23,7 +23,7 @@ function PracticeCard({ set }: { set: PracticeSet }) {
         <span className="badge">{ready}% ready</span>
       </div>
       <div className="course-body">
-        <span className="label">Practice · Health &amp; fitness</span>
+        <span className="label">INFS CPT · Exam prep</span>
         <h3>{set.title}</h3>
         <p className="muted clamp2" style={{ fontSize: 14 }}>{set.tagline}</p>
         <p className="mono faint">{qCount} questions · {set.modules.length} modules · mocks, viva and case-study drills</p>

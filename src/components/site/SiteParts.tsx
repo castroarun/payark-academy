@@ -93,10 +93,8 @@ export function SiteTopBar() {
         <nav className="nav" aria-label="Courses">
           <Link href={OVERVIEW_HREF.payments}>Payments</Link>
           <Link href={OVERVIEW_HREF.llm}>{TRACKS.llm.navLabel}</Link>
-          <Link href={OVERVIEW_HREF.healthspan}>{TRACKS.healthspan.navLabel}</Link>
-          <Link href={OVERVIEW_HREF.podcasts}>{TRACKS.podcasts.navLabel}</Link>
-          <Link href="/practice">Practice</Link>
-          <Link href="/research">Research Lab</Link>
+          <Link href="/health">Health &amp; Nutrition</Link>
+          <Link href="/practice">INFS CPT</Link>
         </nav>
         {!isSupabaseConfigured ? (
           <span className="pill" title="No database yet: progress is saved in this browser">Local preview</span>

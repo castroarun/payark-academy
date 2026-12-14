@@ -14,7 +14,7 @@ import { PLAYER_BASE_PATHS } from "@/data/tracks";
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (PLAYER_BASE_PATHS.some((b) => pathname === b || pathname.startsWith(`${b}/`))) return <>{children}</>;
-  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/research" || pathname.startsWith("/research/")) return <div className="llm">{children}</div>;
+  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/research" || pathname.startsWith("/research/")) return <div className="llm">{children}</div>;
   return (
     <div className="llm legacy">
       <SiteTopBar />
