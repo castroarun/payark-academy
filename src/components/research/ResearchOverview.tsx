@@ -67,6 +67,10 @@ export default function ResearchOverview() {
           </div>
         </section>
 
+        <p className="faint" style={{ fontSize: 13 }}>
+          Each block is one day: the number, the paper&apos;s first author and year, and its topic. <span className="rl-ready" aria-hidden="true" /> = the full brief, worked appraisal and quiz are written. Locked days open as you finish the one before.
+        </p>
+
         {PHASES.map((ph) => (
           <section key={ph.id} aria-labelledby={`ph-${ph.id}`}>
             <div className="section-head">
@@ -85,12 +89,12 @@ export default function ResearchOverview() {
                     <span className={`num${c ? " done" : d === today ? " current" : ""}`}>{c ? "✓" : d}</span>
                     <span className="stack grow" style={{ gap: 2, minWidth: 0 }}>
                       <span className="rl-day-title">{p ? `${p.firstAuthor} ${p.year}` : dayTitle(d)}</span>
-                      <span className="faint rl-day-sub">{p ? p.topic : d === 1 ? "Lesson" : "Your pick"}{p?.teachingCase ? " · teaching case" : ""}{!ready && p ? " · material soon" : ""}{r.journal.trust ? ` · trust ${r.journal.trust}/5` : ""}</span>
+                      <span className="faint rl-day-sub">{r.journal.trust ? `Trust ${r.journal.trust}/5 · ` : ""}{p ? p.topic : d === 1 ? "Foundations lesson" : "Your pick"}{ready && !c && <span className="rl-ready" title="Ready: full brief, worked appraisal and quiz" aria-label="ready" />}</span>
                     </span>
                   </>
                 );
                 return open ? (
-                  <Link key={d} href={dayHref(d)} className="rl-daycard" title={dayTitle(d)}>{inner}</Link>
+                  <Link key={d} href={dayHref(d)} className="rl-daycard" title={`Day ${d}: ${dayTitle(d)}${p?.teachingCase ? " (teaching case)" : ""}`}>{inner}</Link>
                 ) : (
                   <div key={d} className="rl-daycard locked" title={`${dayTitle(d)} (opens after Day ${d - 1})`}>{inner}</div>
                 );

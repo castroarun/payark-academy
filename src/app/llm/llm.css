@@ -595,3 +595,5 @@ html[data-llm-theme="dark"] .llm .prac-warn { color: #fbbf24; }
   .llm .rl-sw { grid-template-columns: 1fr; }
   .llm .rl-terms { grid-template-columns: 1fr; }
 }
+.llm .rl-daycard { position: relative; }
+.llm .rl-ready { display: inline-block; width: 8px; height: 8px; margin: 0 2px 1px 6px; border-radius: 50%; background: #10b981; vertical-align: middle; }
