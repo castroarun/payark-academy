@@ -1,8 +1,25 @@
 # TODO — PayArk Academy
 
-Cross-session source of truth for pending work. Last updated: 2026-12-04.
+Cross-session source of truth for pending work. Last updated: 2026-12-14.
 
 ## In progress
+
+### "Podcast Lab" track (built 2026-12-14)
+- **Why:** Arun's MEGA CHALLENGE (Day 1 = Tue 15 Dec 2026) has "one podcast a day: nutrition, training,
+  mindset" under 01 Up at 5 AM. He asked for the curated list as a course here, like the other tracks.
+- **Done:**
+  - Data: `src/data/podcasts/curriculum.ts` (28 episodes = Days 1–28, phases Week 1–4; each day is one
+    whole episode, no chapters; Takeaways step + self-check; Safety note on the supplement, lab and GLP-1
+    episodes; each day unlocks after the previous one). Pages: `/podcasts`, `/podcasts/[slug]`,
+    `/podcasts/overview`. Registered in tracks, `use-courses.ts`, `course-summary.ts`, top nav.
+  - Mirrors Arun's private YouTube playlist "MEGA CHALLENGE · Podcasts" (same 28 videos, same order).
+  - Shows: Sigma Nutrition Radio, ZOE, Iron Culture, Stronger By Science, Barbell Medicine,
+    The Knowledge Project, Modern Wisdom. Lengths from YouTube search on 2026-12-14.
+  - Checked: tsc, data check (28 unique days/slugs/videos), dev server + screenshots (overview, player,
+    dashboard, 390 px no sideways scroll).
+- **Next:**
+  - [ ] Add Days 29–42 around Day 26 (and every two weeks after), to the playlist and here
+  - [ ] Optional: fetch chapters per episode so long ones split into parts
 
 ### "Research Lab": a paper a day for 90 days (built 2026-12-04)
 - **Why:** Arun wants to learn to read, judge and use research (critical appraisal), one paper a day,

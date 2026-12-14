@@ -36,6 +36,7 @@ export const OVERVIEW_HREF = {
   payments: "/curriculum",
   llm: `${TRACKS.llm.basePath}/overview`,
   healthspan: `${TRACKS.healthspan.basePath}/overview`,
+  podcasts: `${TRACKS.podcasts.basePath}/overview`,
 } as const;
 
 const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -93,6 +94,7 @@ export function SiteTopBar() {
           <Link href={OVERVIEW_HREF.payments}>Payments</Link>
           <Link href={OVERVIEW_HREF.llm}>{TRACKS.llm.navLabel}</Link>
           <Link href={OVERVIEW_HREF.healthspan}>{TRACKS.healthspan.navLabel}</Link>
+          <Link href={OVERVIEW_HREF.podcasts}>{TRACKS.podcasts.navLabel}</Link>
           <Link href="/practice">Practice</Link>
           <Link href="/research">Research Lab</Link>
         </nav>
