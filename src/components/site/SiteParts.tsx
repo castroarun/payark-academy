@@ -96,6 +96,7 @@ export function SiteTopBar() {
           <Link href={OVERVIEW_HREF.healthspan}>{TRACKS.healthspan.navLabel}</Link>
           <Link href={OVERVIEW_HREF.podcasts}>{TRACKS.podcasts.navLabel}</Link>
           <Link href="/practice">Practice</Link>
+          <Link href="/research">Research Lab</Link>
         </nav>
         {!isSupabaseConfigured ? (
           <span className="pill" title="No database yet: progress is saved in this browser">Local preview</span>
