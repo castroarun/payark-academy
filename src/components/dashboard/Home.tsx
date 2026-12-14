@@ -7,6 +7,7 @@ import { Icon, ICONS, SiteTopBar, Thumb } from "@/components/site/SiteParts";
 import PracticeCards from "@/components/practice/PracticeCards";
 import Course from "./CourseCard";
 import ResearchCard from "@/components/research/ResearchCard";
+import BloodworkCard from "@/components/bloodwork/BloodworkCard";
 
 // ─────────────────────────────────────────────────────────────
 // Dashboard: a "continue learning" card for the course you're furthest
@@ -85,11 +86,12 @@ export default function Home({ name }: { name: string }) {
         <section aria-labelledby="sec-health">
           <div className="section-head">
             <h2 id="sec-health">Health &amp; nutrition</h2>
-            <Link href="/health" className="faint" style={{ fontSize: 13 }}>Longevity course, daily podcasts and a paper a day</Link>
+            <Link href="/health" className="faint" style={{ fontSize: 13 }}>Longevity course, daily podcasts, a paper a day and lab reports</Link>
           </div>
           <div className="courses">
             {health.map((c) => <Course key={c.id} c={c} />)}
             <ResearchCard />
+            <BloodworkCard />
           </div>
         </section>
 

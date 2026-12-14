@@ -4,6 +4,47 @@ Cross-session source of truth for pending work. Last updated: 2026-12-14.
 
 ## In progress
 
+### "Bloodwork: read your lab report" (step 1 built 2026-12-14, branch `bloodwork`)
+- **Why:** Arun wants to read Indian lab reports properly: every marker, what it does, symptoms when
+  high/low, and where each cut-off comes from. Agreed plan (chat "Interactive case study practice"):
+  Part 1 "Know your markers" first (units 0–10, ~60 markers), then Part 2 "Case trainer" (40 invented
+  panels, unlocking per unit), porting the Blood Panel Case Trainer artifact
+  (https://claude.ai/artifact/KuBvR78JPUXADfjEW2UN8i, 8 cases, 44 questions, ~90-term glossary).
+- **Done (step 1):**
+  - Data: `src/data/bloodwork/` (types, `sources.ts` with tier tags Guideline / Consensus /
+    Research-based / Lab practice, `unit0.ts` reading a report: 4 skill lessons, `unit1.ts` lipids:
+    8 marker lessons, `glossary.ts` 99 terms ported from the artifact and updated). 12 lessons,
+    48 quick-check questions (mostly select-all-that-apply, a reason on every option, option lengths
+    checked so the right answer isn't the longest).
+  - Numbers follow the **2026 ACC/AHA dyslipidemia guideline** (replaces 2018: ApoB risk enhancer now
+    120, TG risk enhancer 175 non-fasting / 150 fasting, Martin/Hopkins or Sampson preferred over
+    Friedewald, South Asian ancestry a risk enhancer), ESC/EAS 2019 + 2025 update, EAS 2022 Lp(a),
+    LAI 2024, ATP III bands. PubMed IDs checked; LOINC codes checked on NLM's LOINC search.
+  - Pages: `/bloodwork` (overview, units as blocks, score per unit, planned units, chat log .md,
+    backup/import), `/bloodwork/learn/[unit]/[lesson]` (Learn · Quick check · Discuss, Listen button
+    via browser speech), `/bloodwork/glossary`. Widgets: tap-the-report, lipoprotein journey
+    (animated), LDL formula slider (Friedewald vs Sampson/NIH), unit converter.
+  - Chat: shared helper `src/lib/claude-chat.ts` (env, passcode, trimming, Anthropic call, SSE → text);
+    `/api/research/chat` now uses it (same behaviour, re-tested); new `/api/bloodwork/chat` builds the
+    prompt from the server's own lesson data and hides quick-check answers until checked. Same env
+    vars and same browser passcode key as Research Lab.
+  - Progress: localStorage `payark-bloodwork-v1` (`src/lib/bloodwork-progress.ts`); a lesson opens
+    when the one before is checked; "Try again" keeps completion.
+  - Placement: card on the dashboard's Health & nutrition section and on `/health` (+ "What each one
+    is" line), `/bloodwork` in AppChrome. Cover `public/thumbs/bloodwork.jpg` (original, no counts).
+  - Checked: tsc, eslint (only the old PracticeApp error), data check, both chat routes (503/401/400,
+    fake key → 401 message, mocked stream, answers hidden before check), click-through desktop + 390 px
+    + dark mode, no sideways scroll.
+- **Next:**
+  - [ ] Arun tries Units 0–1 and gives feedback
+  - [ ] Units 2–10 (sugar, inflammation, CBC, iron/vitamins, thyroid, liver, kidney, electrolytes,
+        hormones), one or two at a time, each with LOINC codes and sourced cut-offs
+  - [ ] Part 2: port the 8 artifact cases into `src/data/bloodwork/cases.ts` (update ApoB/TG wording
+        to 2026), `/bloodwork/case/[n]`, "Where I went wrong", then the other 32 cases per unit
+  - [ ] "Read my report" (values stay in the browser; chat sends only the typed values, ends with
+        "take this to a doctor")
+  - [ ] Optional: flashcards with spaced repetition, myth-or-fact cards, short narrated videos
+
 ### "Podcast Lab" track (built 2026-12-14)
 - **Why:** Arun's MEGA CHALLENGE (Day 1 = Tue 15 Dec 2026) has "one podcast a day: nutrition, training,
   mindset" under 01 Up at 5 AM. He asked for the curated list as a course here, like the other tracks.
