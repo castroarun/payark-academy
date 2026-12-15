@@ -189,6 +189,7 @@ export const PODCASTS: Track = {
   phases: PODCAST_PHASES,
   modules: podcastModules,
   videos: PODCAST_VIDEOS,
+  notes: true,
 };
 
 export function getPodcastModule(slugOrId: string): TrackModule | undefined {

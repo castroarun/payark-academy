@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import Link from "next/link";
 import { TRACKS, type TrackId } from "@/data/tracks";
+import NotesPanel from "@/components/notes/NotesPanel";
+import { useLocalFlag } from "@/lib/notes";
 import { chaptersBetween, formatMinutes, formatTime } from "@/data/tracks/helpers";
 import type { Track, TrackModule as LlmModule, TrackResource as LlmResource } from "@/data/tracks/types";
 import {
@@ -132,16 +134,21 @@ function Syllabus({
   activeModule,
   activeStepKey,
   onPickStep,
+  onCollapse,
 }: {
   progress: LlmProgress;
   activeModule: LlmModule;
   activeStepKey: string;
   onPickStep: (key: string) => void;
+  onCollapse: () => void;
 }) {
   const track = useTrack();
   const llmModules = track.modules;
   return (
     <nav className="syllabus" aria-label="Syllabus">
+      <div className="syl-head">
+        <button type="button" className="iconbtn" onClick={onCollapse} aria-label="Hide the course menu" title="Hide the course menu">«</button>
+      </div>
       {track.phases.filter((ph) => llmModules.some((m) => m.phase === ph.phase)).map((phase) => (
         <div key={phase.phase}>
           <div className="label syl-phase">{phase.phase}</div>
@@ -409,6 +416,7 @@ function ModuleView({
   const steps = moduleSteps(mod);
   const [pickedKey, setPickedKey] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("lesson");
+  const [sylCollapsed, setSylCollapsed] = useLocalFlag("payark-syllabus-collapsed", false);
 
   const activeIndex = pickedKey
     ? Math.max(0, steps.findIndex((s) => s.key === pickedKey))
@@ -440,8 +448,14 @@ function ModuleView({
   const next = llmModules[idx + 1];
 
   return (
-    <div className="shell">
-      <Syllabus progress={progress} activeModule={mod} activeStepKey={step.key} onPickStep={pickStep} />
+    <div className={`shell${track.notes ? " with-notes" : ""}${sylCollapsed ? " syl-collapsed" : ""}`}>
+      {sylCollapsed ? (
+        <div className="syl-rail">
+          <button type="button" className="iconbtn" onClick={() => setSylCollapsed(false)} aria-label="Show the course menu" title="Show the course menu">»</button>
+        </div>
+      ) : (
+        <Syllabus progress={progress} activeModule={mod} activeStepKey={step.key} onPickStep={pickStep} onCollapse={() => setSylCollapsed(true)} />
+      )}
 
       <main className="main">
         <div className="stack" style={{ gap: 10 }}>
@@ -598,6 +612,18 @@ function ModuleView({
           {next ? <Link className="btn small" href={`${track.basePath}/${next.slug}`}>Module {next.id}: {next.title} →</Link> : <span />}
         </div>
       </main>
+
+      {track.notes && (
+        <aside className="notes-col" aria-label="Notes">
+          <NotesPanel
+            noteKey={`${track.id}:${mod.id}`}
+            meta={{ course: track.title, title: mod.title, href: `${track.basePath}/${mod.slug}` }}
+            hint="Write along as you listen: what you learned, what you'll use, what to look up."
+            videoSync
+            fill
+          />
+        </aside>
+      )}
     </div>
   );
 }

@@ -4,6 +4,26 @@ Cross-session source of truth for pending work. Last updated: 2026-12-14.
 
 ## In progress
 
+### "My notes" on Podcast Lab, Research Lab and Bloodwork (built 2026-12-15)
+- **Why:** Arun wants to write learnings while he watches/reads, with simple formatting.
+- **Done:** `src/components/notes/NotesPanel.tsx` (rich text: typing `1. `, `- `, `[] `, `# `, `## `, `> `
+  becomes a numbered list / bullets / checklist / heading / quote; Enter continues a list, Enter on an empty
+  item ends it; Backspace at the start undoes; Tab / Shift+Tab indent; Ctrl+B/I/U; toolbar; paste as plain
+  text; saves itself). Store `src/lib/notes.ts` (localStorage `payark-notes-v1`, sanitised HTML, Markdown
+  export). `/notes` page: every note, filter by course, search, Download as Markdown, JSON backup / import
+  (merge, newer wins). Placed: Podcast Lab in a sticky column beside the video (`Track.notes`), Research Lab
+  day and Bloodwork lesson under the tabs.
+- Podcast Lab: "Pause the video while I write" tick box (on by default, `payark-notes-autopause`): first
+  keystroke pauses the YouTube player, it plays again 3 s after typing stops (window event `payark-video`,
+  handled in `VideoPart.tsx`; only a pause made by the notes is resumed).
+- All video courses: the left course menu can be collapsed to a thin rail (« / », remembered in
+  `payark-syllabus-collapsed`).
+- Checked: tsc, eslint (only the old PracticeApp error), Playwright typing tests (all shortcuts, nesting,
+  checklist ticks, reload restores, Markdown export), pause/resume events, layouts at 1920 / 1280 / 390 px, dark mode.
+- [ ] Arun to check the real pause/resume on a playing video (headless browser can't play YouTube)
+- [ ] Move notes to the database with the rest of progress
+
+
 ### "Bloodwork: read your lab report" (step 1 built 2026-12-14, branch `bloodwork`)
 - **Why:** Arun wants to read Indian lab reports properly: every marker, what it does, symptoms when
   high/low, and where each cut-off comes from. Agreed plan (chat "Interactive case study practice"):

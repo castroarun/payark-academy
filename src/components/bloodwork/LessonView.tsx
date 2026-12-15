@@ -14,6 +14,7 @@ import ReportAnatomy from "./ReportAnatomy";
 import LipoproteinJourney from "./LipoproteinJourney";
 import LdlFormulas from "./LdlFormulas";
 import UnitConverter from "./UnitConverter";
+import NotesPanel from "@/components/notes/NotesPanel";
 
 // ─────────────────────────────────────────────────────────────
 // One Bloodwork lesson: Learn → Quick check → Discuss.
@@ -209,6 +210,12 @@ export default function LessonView({ lesson: l }: { lesson: Lesson }) {
             />
           )}
         </div>
+
+        <NotesPanel
+          noteKey={`bloodwork:${lessonKey(l)}`}
+          meta={{ course: BLOODWORK.title, title: `Unit ${unit.n} · ${l.title}`, href: lessonHref(l) }}
+          hint="Your notes on this marker: what it means for you, how to remember it, questions for your doctor."
+        />
       </main>
     </>
   );

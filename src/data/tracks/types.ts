@@ -97,4 +97,6 @@ export interface Track {
   phases: PhaseInfo[];
   modules: TrackModule[];
   videos: Record<string, VideoDef>;
+  /** Show a "My notes" box under each module (Podcast Lab) */
+  notes?: boolean;
 }

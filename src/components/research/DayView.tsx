@@ -7,6 +7,7 @@ import type { Paper, QuizQuestion } from "@/data/research/types";
 import { dayRecord, isDayComplete, isDayOpen, useResearchProgress, type ChatMessage, type DayRecord } from "@/lib/research-progress";
 import { Icon, ICONS, SiteTopBar } from "@/components/site/SiteParts";
 import Md from "./Md";
+import NotesPanel from "@/components/notes/NotesPanel";
 
 // ─────────────────────────────────────────────────────────────
 // One day of Research Lab: Brief → Read → Journal → Compare → Quiz → Discuss.
@@ -459,6 +460,12 @@ export default function DayView({ day }: { day: number }) {
           {tab === "quiz" && <QuizTab day={day} rec={rec} update={update} />}
           {tab === "discuss" && <DiscussTab day={day} rec={rec} update={update} />}
         </div>
+
+        <NotesPanel
+          noteKey={`research:${day}`}
+          meta={{ course: RESEARCH.title, title: `Day ${day} · ${m?.title ?? (p ? `${p.firstAuthor} ${p.year}` : dayTitle(day))}`, href: dayHref(day) }}
+          hint="Your own notes on this paper, separate from the journal: what surprised you, ideas, questions to look up."
+        />
       </main>
     </>
   );

@@ -10,12 +10,19 @@ import type { TrackVideoPart as LlmVideoPart } from "@/data/tracks/types";
 // If the API can't load (blocked, offline), it falls back to a plain
 // embed of the same part — the lesson still works, it just can't
 // track position.
+// The notes box can ask the playing video to pause while you write and
+// play again when you stop: it sends a "payark-video" window event with
+// detail "pause" or "resume". Only a pause made that way is resumed.
 // ─────────────────────────────────────────────────────────────
+
+export const VIDEO_EVENT = "payark-video";
 
 interface YTPlayer {
   getCurrentTime(): number;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   playVideo(): void;
+  pauseVideo(): void;
+  getPlayerState(): number;
   destroy(): void;
 }
 
@@ -111,6 +118,30 @@ const VideoPart = forwardRef<VideoPartHandle, VideoPartProps>(function VideoPart
       }
     },
   }), [begin]);
+
+  // Pause / resume requests from the notes box.
+  useEffect(() => {
+    let pausedByNotes = false;
+    const onCmd = (e: Event) => {
+      const p = player.current;
+      const YT = window.YT;
+      if (!p || !YT) return;
+      const cmd = (e as CustomEvent<string>).detail;
+      try {
+        if (cmd === "pause" && p.getPlayerState() === YT.PlayerState.PLAYING) {
+          p.pauseVideo();
+          pausedByNotes = true;
+        } else if (cmd === "resume" && pausedByNotes) {
+          pausedByNotes = false;
+          if (p.getPlayerState() === YT.PlayerState.PAUSED) p.playVideo();
+        }
+      } catch {
+        // Player not ready yet: ignore.
+      }
+    };
+    window.addEventListener(VIDEO_EVENT, onCmd);
+    return () => window.removeEventListener(VIDEO_EVENT, onCmd);
+  }, []);
 
   // Create the API player once the user presses play.
   useEffect(() => {
