@@ -95,7 +95,7 @@ export const UNIT1: Unit = {
         { heading: "Too high", body: "Common causes: genes (familial hypercholesterolaemia gives 190 or more from childhood), saturated fat, an underactive thyroid, kidney or liver disease, some medicines.\n\nSymptoms: **none** until it causes a heart attack or stroke." },
         { heading: "Too low", body: "Low LDL on treatment is the goal, and people born with very low LDL have less heart disease. An unexplained very low LDL can come from an overactive thyroid, poor nutrition or liver disease, and a **calculated** LDL can read falsely low when triglycerides are high (see Test traps)." },
         { heading: "What changes it, and how fast", body: "Saturated-to-unsaturated fat swap, soluble fibre (about 3 g a day of oat β-glucan, or psyllium around 10 g a day), plant sterols (about 2 g a day from fortified foods), weight loss, and medicines (a doctor's decision). Diet together usually gives 10–20%. Changes show in 4–6 weeks." },
-        { heading: "Test traps", body: "- **How was it worked out?** Most Indian labs still use the **Friedewald formula**: LDL = total − HDL − TG ÷ 5. It fails when TG is 400 or more, and it reads too low when LDL is low and TG raised.\n- The **2026 ACC/AHA guideline** now prefers the **Martin/Hopkins** or **Sampson/NIH** formulas, which stay accurate at higher TG (Sampson up to 800 mg/dL), and prefers them over most direct-LDL tests too.\n- Look at the method column: \"Calculated\" usually means Friedewald unless the lab says otherwise. Try the slider below to see where the formulas part ways." },
+        { heading: "Test traps", body: "- **How was it worked out?** Most Indian labs still use the **Friedewald formula**: LDL = total − HDL − TG ÷ 5. It fails when TG is 400 or more, and it reads too low when LDL is low and TG raised.\n- The **2026 ACC/AHA guideline** now prefers the **Martin/Hopkins** or **Sampson/NIH** formulas, which stay accurate at higher TG (Sampson up to 800 mg/dL), and prefers them over most direct-LDL tests too.\n- Look at the method column: \"Calculated\" usually means Friedewald unless the lab says otherwise. Try the slider below to see where the formulas part ways.\n\n**Words in the cut-off table:** your LDL **goal** depends on your overall **risk**, meaning your chance of a heart attack or stroke in the next 10 years. The 2026 guideline estimates it with a calculator called **PREVENT**; 10% or more counts as **high risk**. A **risk enhancer** is a finding that pushes your risk up and can tip a doctor toward treatment: for example, LDL that stays at 160–189, or **South Asian ancestry**, which the guideline lists as one." },
       ],
       cutoffs: [
         { label: "Goal, borderline or intermediate risk", value: "Under 100 mg/dL", source: "acc2026" },
@@ -159,7 +159,7 @@ export const UNIT1: Unit = {
       sections: [
         { heading: "What it does", body: "HDL particles collect spare cholesterol from tissues, including the artery wall, and carry it back to the liver (**reverse cholesterol transport**). They also have anti-inflammatory roles. HDL-C measures how much cholesterol they're carrying, not how well they're working." },
         { heading: "Where it comes from", body: "Made by the liver and the gut, built around a protein called ApoA-I." },
-        { heading: "Too low", body: "Under 40 mg/dL in men, under 50 in women. Common causes: insulin resistance (usually with high triglycerides), belly fat, smoking, inactivity, genes, and **anabolic steroids**, which can push HDL very low.\n\nSymptoms: none. Low HDL is a **marker** that the metabolic picture needs work." },
+        { heading: "Too low", body: "Under 40 mg/dL in men, under 50 in women. Common causes: **insulin resistance** (your cells respond poorly to insulin, so the body has to make more of it; it goes with belly fat and high triglycerides, and can lead to diabetes), belly fat, smoking, inactivity, genes, and **anabolic steroids**, which can push HDL very low.\n\nThese same cut-offs (under 40 for men, under 50 for women) are one of the five parts of **metabolic syndrome**: a cluster of belly fat, high triglycerides, low HDL, high blood pressure and high blood sugar. Having three or more of the five counts as metabolic syndrome.\n\nSymptoms: none. Low HDL is a **marker** that the metabolic picture needs work." },
         { heading: "Too high", body: "Usually fine, often from genes, regular exercise, moderate alcohol or oestrogen. But very high HDL (roughly above 90–100 mg/dL) was linked with *higher* death rates in large Danish cohorts. Very high isn't automatically better." },
         { heading: "What changes it, and how fast", body: "Exercise raises it a little; losing belly fat, quitting smoking and cutting refined carbs help. Medicines that raised HDL (niacin, CETP inhibitors) did **not** reduce heart attacks, which is why HDL isn't a treatment target." },
         { heading: "Test traps", body: "- A high HDL does **not** cancel a high LDL or ApoB. Risk follows the harmful particles.\n- Low HDL with high TG is the signature of insulin resistance; read them together." },
@@ -294,7 +294,7 @@ export const UNIT1: Unit = {
       sections: [
         { heading: "What VLDL cholesterol on your report is", body: "VLDL particles carry triglyceride out of the liver. On almost every Indian report, the VLDL line isn't measured: it's **TG ÷ 5**, the same guess the Friedewald formula uses. So it adds no new information beyond your triglyceride result." },
         { heading: "The ratios", body: "- **Total/HDL ratio** (\"CHOL/HDL\"): total cholesterol divided by HDL.\n- **LDL/HDL ratio**: LDL divided by HDL.\nBoth are older summary scores. Labs often print \"desirable\" ranges for them, but **no current guideline** sets a ratio target." },
-        { heading: "Why ratios can mislead", body: "A ratio hides the actual levels. Total 300 with HDL 75 gives a ratio of 4, which looks fine, but non-HDL is 225: high. Total 150 with HDL 30 gives a ratio of 5, which looks worse, yet non-HDL is only 120. Read the absolute numbers first." },
+        { heading: "Why ratios can mislead", body: "A ratio hides the actual levels. Total 300 with HDL 75 gives a ratio of 4, which looks fine, but non-HDL is 225: far above the 2026 ACC/AHA goal of under 130 for most adults (see the Non-HDL lesson). Total 150 with HDL 30 gives a ratio of 5, which looks worse, yet non-HDL is only 120. Read the absolute numbers first." },
         { heading: "What to use instead", body: "LDL, non-HDL and ApoB for the harmful particles; TG with HDL for the metabolic picture. Some clinicians use the **TG/HDL ratio** as a rough insulin-resistance sign (above about 3.5 in mg/dL), but that's research-based, not a guideline cut-off." },
       ],
       cutoffs: [
@@ -315,7 +315,7 @@ export const UNIT1: Unit = {
         {
           id: "vldl-2", q: "Total 300, HDL 75, ratio 4.0 (printed as 'desirable'). What's the right reading?", multi: true,
           options: [
-            { text: "Non-HDL is 225 mg/dL, which is high", correct: true, why: "300 − 75 = 225, above the 160+ high band." },
+            { text: "Non-HDL is 225 mg/dL, which is high", correct: true, why: "300 − 75 = 225, far above the 2026 goal of under 130 for most adults." },
             { text: "The ratio hides the high absolute level", correct: true, why: "A high HDL makes the ratio look good while the harmful particles are high." },
             { text: "A ratio of 4.0 means overall risk is low", correct: false, why: "No guideline uses the ratio as a target, and here it's misleading." },
             { text: "The high HDL cancels out the high total", correct: false, why: "HDL doesn't cancel LDL or non-HDL." },
@@ -388,7 +388,7 @@ export const UNIT1: Unit = {
           options: [
             { text: "Under 100 mg/dL", correct: false, why: "That's the goal for high risk." },
             { text: "Under 130 mg/dL", correct: true, why: "Borderline and intermediate risk: under 130, matching LDL under 100." },
-            { text: "Under 160 mg/dL", correct: false, why: "Too loose; 160+ is the old 'high' band." },
+            { text: "Under 160 mg/dL", correct: false, why: "Too loose: the 2026 goal at borderline or intermediate risk is under 130." },
             { text: "Under 190 mg/dL", correct: false, why: "190–219 is a risk-enhancer range, not a goal." },
           ],
         },
@@ -486,7 +486,7 @@ export const UNIT1: Unit = {
         { heading: "Where it comes from", body: "Mostly **genes** (the LPA gene): your level is largely set from early childhood and stays roughly the same for life. Levels differ by ancestry. Kidney disease, an underactive thyroid and menopause can raise it somewhat." },
         { heading: "Too high", body: "About 1 in 5 people have Lp(a) above 50 mg/dL. Symptoms: none, but it can explain heart attacks in families with normal cholesterol. A high result means relatives (parents, siblings, children) should be tested too." },
         { heading: "Too low", body: "No known problem." },
-        { heading: "What changes it", body: "Diet and exercise barely move it. PCSK9 inhibitors lower it about 20–30% as a side effect. Drugs aimed at Lp(a) itself are in late-stage trials, but it isn't yet proven that lowering Lp(a) cuts heart attacks. Niacin lowers it a little, without proven benefit. The practical lever is keeping **every other risk** (LDL, ApoB, blood pressure, sugar, smoking) extra low." },
+        { heading: "What changes it", body: "Diet and exercise barely move it. **PCSK9 inhibitors** (injected medicines that lower LDL strongly) lower it about 20–30% as a side effect. Drugs aimed at Lp(a) itself are in late-stage trials, but it isn't yet proven that lowering Lp(a) cuts heart attacks. Niacin lowers it a little, without proven benefit. The practical lever is keeping **every other risk** (LDL, ApoB, blood pressure, sugar, smoking) extra low." },
         { heading: "Test traps", body: "- **Units:** mg/dL weighs particles, nmol/L counts them; there's no exact conversion (roughly nmol/L ≈ mg/dL × 2–2.5). Compare only with cut-offs in the same unit.\n- **Once is enough** for most people. European guidance suggests a repeat after menopause if the first result was borderline." },
       ],
       cutoffs: [

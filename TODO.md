@@ -44,6 +44,14 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   measured rows (TC 212, TG 168, HDL 38) and shows each formula worked out; step 10 and the unit 0 lesson
   spell out NABL and what "scope of accreditation" means. Steps render light markdown (`Md`). Ask Claude
   panel available on every Bloodwork page (see Research Lab entry).
+- **2026-12-15 (Arun: "no idea on ALT, not explained before the quiz"):** checked every quick check against
+  its lesson. Added plain explanations where terms were used but never taught: ALT/AST/GGT (anatomy),
+  fluoride tube + HbA1c (anatomy), ATP III bands vs 2026 ACC/AHA goal (ranges), CAC scan (ranges quiz),
+  EAS Lp(a) grey zone (units), CK, hsCRP/ESR, ferritin, immunoassay (prep), PREVENT / high risk / risk
+  enhancer / South Asian ancestry (LDL), insulin resistance + metabolic syndrome (HDL), PCSK9 inhibitors
+  (Lp(a)). Removed an unsourced "non-HDL 160+ high band" (VLDL lesson + 2 quiz explanations) in favour of
+  the sourced 2026 goal (under 130). Originals kept outside the repo before editing. Rule for new lessons:
+  every term in a quick check must be explained in that lesson or an earlier one.
 - **Done (step 1):**
   - Data: `src/data/bloodwork/` (types, `sources.ts` with tier tags Guideline / Consensus /
     Research-based / Lab practice, `unit0.ts` reading a report: 4 skill lessons, `unit1.ts` lipids:

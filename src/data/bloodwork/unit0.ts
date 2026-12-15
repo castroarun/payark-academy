@@ -24,11 +24,11 @@ export const UNIT0: Unit = {
         },
         {
           heading: "The header",
-          body: "- **Patient details:** name, age, sex. Ranges for many tests depend on age and sex, so a wrong entry here can give you the wrong range.\n- **Sample ID / barcode:** links the tube to you. Quote it if you ever query a result.\n- **Referred by:** the doctor who asked for the test (\"Self\" if you booked it yourself).\n- **Collected, received and reported times:** a long gap between collection and testing can distort some results (glucose falls in a tube left standing; potassium can rise).",
+          body: "- **Patient details:** name, age, sex. Ranges for many tests depend on age and sex, so a wrong entry here can give you the wrong range.\n- **Sample ID / barcode:** links the tube to you. Quote it if you ever query a result.\n- **Referred by:** the doctor who asked for the test (\"Self\" if you booked it yourself).\n- **Collected, received and reported times:** a long gap between collection and testing can distort some results (glucose falls in a tube left standing, unless it was taken in a grey-top **fluoride tube** that stops this; potassium can rise as cells leak). Most other tests, such as **HbA1c** (your average blood sugar over about 3 months) or Lp(a), aren't changed by a few hours' delay.",
         },
         {
           heading: "The result table",
-          body: "- **Test name:** Indian reports often use older names: **S. Cholesterol** (S = serum), **SGPT** for ALT, **SGOT** for AST.\n- **Result:** the number. Bold, starred or red usually means outside the printed range.\n- **Unit:** always read it. The same test can be reported in mg/dL or mmol/L.\n- **Biological reference interval:** the printed range. Lesson 2 explains why it isn't the same as a healthy target.\n- **Method:** how it was measured, e.g. *CHOD-PAP* (enzymatic cholesterol), *GPO-PAP* (triglycerides), *CLIA* or *ECLIA* (immunoassays for hormones and vitamins). The word **Calculated** means the lab worked it out from other results; it wasn't measured.",
+          body: "- **Test name:** Indian reports often use older names: **S. Cholesterol** (S = serum), **SGPT** for ALT, **SGOT** for AST.\n- **Liver enzyme names you'll meet:** **ALT** (alanine aminotransferase; old name **SGPT**) is an enzyme found mainly inside liver cells. When liver cells are stressed or damaged, it leaks into the blood, so a high ALT is the classic liver warning sign. **AST** (aspartate aminotransferase; old name **SGOT**) is similar but also sits in heart and muscle, so hard training can raise it. **GGT** (gamma-glutamyl transferase) is a separate liver enzyme that often rises with alcohol. Same test, two names: always match old and new names before comparing reports.\n- **Result:** the number. Bold, starred or red usually means outside the printed range.\n- **Unit:** always read it. The same test can be reported in mg/dL or mmol/L.\n- **Biological reference interval:** the printed range. Lesson 2 explains why it isn't the same as a healthy target.\n- **Method:** how it was measured, e.g. *CHOD-PAP* (enzymatic cholesterol), *GPO-PAP* (triglycerides), *CLIA* or *ECLIA* (immunoassays for hormones and vitamins). The word **Calculated** means the lab worked it out from other results; it wasn't measured.",
         },
         {
           heading: "The footer",
@@ -104,7 +104,7 @@ export const UNIT0: Unit = {
         },
         {
           heading: "Targets are different",
-          body: "For some tests, especially lipids and blood sugar, the useful line isn't \"what's common\" but \"what's linked to lower risk\". These are **decision limits** or **targets**, set by guidelines from outcome studies. LDL is the clearest case: in many populations the average LDL is above what's healthy, so a population range would call a risky level \"normal\". That's why lipid reports print bands like *Optimal / Near optimal / Borderline high* instead of a reference interval.",
+          body: "For some tests, especially lipids and blood sugar, the useful line isn't \"what's common\" but \"what's linked to lower risk\". These are **decision limits** or **targets**, set by guidelines from outcome studies. LDL is the clearest case: in many populations the average LDL is above what's healthy, so a population range would call a risky level \"normal\". That's why lipid reports print bands like *Optimal / Near optimal / Borderline high* instead of a reference interval.\n\nThose bands mostly come from an older US guideline (**ATP III**), and some labs only flag LDL above 130 or 160. The current **2026 ACC/AHA guideline** (the main US heart guideline) aims lower: LDL under 100 mg/dL for most adults, under 70 at high risk. So a missing flag isn't a verdict: compare your number with the goal for your risk.",
         },
         {
           heading: "Ranges differ between labs",
@@ -146,7 +146,7 @@ export const UNIT0: Unit = {
             { text: "It's above the usual adult target of under 100", correct: true, why: "The 2026 ACC/AHA guideline sets under 100 mg/dL for borderline and intermediate risk, and under 70 for high risk." },
             { text: "The lab may flag only against wider bands", correct: true, why: "Some labs flag only above 130 or 160 (the old ATP III bands). The absence of a flag isn't a verdict." },
             { text: "No flag means it's within a healthy level for you", correct: false, why: "Flags follow the printed range. Your target depends on your overall risk." },
-            { text: "LDL can't be judged without a CAC scan result", correct: false, why: "A CAC scan can refine risk, but LDL is read against guideline targets without one." },
+            { text: "LDL can't be judged without a CAC scan result", correct: false, why: "A CAC (coronary artery calcium) scan is a CT scan that measures calcium in the heart's arteries. It can refine risk, but LDL is read against guideline targets without one." },
           ],
         },
         {
@@ -180,7 +180,7 @@ export const UNIT0: Unit = {
         },
         {
           heading: "Units that can't be converted",
-          body: "**Lp(a)** is the big one. mg/dL weighs the particles; nmol/L counts them. Particle size differs between people, so there's no exact factor. Read it only against cut-offs in the same unit (lesson: Lp(a)).",
+          body: "**Lp(a)** is the big one. mg/dL weighs the particles; nmol/L counts them. Particle size differs between people, so there's no exact factor. Read it only against cut-offs in the same unit (lesson: Lp(a)). For example, in mg/dL the European (EAS) consensus calls under 30 low, over 50 high, and 30–50 a grey zone.",
         },
         {
           heading: "Test codes (LOINC)",
@@ -250,15 +250,15 @@ export const UNIT0: Unit = {
         },
         {
           heading: "Exercise",
-          body: "Hard training breaks down muscle a little, and the blood shows it for **1–3 days**: CK, AST (SGOT), sometimes ALT (SGPT), creatinine and hsCRP can all rise. Book the draw after **48 hours without hard training**.",
+          body: "Hard training breaks down muscle a little, and the blood shows it for **1–3 days**: **CK** (creatine kinase, a muscle enzyme), AST (SGOT), sometimes ALT (SGPT), creatinine and hsCRP can all rise. Book the draw after **48 hours without hard training**.",
         },
         {
           heading: "Illness and injury",
-          body: "Infections and injuries raise hsCRP, ESR and ferritin, and can temporarily *lower* cholesterol. Test when you've been well for about 2 weeks, unless the test is about the illness.",
+          body: "Infections and injuries raise **hsCRP** and **ESR** (two inflammation markers) and **ferritin** (normally a marker of iron stores, but it also rises with inflammation), and can temporarily *lower* cholesterol. Test when you've been well for about 2 weeks, unless the test is about the illness.",
         },
         {
           heading: "Supplements and medicines",
-          body: "- **Biotin** (often in hair, skin and nail products) can distort many immunoassays, including thyroid tests and some hormones, giving falsely high or low results. Labs usually ask you to stop high-dose biotin for a few days first.\n- **Creatine** raises creatinine, a kidney marker, without harming the kidneys. Tell the lab or doctor.\n- Keep taking prescribed medicines unless your doctor says otherwise, and list them on the form.",
+          body: "- **Biotin** (often in hair, skin and nail products) can distort many **immunoassays** (tests that use antibodies to detect a substance), including thyroid tests and some hormones, giving falsely high or low results. Labs usually ask you to stop high-dose biotin for a few days first.\n- **Creatine** raises creatinine, a kidney marker, without harming the kidneys. Tell the lab or doctor.\n- Keep taking prescribed medicines unless your doctor says otherwise, and list them on the form.",
         },
         {
           heading: "How much numbers wobble",
