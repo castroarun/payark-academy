@@ -99,4 +99,11 @@ export interface Track {
   videos: Record<string, VideoDef>;
   /** Show a "My notes" box under each module (Podcast Lab) */
   notes?: boolean;
+  /**
+   * One-off fix to saved progress after the course is restructured (e.g. a
+   * video split into more parts). Applied when the progress is first read.
+   */
+  migrateProgress?: (p: { resources: Record<string, boolean>; watch: Record<string, { pos: number; max: number; ranges?: [number, number][] }>; built: Record<string, boolean>; done: Record<string, boolean> }) => {
+    resources: Record<string, boolean>; watch: Record<string, { pos: number; max: number; ranges?: [number, number][] }>; built: Record<string, boolean>; done: Record<string, boolean>;
+  };
 }

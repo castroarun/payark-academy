@@ -1,5 +1,6 @@
 import type { PhaseInfo, Track, TrackModule, VideoDef } from "@/data/tracks/types";
 import { findModule, videoPartsOf } from "@/data/tracks/helpers";
+import { PODCAST_CHAPTERS, PODCAST_DAYS } from "./schedule";
 
 // ─────────────────────────────────────────────────────────────
 // Podcast Lab: one expert podcast episode a day (built 2026-12-14)
@@ -123,24 +124,45 @@ const EPISODES: Episode[] = [
     doneWhen: "You can explain what creatine does, the usual evidence-based dose, and common myths.", safety: SUPP_NOTE },
 ];
 
-const PHASE_COLOR = ["#0d9488", "#3b82f6", "#f59e0b", "#8b5cf6"];
-export const PODCAST_PHASES: PhaseInfo[] = [
-  { phase: "Week 1", color: PHASE_COLOR[0], blurb: "Days 1–7 · Tue 15 – Mon 21 Dec: habits, protein, coaching, supplements, blood work, progression." },
-  { phase: "Week 2", color: PHASE_COLOR[1], blurb: "Days 8–14 · Tue 22 – Mon 28 Dec: calm under pressure, strength after 40, reading research, waist over weight." },
-  { phase: "Week 3", color: PHASE_COLOR[2], blurb: "Days 15–21 · Tue 29 Dec – Mon 4 Jan: fat loss, focus, the biology of weight, healthy ageing." },
-  { phase: "Week 4", color: PHASE_COLOR[3], blurb: "Days 22–28 · Tue 5 – Mon 11 Jan: bone, gut, new research, protein and fullness, creatine." },
-];
+const PHASE_COLOR = ["#0d9488", "#3b82f6", "#f59e0b", "#8b5cf6", "#ef4444", "#10b981", "#0ea5e9"];
+
+// ── Days: each episode is cut into ~40-minute parts at chapter breaks, and
+// the parts are packed into days of ~37–47 minutes (schedule.ts). A day
+// that finishes an episode early starts the next one, so no day runs short.
+
+const fmt = (sec: number) => {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`;
+};
+const toSec = (t: string) => t.split(":").reduce((a, b) => a * 60 + Number(b), 0);
+
+/** Every cut point per episode → its parts, in order. */
+const PARTS: [number, number][][] = EPISODES.map((_, ei) => {
+  const cuts = new Set<number>();
+  for (const day of PODCAST_DAYS) for (const [e, a, b] of day) if (e === ei) { cuts.add(a); cuts.add(b); }
+  const sorted = [...cuts].sort((x, y) => x - y);
+  return sorted.slice(0, -1).map((a, k) => [a, sorted[k + 1]] as [number, number]);
+});
+
+const chaptersOf = (e: Episode) => PODCAST_CHAPTERS[e.youtubeId]?.chapters ?? [];
+
+/** Title for a part: the chapter it starts in, or its time range for episodes without chapters. */
+function partTitle(e: Episode, a: number, b: number): string {
+  const ch = chaptersOf(e).filter(([t]) => toSec(t) <= a + 5);
+  const here = ch[ch.length - 1];
+  return here && (a === 0 || toSec(here[0]) >= a - 5 || chaptersOf(e).length) ? here[1] : `${fmt(a)} – ${fmt(b)}`;
+}
 
 export const PODCAST_VIDEOS: Record<string, VideoDef> = Object.fromEntries(
-  EPISODES.map((e) => [
+  EPISODES.map((e, ei) => [
     e.key,
     {
       youtubeId: e.youtubeId,
       title: e.title,
       author: e.show,
-      length: e.length,
-      chapters: [],
-      parts: [{ title: e.title, start: "0:00", end: e.length }],
+      length: PODCAST_CHAPTERS[e.youtubeId]?.length ?? e.length,
+      chapters: chaptersOf(e),
+      parts: PARTS[ei].map(([a, b]) => ({ title: partTitle(e, a, b), start: fmt(a), end: fmt(b) })),
     },
   ]),
 );
@@ -150,25 +172,59 @@ const dayLabel = (n: number) =>
   new Date(DAY1.getTime() + (n - 1) * 86400000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
 const slugify = (s: string) =>
-  s.toLowerCase().replace(/[’'"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48).replace(/-$/, "");
+  s.toLowerCase().replace(/[’'"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44).replace(/-$/, "");
 
-export const podcastModules: TrackModule[] = EPISODES.map((e, i) => {
-  const day = i + 1;
-  const short = e.title.replace(/^#\d+:\s*/, "").replace(/^Ep\.? ?\d+\s*[–-]\s*/i, "").split(/ [|–—] /)[0];
+const shortTitle = (e: Episode) =>
+  e.title.replace(/^#\d+:\s*/, "").replace(/^Ep\.? ?\d+\s*[–-]\s*/i, "").split(/ [|–—] /)[0];
+
+const partLabel = (ei: number, n: number) => (PARTS[ei].length > 1 ? ` (part ${n} of ${PARTS[ei].length})` : "");
+
+export const podcastModules: TrackModule[] = PODCAST_DAYS.map((pieces, di) => {
+  const day = di + 1;
+  // The piece that takes most of the day decides the title and topic.
+  const main = pieces.reduce((m, p) => (p[2] - p[1] > m[2] - m[1] ? p : m), pieces[0]);
+  const e = EPISODES[main[0]];
+  const partNo = (ei: number, a: number) => PARTS[ei].findIndex(([x]) => x === a) + 1;
+  const mainPart = partNo(main[0], main[1]);
+  const minutes = Math.round(pieces.reduce((n, p) => n + p[2] - p[1], 0) / 60);
+  const others = pieces.filter((p) => p !== main).map((p) => EPISODES[p[0]]);
+  const isFirstOfEp = (p: [number, number, number]) => p[1] === 0;
+  const endsEp = (p: [number, number, number]) => partNo(p[0], p[1]) === PARTS[p[0]].length;
+
+  const resources = pieces.flatMap((p) => videoPartsOf(PODCAST_VIDEOS, EPISODES[p[0]].key, `pc${p[0] + 1}`, [partNo(p[0], p[1])]));
+  const finishing = pieces.filter(endsEp).map((p) => EPISODES[p[0]]);
+  const starting = pieces.filter(isFirstOfEp).map((p) => EPISODES[p[0]]);
+
+  const goalParts = pieces.map((p) => {
+    const ep = EPISODES[p[0]];
+    const n = partNo(p[0], p[1]);
+    const ch = chaptersOf(ep).filter(([t]) => toSec(t) >= p[1] - 5 && toSec(t) < p[2] - 30).map(([, t]) => t);
+    const head = p[1] === 0 ? ep.goal : `${shortTitle(ep)}, continued${partLabel(p[0], n)}.`;
+    return ch.length ? `${head} Covers: ${ch.slice(0, 6).join(" · ")}${ch.length > 6 ? " …" : ""}.` : head;
+  });
+
   return {
     id: day,
-    slug: `day-${day}-${slugify(short)}`,
-    title: `Day ${day} · ${short}`,
+    slug: `day-${day}-${slugify(shortTitle(e))}${mainPart > 1 ? `-${mainPart}` : ""}`,
+    title: `Day ${day} · ${shortTitle(e)}${partLabel(main[0], mainPart)}${others.length ? ` + ${shortTitle(others[0])}${main[0] < pieces[pieces.length - 1][0] ? " (start)" : " (end)"}` : ""}`,
     phase: `Week ${Math.ceil(day / 7)}`,
     durationWeeks: [1, 1],
-    durationLabel: `${dayLabel(day)} · ${e.topic} · ${e.show}`,
-    goal: e.goal,
-    resources: videoPartsOf(PODCAST_VIDEOS, e.key, `pc${day}`),
-    build: "Write 3 takeaways in your journal, then one thing you'll apply this week (to your training, your meals, or a future client). Long episode? It's fine to finish it across two mornings.",
-    doneWhen: e.doneWhen,
+    durationLabel: `${dayLabel(day)} · ~${minutes} min · ${e.topic} · ${e.show}`,
+    goal: goalParts.join("\n\n"),
+    resources,
+    build: "Write your notes as you go (the notes box beside the video), then 3 takeaways and one thing you'll apply this week.",
+    doneWhen: finishing.length
+      ? finishing.map((f) => f.doneWhen).join(" ")
+      : `You can explain the main idea of today's part of "${shortTitle(e)}" in two sentences.`,
     prerequisites: day > 1 ? [day - 1] : [],
-    hardware: e.safety,
+    hardware: [...new Set([...starting, ...finishing, e].map((x) => x.safety).filter(Boolean))].join(" ") || undefined,
   };
+});
+
+export const PODCAST_PHASES: PhaseInfo[] = Array.from({ length: Math.ceil(podcastModules.length / 7) }, (_, w) => {
+  const first = w * 7 + 1;
+  const last = Math.min(podcastModules.length, first + 6);
+  return { phase: `Week ${w + 1}`, color: PHASE_COLOR[w % PHASE_COLOR.length], blurb: `Days ${first}–${last} · ${dayLabel(first)} – ${dayLabel(last)}` };
 });
 
 export const PODCASTS: Track = {
@@ -176,9 +232,9 @@ export const PODCASTS: Track = {
   title: "Podcast Lab",
   tagline: "One expert podcast a day: nutrition first, then training, then mindset.",
   summary:
-    "A podcast a day for the MEGA CHALLENGE, from evidence-based shows (Sigma Nutrition, ZOE, Iron Culture, Stronger By Science, Barbell Medicine, The Knowledge Project, Modern Wisdom). Days 1–28 are ready; more are added every two weeks. The same episodes are in the YouTube playlist \"MEGA CHALLENGE · Podcasts\".",
-  weeklyHours: "~1 h/day",
-  totalDuration: "90 days (28 ready)",
+    "A podcast a day for the MEGA CHALLENGE, from evidence-based shows (Sigma Nutrition, ZOE, Iron Culture, Stronger By Science, Barbell Medicine, The Knowledge Project, Modern Wisdom). Each day is about 40 minutes: long episodes are split at their chapter breaks across days, and a day that finishes an episode early starts the next one. 28 episodes = Days 1–48 so far; more are added as you go. The full episodes are also in the YouTube playlist \"MEGA CHALLENGE · Podcasts\".",
+  weeklyHours: "~40 min/day",
+  totalDuration: `90 days (${PODCAST_DAYS.length} ready)`,
   color: "#0d9488",
   basePath: "/podcasts",
   storageKey: "payark-podcasts-progress-v1",
@@ -190,6 +246,29 @@ export const PODCASTS: Track = {
   modules: podcastModules,
   videos: PODCAST_VIDEOS,
   notes: true,
+  // 2026-12-15: episodes were split into ~40-minute parts. Before that each
+  // episode was one step with id `pc<n>-p1`; its watch record (resume point and
+  // played stretches, in seconds of the full video) now also seeds the episode's
+  // later parts, so nothing already watched is lost.
+  migrateProgress: (p) => {
+    const MARK = "__split-2026-12-15";
+    if (p.resources[MARK]) return p;
+    const watch: typeof p.watch = { ...p.watch };
+    const resources: Record<string, boolean> = { ...p.resources, [MARK]: true };
+    for (const m of podcastModules) {
+      for (const r of m.resources) {
+        const v = r.video;
+        if (!v) continue;
+        const old = p.watch[`pc${r.id.match(/^pc(\d+)-/)?.[1]}-p1`];
+        if (!old) continue;
+        if (!watch[r.id]) watch[r.id] = old;
+        // Already played 90% of this new part? Tick it off.
+        const played = (old.ranges ?? [[v.start, old.max]]).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, v.end) - Math.max(a, v.start)), 0);
+        if (played / (v.end - v.start) >= 0.9) resources[r.id] = true;
+      }
+    }
+    return { ...p, watch, resources };
+  },
 };
 
 export function getPodcastModule(slugOrId: string): TrackModule | undefined {

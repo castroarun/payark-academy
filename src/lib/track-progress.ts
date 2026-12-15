@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import type { TrackModule, TrackResource } from "@/data/tracks/types";
+import { TRACK_LIST } from "@/data/tracks";
 
 // ─────────────────────────────────────────────────────────────
 // Course progress — stored in this browser (localStorage) until a
@@ -88,6 +89,14 @@ function read(key: string): TrackProgress {
     };
   } catch {
     cache = { ...EMPTY };
+  }
+  const migrate = TRACK_LIST.find((t) => t.storageKey === key)?.migrateProgress;
+  if (migrate) {
+    const next = migrate(cache);
+    if (next !== cache) {
+      cache = next;
+      try { localStorage.setItem(key, JSON.stringify(cache)); } catch { /* kept in memory */ }
+    }
   }
   st.cache = cache;
   return cache;
