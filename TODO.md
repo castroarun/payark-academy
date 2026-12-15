@@ -96,6 +96,13 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - **Why:** Arun wants to learn to read, judge and use research (critical appraisal), one paper a day,
   with a journal, Q&A and a logged chat per paper.
 - **Done:**
+  - 2026-12-15, Arun's feedback after Day 1 ("explanations aren't clear", "right answers are guessable"):
+    - Day 1 brief rewritten as a beginner lesson: one made-up example study (protein shake) carried
+      through every term, plain meaning + example for each word (abstract, p-value, CI, spin, NNT…),
+      short Q&As. Same 10 sections; the field guide (`guide.ts`) is still the old, denser wording.
+    - Quizzes Days 1–3: options rewritten so the right one isn't the longest or most careful (all four
+      ~same length and tone, wrong ones are real misconceptions); every explanation now walks through
+      the reasoning. Question ids and answer indexes unchanged, so saved progress scores the same.
   - Paper list: 100 papers (84 on Days 2–85, 16 spares), each checked 2026-12-04 against its PubMed
     record (right paper, not retracted, free full text; citations from NIH iCite). Review copy in Arun's
     Sheet "Research Lab: 90-day paper list (review)": https://claude.ai/artifact/9cWE4Z4fZvEiuoXM2KChZv
