@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Md from "@/components/research/Md";
 
 // ─────────────────────────────────────────────────────────────
 // "Tap the report": an invented lipid report laid out like a typical
@@ -18,8 +19,8 @@ const SPOTS = [
   { n: 6, title: "Unit", text: "mg/dL here. The same test in mmol/L gives a very different number." },
   { n: 7, title: "Biological reference interval", text: "The printed range. For lipids these are decision bands from guidelines; for most tests they're the middle 95% of healthy people." },
   { n: 8, title: "Method", text: "CHOD-PAP and GPO-PAP are enzymatic methods for cholesterol and triglycerides. 'Calculated' means a formula, not a measurement." },
-  { n: 9, title: "Calculated lines", text: "LDL, VLDL, the ratio and non-HDL are all worked out from the three measured numbers. VLDL here is just TG ÷ 5." },
-  { n: 10, title: "Accreditation note", text: "NABL accreditation is test by test. Starred tests are outside this lab's accredited scope." },
+  { n: 9, title: "Calculated lines", text: "Only the first three rows are **measured** in your blood: total cholesterol **212**, triglycerides (TG) **168** and HDL **38**. The other four are worked out from those three:\n- **VLDL** = TG ÷ 5 = 168 ÷ 5 = 33.6, shown as **34**\n- **LDL** (Friedewald) = total − HDL − VLDL = 212 − 38 − 33.6 = 140.4, shown as **140**\n- **Non-HDL** = total − HDL = 212 − 38 = **174**\n- **Chol/HDL ratio** = total ÷ HDL = 212 ÷ 38 = 5.58, shown as **5.6**\n\nSo an error in any measured number carries into all four. That's why the Method column says \"Calculated\" for them." },
+  { n: 10, title: "Accreditation note", text: "**NABL** = National Accreditation Board for Testing and Calibration Laboratories: India's body that checks whether a lab tests properly. Medical labs are assessed against the international standard **ISO 15189** (quality and competence of medical labs).\n\nIt approves labs **test by test**: inspectors check each test's method, machine, staff and quality checks. The tests that pass make up the lab's **scope of accreditation**, listed on the NABL website.\n\nHere the NABL logo is at the top, but the starred tests (VLDL, non-HDL, ratio) are **outside** the scope. So check that the test you care about is in scope, not just that the logo is there." },
   { n: 11, title: "Signature", text: "A pathologist or biochemist signs the final report. Unsigned means draft." },
 ];
 
@@ -91,7 +92,7 @@ export default function ReportAnatomy() {
         <aside className="bw-anat-note" aria-live="polite">
           <span className="label">Part {s.n} of {SPOTS.length}</span>
           <b style={{ fontSize: 16 }}>{s.title}</b>
-          <p style={{ fontSize: 14 }}>{s.text}</p>
+          <div style={{ fontSize: 14 }}><Md text={s.text} /></div>
           <div className="row" style={{ gap: 8 }}>
             <button type="button" className="btn small" onClick={() => setOn(on > 1 ? on - 1 : SPOTS.length)}>← Prev</button>
             <button type="button" className="btn small" onClick={() => setOn(on < SPOTS.length ? on + 1 : 1)}>Next →</button>

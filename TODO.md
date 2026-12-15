@@ -40,6 +40,10 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   Part 1 "Know your markers" first (units 0–10, ~60 markers), then Part 2 "Case trainer" (40 invented
   panels, unlocking per unit), porting the Blood Panel Case Trainer artifact
   (https://claude.ai/artifact/KuBvR78JPUXADfjEW2UN8i, 8 cases, 44 questions, ~90-term glossary).
+- **2026-12-15 (Arun's questions on the report walkthrough):** step 9 "Calculated lines" now names the three
+  measured rows (TC 212, TG 168, HDL 38) and shows each formula worked out; step 10 and the unit 0 lesson
+  spell out NABL and what "scope of accreditation" means. Steps render light markdown (`Md`). Ask Claude
+  panel available on every Bloodwork page (see Research Lab entry).
 - **Done (step 1):**
   - Data: `src/data/bloodwork/` (types, `sources.ts` with tier tags Guideline / Consensus /
     Research-based / Lab practice, `unit0.ts` reading a report: 4 skill lessons, `unit1.ts` lipids:
@@ -103,6 +107,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
     - Quizzes Days 1–3: options rewritten so the right one isn't the longest or most careful (all four
       ~same length and tone, wrong ones are real misconceptions); every explanation now walks through
       the reasoning. Question ids and answer indexes unchanged, so saved progress scores the same.
+    - **Ask Claude on every page** of Research Lab and Bloodwork (Arun: "discuss should be on all pages,
+      not only the last one"): floating button → side panel (full screen on phone). Sends the page's
+      visible text (`<main>`, read at send time) + any highlighted words to `/api/ask`; one saved thread
+      per page path in localStorage `payark-ask-v1`. Same passcode/env as Discuss. Discuss tabs unchanged.
+      Files: `src/components/ask/AskClaude.tsx`, `src/app/api/ask/route.ts`, mounted in `AppChrome.tsx`.
   - Paper list: 100 papers (84 on Days 2–85, 16 spares), each checked 2026-12-04 against its PubMed
     record (right paper, not retracted, free full text; citations from NIH iCite). Review copy in Arun's
     Sheet "Research Lab: 90-day paper list (review)": https://claude.ai/artifact/9cWE4Z4fZvEiuoXM2KChZv

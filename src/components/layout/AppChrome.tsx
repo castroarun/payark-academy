@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { SiteTopBar } from "@/components/site/SiteParts";
 import { PLAYER_BASE_PATHS } from "@/data/tracks";
+import AskClaude from "@/components/ask/AskClaude";
 
 /**
  * Every page gets the shared look (.llm, styles in src/app/llm/llm.css).
@@ -14,6 +15,9 @@ import { PLAYER_BASE_PATHS } from "@/data/tracks";
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (PLAYER_BASE_PATHS.some((b) => pathname === b || pathname.startsWith(`${b}/`))) return <>{children}</>;
+  // Research Lab and Bloodwork: "Ask Claude" on every page.
+  const ask = pathname === "/research" || pathname.startsWith("/research/") ? "research" : pathname === "/bloodwork" || pathname.startsWith("/bloodwork/") ? "bloodwork" : null;
+  if (ask) return <div className="llm">{children}<AskClaude course={ask} /></div>;
   if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/notes" || pathname === "/bloodwork" || pathname.startsWith("/bloodwork/")) return <div className="llm">{children}</div>;
   return (
     <div className="llm legacy">

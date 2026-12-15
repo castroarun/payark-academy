@@ -80,7 +80,9 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - **Progress is browser-only** (localStorage, one key per course). Never rename a storage key or a
   step/module id without a migration (`Track.migrateProgress` exists for video courses), or Arun loses
   his progress and notes. Database (Supabase or Neon) is still undecided; see `TODO.md`.
-- **Chat routes** (`/api/research/chat`, `/api/bloodwork/chat`) need `ANTHROPIC_API_KEY` and
+- **Ask Claude** floats on every Research Lab and Bloodwork page (`src/components/ask/AskClaude.tsx` →
+  `/api/ask`, page text as context, one thread per page in `payark-ask-v1`). Keep it when adding pages.
+- **Chat routes** (`/api/research/chat`, `/api/bloodwork/chat`, `/api/ask`) need `ANTHROPIC_API_KEY` and
   `RESEARCH_CHAT_PASSCODE` in Vercel (optional `RESEARCH_CHAT_MODEL`); shared helper `src/lib/claude-chat.ts`.
 - **YouTube in his browser:** if you open videos in his Chrome (e.g. to edit the playlist), mute and
   pause each one as soon as the page opens. He asked for this.

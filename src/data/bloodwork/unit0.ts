@@ -32,7 +32,7 @@ export const UNIT0: Unit = {
         },
         {
           heading: "The footer",
-          body: "- **Sample type:** serum, plasma (EDTA, fluoride) or whole blood.\n- **Fasting status:** some labs print \"Fasting\" or \"Random\". It matters for triglycerides, glucose and insulin.\n- **Interpretation notes:** the lab's own comments, e.g. \"LDL not calculated as TG > 400\".\n- **Accreditation:** the NABL logo means the lab is accredited to ISO 15189 for the tests in its scope. Reports often mark tests *outside* the scope with an asterisk or a note. Check that line.\n- **Signatures:** a pathologist (MD/DNB) or biochemist signs off. An unsigned report is a draft.",
+          body: "- **Sample type:** serum, plasma (EDTA, fluoride) or whole blood.\n- **Fasting status:** some labs print \"Fasting\" or \"Random\". It matters for triglycerides, glucose and insulin.\n- **Interpretation notes:** the lab's own comments, e.g. \"LDL not calculated as TG > 400\".\n- **Accreditation:** NABL (National Accreditation Board for Testing and Calibration Laboratories) is India's body that checks labs. Its logo means the lab is accredited to ISO 15189 for the tests in its scope. Reports often mark tests *outside* the scope with an asterisk or a note. Check that line.\n- **Signatures:** a pathologist (MD/DNB) or biochemist signs off. An unsigned report is a draft.",
         },
       ],
       cutoffs: [

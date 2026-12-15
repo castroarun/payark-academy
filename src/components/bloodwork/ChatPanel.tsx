@@ -16,14 +16,17 @@ import Md from "@/components/research/Md";
 
 const PASSCODE_KEY = "payark-research-chat-pass";
 
-export default function ChatPanel({ endpoint, payload, chat, onChat, starters, intro }: {
+export default function ChatPanel({ endpoint, payload, chat, onChat, starters, intro, draft, placeholder }: {
   endpoint: string;
-  /** Extra JSON sent with every message (which lesson, picks, checked) */
-  payload: Record<string, unknown>;
+  /** Extra JSON sent with every message (which lesson, picks, checked), or a function read at send time */
+  payload: Record<string, unknown> | (() => Record<string, unknown>);
   chat: ChatMessage[];
   onChat: (fn: (c: ChatMessage[]) => ChatMessage[]) => void;
   starters: string[];
   intro: string;
+  /** Text to put in the box (e.g. the words he highlighted); a new `n` puts it in again */
+  draft?: { text: string; n: number };
+  placeholder?: string;
 }) {
   const [pass, setPass] = useState("");
   const [passInput, setPassInput] = useState("");
@@ -37,6 +40,7 @@ export default function ChatPanel({ endpoint, payload, chat, onChat, starters, i
     try { setPass(localStorage.getItem(PASSCODE_KEY) ?? ""); } catch { /* storage blocked */ }
   }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [chat.length, streaming]);
+  useEffect(() => { if (draft?.text) setInput(draft.text); }, [draft?.text, draft?.n]);
 
   const savePass = () => {
     try { localStorage.setItem(PASSCODE_KEY, passInput); } catch { /* storage blocked */ }
@@ -58,7 +62,7 @@ export default function ChatPanel({ endpoint, payload, chat, onChat, starters, i
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...payload, passcode: pass, messages: history.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ ...(typeof payload === "function" ? payload() : payload), passcode: pass, messages: history.map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) {
         const msg = await res.text();
@@ -128,7 +132,7 @@ export default function ChatPanel({ endpoint, payload, chat, onChat, starters, i
         <textarea
           className="rl-input grow"
           rows={2}
-          placeholder="Ask anything about this lesson…  (Enter to send, Shift+Enter for a new line)"
+          placeholder={placeholder ?? "Ask anything about this lesson…  (Enter to send, Shift+Enter for a new line)"}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
