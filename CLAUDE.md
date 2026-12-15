@@ -1,0 +1,94 @@
+# PayArk Academy: context for every Claude session
+
+Read this first, then `TODO.md` (the detailed, dated log of what each course has, what was checked and
+what is still open). Keep both up to date when you change something: a decision or a finished piece of
+work goes into `TODO.md` under its course, and anything that changes the big picture goes here.
+
+## Who it's for
+
+Arun Castro (@arun_castro), Chennai, India (IST, UTC+05:30). PayArk Academy is his private learning app.
+It started as a payments-architecture course and is now mostly his health, fitness and coaching study,
+built around his **MEGA CHALLENGE**: 90 days, Day 1 = Tue 15 Dec 2026, Day 45 = Thu 28 Jan 2027,
+Day 90 = Sun 14 Mar 2027. Under "01 Up at 5 AM" his plan says he will, every morning:
+
+- study and prep for the INFS CPT certificate and the Advanced Nutrition course → **Practice** (`/practice`)
+- listen to one podcast a day (nutrition first, then training, then mindset) → **Podcast Lab** (`/podcasts`)
+- study one health research paper a day for 90 days → **Research Lab** (`/research`)
+- learn complete blood work, case by case → **Bloodwork** (`/bloodwork`, replacing the Blood Panel Case
+  Trainer artifact https://claude.ai/artifact/KuBvR78JPUXADfjEW2UN8i)
+- later: human anatomy & physiology (not built yet; podcasts and resources to be curated)
+
+The challenge itself (plan PDF, posters, daily Excel tracker, launch video) lives in his claude.ai project
+"90 days Mega Challenge", not in this repo.
+
+## Courses in the app
+
+| Course | Route | Data | Progress (localStorage) |
+|---|---|---|---|
+| Payments (PAKF…PAKA, 44 modules; only M01 written) | `/curriculum`, `/module/[id]` | `src/data/curriculum.ts`, `src/content/` | Supabase-ready, preview mode |
+| Build an LLM from Scratch | `/llm` | `src/data/llm/` | `payark-llm-progress-v1` |
+| Longevity & Healthspan | `/healthspan` | `src/data/healthspan/` | `payark-healthspan-progress-v1` |
+| Podcast Lab | `/podcasts` | `src/data/podcasts/` | `payark-podcasts-progress-v1` |
+| Research Lab | `/research` | `src/data/research/` | `payark-research-v1` |
+| Bloodwork: read your lab report | `/bloodwork` | `src/data/bloodwork/` | `payark-bloodwork-v1` |
+| Practice: INFS CPT exam coach | `/practice` | `src/data/practice/` | `payark-practice-cpt-v1` |
+| My notes (all courses) | `/notes` | `src/lib/notes.ts` | `payark-notes-v1` |
+
+Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under "Health & nutrition";
+`/health` lists them.
+
+### Research Lab, in Arun's words (agreed brief)
+
+1. Goal: learn to read, judge and use health research, one paper a day for 90 days.
+2. Day 1 is a foundations lesson: parts of a paper, reading in three passes, PICO, every study design
+   (systematic review, meta-analysis, RCT, cohort…), a 10-question "strong or weak?" scorecard, bias and
+   the key statistics.
+3. Days 2–30 reviews (meta-analyses, systematic reviews) → Days 31–60 randomised trials (often the ones
+   those reviews pooled) → Days 61–85 real-world cohort/observational studies and their traps
+   (confounding, healthy-user bias) → Days 86–90 capstone: he picks five papers and appraises them alone.
+4. Topics: strength training, nutrition, supplements and multivitamins, blood markers, heart health,
+   sleep, longevity, pregnancy, postpartum, menopause, children and teens, and conditions (knee pain,
+   back pain, cancer).
+5. List: 100 papers (84 scheduled + 16 spares), each checked on PubMed as genuine, not retracted, free to
+   read. Review copy in his Sheet https://claude.ai/artifact/9cWE4Z4fZvEiuoXM2KChZv (Keep / Swap).
+   `src/data/research/papers.ts` is generated from it: regenerate, don't hand-edit.
+6. Each day: short brief → read in three timed passes → journal (PICO, results, red flags, trust 1–5) →
+   compare with the worked appraisal → short quiz → discuss with Claude in the app.
+7. The next day opens when the current one is finished. A field guide stays open as reference.
+8. Status: material written for Days 1–3; later days are written in batches of about two weeks.
+   His open action item: review the 100-paper list and finalise it.
+
+### Podcast Lab, key decisions
+
+- Mirrors his private YouTube playlist **"MEGA CHALLENGE · Podcasts"** (same videos, same order).
+- Max ~45 minutes a day (his rule, 15 Dec): episodes are cut at YouTube chapter breaks into days of
+  ~37–47 min; a short ending is followed by the start of the next episode. 28 episodes = 48 days
+  (to Sun 31 Jan 2027). Planner: `scripts/podcasts/dp.py` + `ch.json` → `src/data/podcasts/schedule.ts`.
+  When adding episodes, keep earlier days unchanged.
+- A reminder in his claude.ai chat fires Wed 27 Jan 2027 to add Days 49+.
+- Notes sit beside the video with "pause the video while I write" (resumes 3 s after typing stops); the
+  course menu collapses to a rail.
+
+## How to work here
+
+- **Stack:** Next.js 16 (App Router), TypeScript, Tailwind v4, shared look in `src/app/llm/llm.css`.
+  Video courses share `src/components/track/Player.tsx`; a course is a `Track` (`src/data/tracks/`).
+- **Deploy:** push to `main` → Vercel auto-deploys https://payark-academy.vercel.app (no login, preview
+  mode). Bigger features may go on a branch + PR first (Research Lab and Bloodwork did).
+- **Before pushing:** `npx tsc --noEmit`, `npx eslint` (one old error in `PracticeApp.tsx` is known),
+  `npm run build`, and click through on `npm run dev` at desktop and 390 px. Update `TODO.md`.
+- **Progress is browser-only** (localStorage, one key per course). Never rename a storage key or a
+  step/module id without a migration (`Track.migrateProgress` exists for video courses), or Arun loses
+  his progress and notes. Database (Supabase or Neon) is still undecided; see `TODO.md`.
+- **Chat routes** (`/api/research/chat`, `/api/bloodwork/chat`) need `ANTHROPIC_API_KEY` and
+  `RESEARCH_CHAT_PASSCODE` in Vercel (optional `RESEARCH_CHAT_MODEL`); shared helper `src/lib/claude-chat.ts`.
+- **YouTube in his browser:** if you open videos in his Chrome (e.g. to edit the playlist), mute and
+  pause each one as soon as the page opens. He asked for this.
+
+## Content rules (from Arun)
+
+- Never invent stats, studies, numbers or results. Every health claim needs a real, checked source
+  (PubMed ID, guideline name and year); say so when something is unsourced.
+- Health, lab, drug and supplement content carries a short "check with your doctor" note.
+- Write plainly: short sentences, everyday words. He reads on desktop and phone.
+- Keep a copy of the original before changing a file he made, and never lose saved progress or notes.

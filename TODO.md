@@ -1,6 +1,6 @@
 # TODO — PayArk Academy
 
-Cross-session source of truth for pending work. Last updated: 2026-12-14.
+Cross-session source of truth for pending work. Last updated: 2026-12-15. Start with `CLAUDE.md` for the big picture.
 
 ## In progress
 
@@ -12,7 +12,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-14.
 - Saved progress migrated once (`Track.migrateProgress`, marker `__split-2026-12-15` in resources): the old
   whole-episode watch record `pc<n>-p1` seeds the later parts (resume point kept; Arun had watched Day 1 to
   47:21, so Day 1 = 0–44:36 is ticked and Day 2 resumes at 47:21). Notes keep their keys (`podcasts:<day>`).
-- [ ] Days 49+: add episodes to EPISODES and ch.json, re-run the planner (keep earlier days unchanged)
+- [ ] Days 49+: add episodes to EPISODES and ch.json, re-run the planner (keep earlier days unchanged) — reminder set in Arun's claude.ai chat for Wed 27 Jan 2027
 
 ### "My notes" on Podcast Lab, Research Lab and Bloodwork (built 2026-12-15)
 - **Why:** Arun wants to write learnings while he watches/reads, with simple formatting.
@@ -89,7 +89,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-14.
   - Checked: tsc, data check (28 unique days/slugs/videos), dev server + screenshots (overview, player,
     dashboard, 390 px no sideways scroll).
 - **Next:**
-  - [ ] Add Days 29–42 around Day 26 (and every two weeks after), to the playlist and here
+  - [x] "Add Days 29–42" superseded: 28 episodes now make 48 days (see "~40-minute days" above)
   - [ ] Optional: fetch chapters per episode so long ones split into parts
 
 ### "Research Lab": a paper a day for 90 days (built 2026-12-04)
