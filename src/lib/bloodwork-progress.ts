@@ -12,7 +12,15 @@ import type { Lesson } from "@/data/bloodwork/types";
 // Move to the database once it's set up (see TODO.md).
 // ─────────────────────────────────────────────────────────────
 
-export interface ChatMessage { role: "user" | "assistant"; content: string; ts: number }
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+  ts: number;
+  /** Ask Claude extras (all optional, so older saved chats still load): marked important, own note, highlighted bits */
+  star?: boolean;
+  note?: string;
+  marks?: string[];
+}
 
 export interface LessonRecord {
   /** Question id → picked option indexes (original order, not shuffled) */

@@ -235,3 +235,23 @@ export function download(name: string, text: string, type = "text/markdown") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+// ── Adding to a note from elsewhere (Ask Claude: "To My notes") ──
+
+export const NOTES_APPEND_EVENT = "payark-notes-append";
+export interface NotesAppendDetail { key: string; html: string; handled: boolean }
+
+/**
+ * Add HTML to the end of a note. If that note's editor is open on the page, it
+ * takes the text itself (so nothing typed there is overwritten); otherwise the
+ * stored note is updated directly.
+ */
+export function appendToNote(key: string, html: string, meta: Pick<NoteRecord, "course" | "title" | "href">) {
+  const detail: NotesAppendDetail = { key, html, handled: false };
+  window.dispatchEvent(new CustomEvent(NOTES_APPEND_EVENT, { detail }));
+  if (detail.handled) return;
+  const s = read();
+  const prev = s.notes[key];
+  const next = (prev?.html ?? "") + sanitizeNoteHtml(html);
+  write({ ...s, notes: { ...s.notes, [key]: { ...(prev ?? meta), html: next, createdAt: prev?.createdAt ?? Date.now(), updatedAt: Date.now() } } });
+}

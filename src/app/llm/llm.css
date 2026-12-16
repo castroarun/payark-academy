@@ -805,3 +805,18 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
   .llm .ask-fab { right: 14px; bottom: 14px; padding: 10px 15px; font-size: 14px; }
   .llm .ask-panel { border-left: 0; }
 }
+
+/* Ask Claude: resize handle, answer tools, highlights */
+.llm .ask-resize { position: absolute; left: -4px; top: 0; bottom: 0; width: 10px; cursor: ew-resize; z-index: 1; }
+.llm .ask-resize::after { content: ""; position: absolute; left: 3px; top: 50%; width: 4px; height: 44px; margin-top: -22px; border-radius: 4px; background: var(--l-border); }
+.llm .ask-resize:hover::after { background: var(--l-accent); }
+.llm .ask-tools { border-top: 1px dashed var(--l-border); padding-top: 8px; margin-top: 4px; }
+.llm .ask-tools .btn.on { background: #fef0c7; border-color: #f79009; color: #93370d; }
+.llm .rl-msg.starred { border-color: #f79009; box-shadow: inset 3px 0 0 #f79009; }
+.llm .ask-markchip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 4px 2px 8px; border-radius: 999px; background: #fef08a; color: #422006; }
+.llm .ask-markchip button { border: 0; background: transparent; cursor: pointer; font-size: 14px; line-height: 1; color: inherit; }
+.llm .ask-seltools { position: fixed; z-index: 90; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #1d2939; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.llm .ask-seltools button { border: 0; background: transparent; color: #fff; font: 600 13px/1 var(--l-font); padding: 7px 9px; border-radius: 7px; cursor: pointer; }
+.llm .ask-seltools button:hover { background: rgba(255,255,255,.14); }
+@media (max-width: 640px) { .llm .ask-resize, .llm .ask-widebtn { display: none; } }
+.llm .ask-head .btn { white-space: nowrap; }

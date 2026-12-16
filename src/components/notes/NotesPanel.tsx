@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { hasText, noteToMarkdown, readNote, sanitizeNoteHtml, useLocalFlag, useNotes, type NoteRecord } from "@/lib/notes";
+import { NOTES_APPEND_EVENT, hasText, noteToMarkdown, readNote, sanitizeNoteHtml, useLocalFlag, useNotes, type NoteRecord, type NotesAppendDetail } from "@/lib/notes";
 import { VIDEO_EVENT } from "@/components/track/VideoPart";
 
 // ─────────────────────────────────────────────────────────────
@@ -209,6 +209,22 @@ export default function NotesPanel({ noteKey, meta, hint, videoSync = false, fil
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(flush, 600);
   }, [flush, onTyping]);
+
+  // Text sent here from elsewhere (Ask Claude's "To My notes") goes into the open editor and is saved.
+  useEffect(() => {
+    const onAppend = (e: Event) => {
+      const d = (e as CustomEvent<NotesAppendDetail>).detail;
+      const el = ref.current;
+      if (!d || d.key !== noteKey || !el) return;
+      d.handled = true;
+      el.insertAdjacentHTML("beforeend", sanitizeNoteHtml(d.html));
+      markEmpty(el);
+      setOpen(true);
+      flush();
+    };
+    window.addEventListener(NOTES_APPEND_EVENT, onAppend);
+    return () => window.removeEventListener(NOTES_APPEND_EVENT, onAppend);
+  }, [noteKey, flush]);
 
   // Save on leaving the page or switching lessons.
   useEffect(() => {

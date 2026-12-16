@@ -126,6 +126,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       → marks, capitals) and typed via insertText so autosave and undo work. Tested with a simulated mic:
       journal text survives reload, notes box works. Hidden in browsers without speech recognition (Firefox).
       Files: `src/components/voice/VoiceInput.tsx`, mounted in `src/app/layout.tsx`.
+    - Ask Claude panel, 16 Dec (Arun: "make it expandable… mark responses important, notes, highlight"):
+      drag-to-resize edge + Wide/Narrow (width in `payark-ask-width`); under each answer ★ Mark important,
+      ✎ note, ➜ To My notes (appends to that page's own My notes entry, live into an open editor via
+      `appendToNote`/`NOTES_APPEND_EVENT`); select words in an answer → Highlight (CSS Highlight API, no DOM
+      change) or → My notes. All saved on the message (`star`, `note`, `marks`, optional fields). "New chat"
+      now asks first. Tested end to end with a mocked reply, incl. reload.
     - **Ask Claude on every page** of Research Lab and Bloodwork (Arun: "discuss should be on all pages,
       not only the last one"): floating button → side panel (full screen on phone). Sends the page's
       visible text (`<main>`, read at send time) + any highlighted words to `/api/ask`; one saved thread
