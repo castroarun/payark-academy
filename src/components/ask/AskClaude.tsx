@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import ChatPanel from "@/components/bloodwork/ChatPanel";
 import type { ChatMessage } from "@/lib/bloodwork-progress";
 import { appendToNote } from "@/lib/notes";
+import { ASK_OPEN_EVENT, noteFor, toNoteHtml } from "@/lib/ask-notes";
 
 // ─────────────────────────────────────────────────────────────
 // "Ask Claude" on every page of Research Lab and Bloodwork (Arun, 15 Dec:
@@ -22,22 +23,6 @@ const MAX_PAGE = 20_000;
 const WIDTH_KEY = "payark-ask-width";
 const MIN_W = 360;
 
-/** The My notes entry that belongs to this page (the same one the page's own notes box uses). */
-function noteFor(path: string, course: "research" | "bloodwork") {
-  const day = path.match(/^\/research\/day\/(\d+)/);
-  if (day) return { key: `research:${day[1]}`, course: "Research Lab" };
-  const lesson = path.match(/^\/bloodwork\/learn\/([^/]+)\/([^/]+)/);
-  if (lesson) return { key: `bloodwork:${lesson[1]}/${lesson[2]}`, course: "Bloodwork" };
-  return { key: `ask:${path}`, course: course === "research" ? "Research Lab" : "Bloodwork" };
-}
-
-const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-/** Plain answer text → simple note HTML: paragraphs, with **bold** kept. */
-function toNoteHtml(text: string, from: "answer" | "highlight") {
-  const paras = text.split(/\n{2,}/).map((p) => `<p>${esc(p.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</p>`).join("");
-  const when = new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  return from === "highlight" ? `<blockquote>${paras}</blockquote><p><i>From Ask Claude, ${when}</i></p>` : `<p><b>Ask Claude (${when}):</b></p>${paras}`;
-}
 
 type Store = Record<string, ChatMessage[]>;
 
@@ -108,6 +93,17 @@ export default function AskClaude({ course }: { course: "research" | "bloodwork"
       return next;
     });
   }, [path]);
+
+  // "Ask Claude" from the page-highlight bar opens the panel with the words already in the box.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (text) setDraft((d) => ({ text: `Explain this in simple words: "${text}"`, n: d.n + 1 }));
+      setOpen(true);
+    };
+    window.addEventListener(ASK_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(ASK_OPEN_EVENT, onOpen);
+  }, []);
 
   const openPanel = () => {
     const sel = selRef.current || selectedText();

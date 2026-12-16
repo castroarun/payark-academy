@@ -126,6 +126,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       → marks, capitals) and typed via insertText so autosave and undo work. Tested with a simulated mic:
       journal text survives reload, notes box works. Hidden in browsers without speech recognition (Firefox).
       Files: `src/components/voice/VoiceInput.tsx`, mounted in `src/app/layout.tsx`.
+    - Page highlights, 16 Dec (Arun: "same features for the text on the page"): select text anywhere in
+      <main> on Research Lab / Bloodwork pages → 🖍 Highlight · ➜ My notes · ? Ask Claude (opens the panel
+      with the words). Click a highlight → remove. CSS Highlight API (no DOM change), re-found after tab
+      switches via MutationObserver; saved per page in `payark-highlights-v1` (text + a few chars before,
+      to tell repeats apart). `src/components/ask/PageMarks.tsx`; shared helpers `src/lib/ask-notes.ts`.
+      Tested: highlight, to notes, ask, tab switch, reload, remove.
     - Ask Claude panel, 16 Dec (Arun: "make it expandable… mark responses important, notes, highlight"):
       drag-to-resize edge + Wide/Narrow (width in `payark-ask-width`); under each answer ★ Mark important,
       ✎ note, ➜ To My notes (appends to that page's own My notes entry, live into an open editor via
