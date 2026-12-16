@@ -80,7 +80,7 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - **Progress is browser-only** (localStorage, one key per course). Never rename a storage key or a
   step/module id without a migration (`Track.migrateProgress` exists for video courses), or Arun loses
   his progress and notes. Database (Supabase or Neon) is still undecided; see `TODO.md`.
-- **Ask Claude** floats on every Research Lab and Bloodwork page (`src/components/ask/AskClaude.tsx` →
+- **Ask Claude** floats on every Health & Nutrition course page (Research Lab, Bloodwork, Longevity, Podcast Lab, Practice) (`src/components/ask/AskClaude.tsx` →
   `/api/ask`, page text as context, one thread per page in `payark-ask-v1`). Keep it when adding pages.
 - **Highlights on the page** (`src/components/ask/PageMarks.tsx`, key `payark-highlights-v1`) ride along with Ask Claude.
 - **Tab icons:** each course has its own `icon.svg` in its route folder (`src/app/<course>/icon.svg`; root `src/app/icon.svg`

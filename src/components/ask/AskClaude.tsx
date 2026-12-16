@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import ChatPanel from "@/components/bloodwork/ChatPanel";
 import type { ChatMessage } from "@/lib/bloodwork-progress";
 import { appendToNote } from "@/lib/notes";
-import { ASK_OPEN_EVENT, noteFor, toNoteHtml } from "@/lib/ask-notes";
+import { ASK_OPEN_EVENT, noteFor, toNoteHtml, type AskCourse } from "@/lib/ask-notes";
 
 // ─────────────────────────────────────────────────────────────
 // "Ask Claude" on every page of Research Lab and Bloodwork (Arun, 15 Dec:
@@ -45,7 +45,7 @@ function selectedText(): string {
   return sel.slice(0, 1500);
 }
 
-export default function AskClaude({ course }: { course: "research" | "bloodwork" }) {
+export default function AskClaude({ course }: { course: AskCourse }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   // Read once on the client. Nothing from it is drawn until the panel opens, so server and client markup match.

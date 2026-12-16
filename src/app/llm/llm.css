@@ -821,3 +821,5 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 @media (max-width: 640px) { .llm .ask-resize, .llm .ask-widebtn { display: none; } }
 .llm .ask-head .btn { white-space: nowrap; }
 .llm .page-marks-flash { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; background: #1d2939; color: #fff; padding: 8px 14px; border-radius: 999px; font: 600 13px/1 var(--l-font); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+/* Video lessons have My notes down the right side (voice mic sits at its corner): put Ask Claude bottom-left there. */
+.llm:has(.notes-panel.fill) .ask-fab { right: auto; left: 20px; }

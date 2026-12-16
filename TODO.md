@@ -126,6 +126,10 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       → marks, capitals) and typed via insertText so autosave and undo work. Tested with a simulated mic:
       journal text survives reload, notes box works. Hidden in browsers without speech recognition (Firefox).
       Files: `src/components/voice/VoiceInput.tsx`, mounted in `src/app/layout.tsx`.
+    - 16 Dec: Ask Claude + page highlights extended to every Health & Nutrition course (Longevity, Podcast Lab,
+      Practice, plus Research Lab, Bloodwork). `askCourseFor()` in `src/lib/ask-notes.ts`; video courses mount
+      them in `src/app/{podcasts,healthspan}/layout.tsx`. "To My notes" uses the page's own notes box
+      (NotesPanel now carries `data-note-key`), else `ask:<path>`. On video lessons the button sits bottom-left.
     - Page highlights, 16 Dec (Arun: "same features for the text on the page"): select text anywhere in
       <main> on Research Lab / Bloodwork pages → 🖍 Highlight · ➜ My notes · ? Ask Claude (opens the panel
       with the words). Click a highlight → remove. CSS Highlight API (no DOM change), re-found after tab

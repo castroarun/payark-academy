@@ -1,13 +1,30 @@
 // Shared by Ask Claude and page highlights: which My notes entry belongs to a page,
 // and how text is written into it.
 
-/** The My notes entry that belongs to this page (the same one the page's own notes box uses). */
-export function noteFor(path: string, course: "research" | "bloodwork") {
-  const day = path.match(/^\/research\/day\/(\d+)/);
-  if (day) return { key: `research:${day[1]}`, course: "Research Lab" };
-  const lesson = path.match(/^\/bloodwork\/learn\/([^/]+)\/([^/]+)/);
-  if (lesson) return { key: `bloodwork:${lesson[1]}/${lesson[2]}`, course: "Bloodwork" };
-  return { key: `ask:${path}`, course: course === "research" ? "Research Lab" : "Bloodwork" };
+export type AskCourse = "research" | "bloodwork" | "healthspan" | "podcasts" | "practice";
+
+export const COURSE_NAME: Record<AskCourse, string> = {
+  research: "Research Lab",
+  bloodwork: "Bloodwork",
+  healthspan: "Longevity & Healthspan",
+  podcasts: "Podcast Lab",
+  practice: "INFS CPT Practice",
+};
+
+/** Which course a path belongs to, for Ask Claude and page highlights (null = neither is shown). */
+export function askCourseFor(path: string): AskCourse | null {
+  const hit = (Object.keys(COURSE_NAME) as AskCourse[]).find((c) => path === `/${c}` || path.startsWith(`/${c}/`));
+  return hit ?? null;
+}
+
+/**
+ * The My notes entry that belongs to this page: the page's own notes box if it has one
+ * (it carries data-note-key), otherwise a note just for this page.
+ */
+export function noteFor(path: string, course: AskCourse) {
+  const box = typeof document === "undefined" ? null : document.querySelector<HTMLElement>("[data-note-key]");
+  if (box?.dataset.noteKey) return { key: box.dataset.noteKey, course: box.dataset.noteCourse || COURSE_NAME[course] };
+  return { key: `ask:${path}`, course: COURSE_NAME[course] };
 }
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -371,7 +371,7 @@ export default function NotesPanel({ noteKey, meta, hint, videoSync = false, fil
   };
 
   return (
-    <section className={`card notes-panel${fill ? " fill" : ""}`} aria-label="My notes">
+    <section className={`card notes-panel${fill ? " fill" : ""}`} aria-label="My notes" data-note-key={noteKey} data-note-course={meta.course}>
       <div className="notes-head">
         <button type="button" className="notes-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span aria-hidden="true">{open ? "▾" : "▸"}</span> My notes

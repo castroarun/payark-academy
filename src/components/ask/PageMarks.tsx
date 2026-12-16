@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { appendToNote } from "@/lib/notes";
-import { ASK_OPEN_EVENT, noteFor, toNoteHtml } from "@/lib/ask-notes";
+import { ASK_OPEN_EVENT, noteFor, toNoteHtml, type AskCourse } from "@/lib/ask-notes";
 
 // ─────────────────────────────────────────────────────────────
 // Highlight text on the page itself (Arun, 16 Dec: "the same features even for
@@ -72,7 +72,7 @@ type Bar =
   | { kind: "new"; text: string; before: string; x: number; y: number }
   | { kind: "existing"; index: number; text: string; x: number; y: number };
 
-export default function PageMarks({ course }: { course: "research" | "bloodwork" }) {
+export default function PageMarks({ course }: { course: AskCourse }) {
   const path = usePathname();
   const [store, setStore] = useState<MarkStore>(() => (typeof window === "undefined" ? {} : loadMarks()));
   const [bar, setBar] = useState<Bar | null>(null);
