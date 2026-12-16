@@ -1,4 +1,4 @@
-import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { LLM_THEME_SCRIPT } from "@/lib/llm-theme";
 import AppChrome from "@/components/layout/AppChrome";
 import VoiceInput from "@/components/voice/VoiceInput";
@@ -6,18 +6,29 @@ import "./globals.css";
 // The shared look (colours, light/dark) for every page
 import "./llm/llm.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
+
+// Fonts ship with the app (npm @fontsource-variable/*) instead of being fetched
+// from Google at build time: on 16 Dec 2026 a Vercel build failed because the
+// Google Fonts download didn't come through. Same families, variable weights.
+const outfit = localFont({
+  src: "../../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
   variable: "--font-display",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-llm" });
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  variable: "--font-llm",
+  weight: "100 900",
+  display: "swap",
+});
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrains = localFont({
+  src: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 800",
+  display: "swap",
 });
 
 export const metadata = {
