@@ -82,6 +82,8 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
   his progress and notes. Database (Supabase or Neon) is still undecided; see `TODO.md`.
 - **Ask Claude** floats on every Research Lab and Bloodwork page (`src/components/ask/AskClaude.tsx` →
   `/api/ask`, page text as context, one thread per page in `payark-ask-v1`). Keep it when adding pages.
+- **Voice typing** works on every text box app-wide (`src/components/voice/VoiceInput.tsx`, clean-up in
+  `src/lib/dictation.ts`). Add `data-no-voice` to a box that shouldn't get the mic.
 - **Chat routes** (`/api/research/chat`, `/api/bloodwork/chat`, `/api/ask`) need `ANTHROPIC_API_KEY` and
   `RESEARCH_CHAT_PASSCODE` in Vercel (optional `RESEARCH_CHAT_MODEL`); shared helper `src/lib/claude-chat.ts`.
 - **YouTube in his browser:** if you open videos in his Chrome (e.g. to edit the playlist), mute and

@@ -1,6 +1,7 @@
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import { LLM_THEME_SCRIPT } from "@/lib/llm-theme";
 import AppChrome from "@/components/layout/AppChrome";
+import VoiceInput from "@/components/voice/VoiceInput";
 import "./globals.css";
 // The shared look (colours, light/dark) for every page
 import "./llm/llm.css";
@@ -37,6 +38,8 @@ export default function RootLayout({
         {/* Sets light/dark before first paint */}
         <script dangerouslySetInnerHTML={{ __html: LLM_THEME_SCRIPT }} />
         <AppChrome>{children}</AppChrome>
+        {/* Mic button on whichever text box has focus */}
+        <VoiceInput />
       </body>
     </html>
   );

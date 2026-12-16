@@ -117,6 +117,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       the reasoning. Question ids and answer indexes unchanged, so saved progress scores the same.
     - Read tab: a "How this tab works" box (open the paper, do the passes, timers are only a guide, then
       Journal), after Arun asked on Day 2 what to do there (16 Dec).
+    - **Voice typing in every text box, app-wide** (Arun, 16 Dec): a mic appears on the focused textarea, text
+      input or My notes box; browser speech recognition (en-IN), each finished phrase cleaned by
+      `src/lib/dictation.ts` (um/uh/er/hmm/"you know" and stutters removed, "full stop"/"comma"/"new line"
+      → marks, capitals) and typed via insertText so autosave and undo work. Tested with a simulated mic:
+      journal text survives reload, notes box works. Hidden in browsers without speech recognition (Firefox).
+      Files: `src/components/voice/VoiceInput.tsx`, mounted in `src/app/layout.tsx`.
     - **Ask Claude on every page** of Research Lab and Bloodwork (Arun: "discuss should be on all pages,
       not only the last one"): floating button → side panel (full screen on phone). Sends the page's
       visible text (`<main>`, read at send time) + any highlighted words to `/api/ask`; one saved thread
