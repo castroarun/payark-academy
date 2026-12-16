@@ -102,6 +102,16 @@ function ReadTab({ day }: { day: number }) {
   if (day === 1) return <div className="notice">Today there&apos;s no paper. The Brief is the lesson; read it once properly, then do the Journal and the Quiz.</div>;
   return (
     <div className="stack" style={{ gap: 14 }}>
+      {/* Arun, 16 Dec: "not sure what to do here?" — say it on the page. */}
+      <div className="notice stack" style={{ gap: 6 }}>
+        <b>How this tab works</b>
+        <ol className="rl-list" style={{ margin: 0 }}>
+          <li>Open the paper with the <b>Open the free full text</b> button above. It opens in a new tab; keep both open.</li>
+          <li>Do the three passes below in order. Press <b>Start</b> on a pass, then do its bullet points in the paper. The timers are a guide only; nothing happens when they run out.</li>
+          <li>Jot anything you notice in <b>My notes</b> at the bottom, or press <b>Ask Claude</b> if a word or number doesn&apos;t make sense.</li>
+          <li>When you&apos;re done, go to the <b>Journal</b> tab and write up what you found.</li>
+        </ol>
+      </div>
       {passes.map((ps) => (
         <div key={ps.n} className="card pad stack" style={{ gap: 10 }}>
           <div className="row wrap" style={{ justifyContent: "space-between" }}>

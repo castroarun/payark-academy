@@ -115,6 +115,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
     - Quizzes Days 1–3: options rewritten so the right one isn't the longest or most careful (all four
       ~same length and tone, wrong ones are real misconceptions); every explanation now walks through
       the reasoning. Question ids and answer indexes unchanged, so saved progress scores the same.
+    - Read tab: a "How this tab works" box (open the paper, do the passes, timers are only a guide, then
+      Journal), after Arun asked on Day 2 what to do there (16 Dec).
     - **Ask Claude on every page** of Research Lab and Bloodwork (Arun: "discuss should be on all pages,
       not only the last one"): floating button → side panel (full screen on phone). Sends the page's
       visible text (`<main>`, read at send time) + any highlighted words to `/api/ask`; one saved thread
