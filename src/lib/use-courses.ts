@@ -14,5 +14,6 @@ export function useCourses(): CourseSummary[] {
   const llm = useTrackProgress(TRACKS.llm.storageKey).progress;
   const hs = useTrackProgress(TRACKS.healthspan.storageKey).progress;
   const pod = useTrackProgress(TRACKS.podcasts.storageKey).progress;
-  return [summarizePayments(pay), summarizeTrack(TRACKS.llm, llm), summarizeTrack(TRACKS.healthspan, hs), summarizeTrack(TRACKS.podcasts, pod)];
+  const mind = useTrackProgress(TRACKS.mindset.storageKey).progress;
+  return [summarizePayments(pay), summarizeTrack(TRACKS.llm, llm), summarizeTrack(TRACKS.healthspan, hs), summarizeTrack(TRACKS.podcasts, pod), summarizeTrack(TRACKS.mindset, mind)];
 }

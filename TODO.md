@@ -302,3 +302,15 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 
 ## Payments track (PayArk)
 - [ ] Modules M02–M44 + capstones S1–S4: content still "Coming Soon"
+
+## Podcast Lab / Mindset split (18 Dec 2026)
+- Arun asked to take mindset out of the daily Podcast Lab, keeping every note and tick. Done:
+  Podcast Lab = nutrition + training (36 days from Fri 18 Dec); new course Mindset at /mindset (13 sessions,
+  self-paced, icon: indigo bulb). One-time migration of progress, notes, Ask Claude chats and highlights,
+  tested with old-style data (ticks, done, takeaways, partial watch, notes split across both courses when an
+  old day held both). Originals of schedule.ts/curriculum.ts kept outside the repo; in-browser backup key.
+- OPEN: new podcast episodes needed by ~20 Jan 2027 (the claude.ai reminder says 27 Jan). Reorder or split the
+  YouTube playlist "MEGA CHALLENGE · Podcasts" to match, if he wants (needs his browser).
+- Also 18 Dec: Day 4 leftover (James Clear, "Broad funnel, tight filter", 2:01–2:13) summarised for his notes
+  from a published episode summary + the show's lesson list (no transcript available; members only).
+

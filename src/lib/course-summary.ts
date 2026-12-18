@@ -58,7 +58,7 @@ export interface ModuleSection {
 }
 
 export interface CourseSummary {
-  id: "payments" | "llm" | "healthspan" | "podcasts";
+  id: "payments" | "llm" | "healthspan" | "podcasts" | "mindset";
   category: CategoryId;
   title: string;
   tagline: string;

@@ -1,6 +1,6 @@
 import type { PhaseInfo, Track, TrackModule, VideoDef } from "@/data/tracks/types";
 import { findModule, videoPartsOf } from "@/data/tracks/helpers";
-import { PODCAST_CHAPTERS, PODCAST_DAYS } from "./schedule";
+import { MINDSET_DAYS, OLD_PODCAST_DAYS, PODCAST_CHAPTERS, PODCAST_DAYS } from "./schedule";
 
 // ─────────────────────────────────────────────────────────────
 // Podcast Lab: one expert podcast episode a day (built 2026-12-14)
@@ -10,7 +10,9 @@ import { PODCAST_CHAPTERS, PODCAST_DAYS } from "./schedule";
 // Culture, Stronger By Science, Barbell Medicine, The Knowledge Project,
 // Modern Wisdom) and mirror his private YouTube playlist
 // "MEGA CHALLENGE · Podcasts" in the same order.
-// Nutrition gets the most days, then training, then mindset.
+// Nutrition gets the most days, then training. Since 18 Dec 2026 the mindset
+// episodes live in their own self-paced course (MINDSET below, /mindset):
+// Arun wanted the daily Podcast Lab to be nutrition and health only.
 // Each episode is one part (no chapters fetched); lengths are from
 // YouTube search results on 2026-12-14. Education, not medical advice.
 // Batches of 14 are added as the challenge goes (Days 29+ to come).
@@ -136,13 +138,19 @@ const fmt = (sec: number) => {
 };
 const toSec = (t: string) => t.split(":").reduce((a, b) => a * 60 + Number(b), 0);
 
-/** Every cut point per episode → its parts, in order. */
-const PARTS: [number, number][][] = EPISODES.map((_, ei) => {
-  const cuts = new Set<number>();
-  for (const day of PODCAST_DAYS) for (const [e, a, b] of day) if (e === ei) { cuts.add(a); cuts.add(b); }
-  const sorted = [...cuts].sort((x, y) => x - y);
-  return sorted.slice(0, -1).map((a, k) => [a, sorted[k + 1]] as [number, number]);
-});
+/** Every cut point per episode → its parts, in order, for a set of day plans. */
+export function partsFrom(plans: [number, number, number][][][]): [number, number][][] {
+  return EPISODES.map((_, ei) => {
+    const cuts = new Set<number>();
+    for (const plan of plans) for (const day of plan) for (const [e, a, b] of day) if (e === ei) { cuts.add(a); cuts.add(b); }
+    const sorted = [...cuts].sort((x, y) => x - y);
+    return sorted.slice(0, -1).map((a, k) => [a, sorted[k + 1]] as [number, number]);
+  });
+}
+/** Current parts (Podcast Lab + Mindset never share an episode). */
+const PARTS = partsFrom([PODCAST_DAYS, MINDSET_DAYS]);
+/** The parts before 18 Dec 2026, for moving saved progress (src/lib/podcast-split.ts). */
+export const OLD_PARTS = partsFrom([OLD_PODCAST_DAYS]);
 
 const chaptersOf = (e: Episode) => PODCAST_CHAPTERS[e.youtubeId]?.chapters ?? [];
 
@@ -167,10 +175,6 @@ export const PODCAST_VIDEOS: Record<string, VideoDef> = Object.fromEntries(
   ]),
 );
 
-const DAY1 = new Date(Date.UTC(2026, 11, 15));
-const dayLabel = (n: number) =>
-  new Date(DAY1.getTime() + (n - 1) * 86400000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-
 const slugify = (s: string) =>
   s.toLowerCase().replace(/[’'"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44).replace(/-$/, "");
 
@@ -179,62 +183,79 @@ const shortTitle = (e: Episode) =>
 
 const partLabel = (ei: number, n: number) => (PARTS[ei].length > 1 ? ` (part ${n} of ${PARTS[ei].length})` : "");
 
-export const podcastModules: TrackModule[] = PODCAST_DAYS.map((pieces, di) => {
-  const day = di + 1;
-  // The piece that takes most of the day decides the title and topic.
-  const main = pieces.reduce((m, p) => (p[2] - p[1] > m[2] - m[1] ? p : m), pieces[0]);
-  const e = EPISODES[main[0]];
-  const partNo = (ei: number, a: number) => PARTS[ei].findIndex(([x]) => x === a) + 1;
-  const mainPart = partNo(main[0], main[1]);
-  const minutes = Math.round(pieces.reduce((n, p) => n + p[2] - p[1], 0) / 60);
-  const others = pieces.filter((p) => p !== main).map((p) => EPISODES[p[0]]);
-  const isFirstOfEp = (p: [number, number, number]) => p[1] === 0;
-  const endsEp = (p: [number, number, number]) => partNo(p[0], p[1]) === PARTS[p[0]].length;
+/** Podcast Lab day 1 is Fri 18 Dec 2026 (the day mindset moved out). */
+const PODCAST_DAY1 = new Date(Date.UTC(2026, 11, 18));
+const dayLabel = (n: number) =>
+  new Date(PODCAST_DAY1.getTime() + (n - 1) * 86400000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
-  const resources = pieces.flatMap((p) => videoPartsOf(PODCAST_VIDEOS, EPISODES[p[0]].key, `pc${p[0] + 1}`, [partNo(p[0], p[1])]));
-  const finishing = pieces.filter(endsEp).map((p) => EPISODES[p[0]]);
-  const starting = pieces.filter(isFirstOfEp).map((p) => EPISODES[p[0]]);
+/**
+ * Turns a plan into lesson modules. `prefix` names the steps (`pd3-p2` = episode 3, part 2);
+ * dated plans show a date and open one day at a time; undated ones (Mindset) are open to dip into.
+ */
+function buildModules(plan: [number, number, number][][], o: { prefix: string; unit: "Day" | "Session"; dated: boolean }): TrackModule[] {
+  return plan.map((pieces, di) => {
+    const day = di + 1;
+    // The piece that takes most of the day decides the title and topic.
+    const main = pieces.reduce((m, p) => (p[2] - p[1] > m[2] - m[1] ? p : m), pieces[0]);
+    const e = EPISODES[main[0]];
+    const partNo = (ei: number, a: number) => PARTS[ei].findIndex(([x]) => x === a) + 1;
+    const mainPart = partNo(main[0], main[1]);
+    const minutes = Math.round(pieces.reduce((n, p) => n + p[2] - p[1], 0) / 60);
+    const others = pieces.filter((p) => p !== main).map((p) => EPISODES[p[0]]);
+    const isFirstOfEp = (p: [number, number, number]) => p[1] === 0;
+    const endsEp = (p: [number, number, number]) => partNo(p[0], p[1]) === PARTS[p[0]].length;
 
-  const goalParts = pieces.map((p) => {
-    const ep = EPISODES[p[0]];
-    const n = partNo(p[0], p[1]);
-    const ch = chaptersOf(ep).filter(([t]) => toSec(t) >= p[1] - 5 && toSec(t) < p[2] - 30).map(([, t]) => t);
-    const head = p[1] === 0 ? ep.goal : `${shortTitle(ep)}, continued${partLabel(p[0], n)}.`;
-    return ch.length ? `${head} Covers: ${ch.slice(0, 6).join(" · ")}${ch.length > 6 ? " …" : ""}.` : head;
+    const resources = pieces.flatMap((p) => videoPartsOf(PODCAST_VIDEOS, EPISODES[p[0]].key, `${o.prefix}${p[0] + 1}`, [partNo(p[0], p[1])]));
+    const finishing = pieces.filter(endsEp).map((p) => EPISODES[p[0]]);
+    const starting = pieces.filter(isFirstOfEp).map((p) => EPISODES[p[0]]);
+
+    const goalParts = pieces.map((p) => {
+      const ep = EPISODES[p[0]];
+      const n = partNo(p[0], p[1]);
+      const ch = chaptersOf(ep).filter(([t]) => toSec(t) >= p[1] - 5 && toSec(t) < p[2] - 30).map(([, t]) => t);
+      const head = p[1] === 0 ? ep.goal : `${shortTitle(ep)}, continued${partLabel(p[0], n)}.`;
+      return ch.length ? `${head} Covers: ${ch.slice(0, 6).join(" · ")}${ch.length > 6 ? " …" : ""}.` : head;
+    });
+
+    return {
+      id: day,
+      slug: `${o.unit.toLowerCase()}-${day}-${slugify(shortTitle(e))}${mainPart > 1 ? `-${mainPart}` : ""}`,
+      title: `${o.unit} ${day} · ${shortTitle(e)}${partLabel(main[0], mainPart)}${others.length ? ` + ${shortTitle(others[0])}${main[0] < pieces[pieces.length - 1][0] ? " (start)" : " (end)"}` : ""}`,
+      phase: `Week ${Math.ceil(day / 7)}`,
+      durationWeeks: [1, 1],
+      durationLabel: `${o.dated ? `${dayLabel(day)} · ` : ""}~${minutes} min · ${e.topic} · ${e.show}`,
+      goal: goalParts.join("\n\n"),
+      resources,
+      build: "Write your notes as you go (the notes box beside the video), then 3 takeaways and one thing you'll apply this week.",
+      doneWhen: finishing.length
+        ? finishing.map((f) => f.doneWhen).join(" ")
+        : `You can explain the main idea of today's part of "${shortTitle(e)}" in two sentences.`,
+      prerequisites: o.dated && day > 1 ? [day - 1] : [],
+      hardware: [...new Set([...starting, ...finishing, e].map((x) => x.safety).filter(Boolean))].join(" ") || undefined,
+    };
+  });
+}
+
+export const podcastModules: TrackModule[] = buildModules(PODCAST_DAYS, { prefix: "pd", unit: "Day", dated: true });
+export const mindsetModules: TrackModule[] = buildModules(MINDSET_DAYS, { prefix: "md", unit: "Session", dated: false });
+
+const phasesOf = (mods: TrackModule[], unit: string, dated: boolean): PhaseInfo[] =>
+  Array.from({ length: Math.ceil(mods.length / 7) }, (_, w) => {
+    const first = w * 7 + 1;
+    const last = Math.min(mods.length, first + 6);
+    return { phase: `Week ${w + 1}`, color: PHASE_COLOR[w % PHASE_COLOR.length], blurb: `${unit}s ${first}–${last}${dated ? ` · ${dayLabel(first)} – ${dayLabel(last)}` : ""}` };
   });
 
-  return {
-    id: day,
-    slug: `day-${day}-${slugify(shortTitle(e))}${mainPart > 1 ? `-${mainPart}` : ""}`,
-    title: `Day ${day} · ${shortTitle(e)}${partLabel(main[0], mainPart)}${others.length ? ` + ${shortTitle(others[0])}${main[0] < pieces[pieces.length - 1][0] ? " (start)" : " (end)"}` : ""}`,
-    phase: `Week ${Math.ceil(day / 7)}`,
-    durationWeeks: [1, 1],
-    durationLabel: `${dayLabel(day)} · ~${minutes} min · ${e.topic} · ${e.show}`,
-    goal: goalParts.join("\n\n"),
-    resources,
-    build: "Write your notes as you go (the notes box beside the video), then 3 takeaways and one thing you'll apply this week.",
-    doneWhen: finishing.length
-      ? finishing.map((f) => f.doneWhen).join(" ")
-      : `You can explain the main idea of today's part of "${shortTitle(e)}" in two sentences.`,
-    prerequisites: day > 1 ? [day - 1] : [],
-    hardware: [...new Set([...starting, ...finishing, e].map((x) => x.safety).filter(Boolean))].join(" ") || undefined,
-  };
-});
-
-export const PODCAST_PHASES: PhaseInfo[] = Array.from({ length: Math.ceil(podcastModules.length / 7) }, (_, w) => {
-  const first = w * 7 + 1;
-  const last = Math.min(podcastModules.length, first + 6);
-  return { phase: `Week ${w + 1}`, color: PHASE_COLOR[w % PHASE_COLOR.length], blurb: `Days ${first}–${last} · ${dayLabel(first)} – ${dayLabel(last)}` };
-});
+export const PODCAST_PHASES: PhaseInfo[] = phasesOf(podcastModules, "Day", true);
 
 export const PODCASTS: Track = {
   id: "podcasts",
   title: "Podcast Lab",
-  tagline: "One expert podcast a day: nutrition first, then training, then mindset.",
+  tagline: "One expert podcast a day on nutrition and training.",
   summary:
-    "A podcast a day for the MEGA CHALLENGE, from evidence-based shows (Sigma Nutrition, ZOE, Iron Culture, Stronger By Science, Barbell Medicine, The Knowledge Project, Modern Wisdom). Each day is about 40 minutes: long episodes are split at their chapter breaks across days, and a day that finishes an episode early starts the next one. 28 episodes = Days 1–48 so far; more are added as you go. The full episodes are also in the YouTube playlist \"MEGA CHALLENGE · Podcasts\".",
+    "A podcast a day for the MEGA CHALLENGE, from evidence-based shows (Sigma Nutrition, ZOE, Iron Culture, Stronger By Science, Barbell Medicine). Each day is about 40 minutes: long episodes are split at chapter breaks, and a day that finishes an episode early starts the next one. Mindset episodes have their own course, Mindset. Education, not medical advice.",
   weeklyHours: "~40 min/day",
-  totalDuration: `90 days (${PODCAST_DAYS.length} ready)`,
+  totalDuration: `${podcastModules.length} days, from Fri 18 Dec`,
   color: "#0d9488",
   basePath: "/podcasts",
   storageKey: "payark-podcasts-progress-v1",
@@ -246,31 +267,41 @@ export const PODCASTS: Track = {
   modules: podcastModules,
   videos: PODCAST_VIDEOS,
   notes: true,
-  // 2026-12-15: episodes were split into ~40-minute parts. Before that each
-  // episode was one step with id `pc<n>-p1`; its watch record (resume point and
-  // played stretches, in seconds of the full video) now also seeds the episode's
-  // later parts, so nothing already watched is lost.
-  migrateProgress: (p) => {
-    const MARK = "__split-2026-12-15";
-    if (p.resources[MARK]) return p;
-    const watch: typeof p.watch = { ...p.watch };
-    const resources: Record<string, boolean> = { ...p.resources, [MARK]: true };
-    for (const m of podcastModules) {
-      for (const r of m.resources) {
-        const v = r.video;
-        if (!v) continue;
-        const old = p.watch[`pc${r.id.match(/^pc(\d+)-/)?.[1]}-p1`];
-        if (!old) continue;
-        if (!watch[r.id]) watch[r.id] = old;
-        // Already played 90% of this new part? Tick it off.
-        const played = (old.ranges ?? [[v.start, old.max]]).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, v.end) - Math.max(a, v.start)), 0);
-        if (played / (v.end - v.start) >= 0.9) resources[r.id] = true;
-      }
-    }
-    return { ...p, watch, resources };
-  },
+};
+
+export const MINDSET: Track = {
+  id: "mindset",
+  title: "Mindset",
+  tagline: "Habits, discipline and focus: the mindset podcasts, at your own pace.",
+  summary:
+    "The mindset episodes from the MEGA CHALLENGE playlist (James Clear, Ryan Holiday, Naval Ravikant, flow and performance psychology, Jocko Willink), moved out of the daily Podcast Lab on 18 Dec 2026. Sessions of about 40 minutes, open in any order, no dates.",
+  weeklyHours: "Self-paced",
+  totalDuration: `${mindsetModules.length} sessions`,
+  color: "#6366f1",
+  basePath: "/mindset",
+  storageKey: "payark-mindset-progress-v1",
+  buildLabel: "Takeaways",
+  hardwareLabel: "Note",
+  navLabel: "Mindset",
+  category: "health",
+  phases: phasesOf(mindsetModules, "Session", false),
+  modules: mindsetModules,
+  videos: PODCAST_VIDEOS,
+  notes: true,
 };
 
 export function getPodcastModule(slugOrId: string): TrackModule | undefined {
   return findModule(podcastModules, slugOrId);
+}
+export function getMindsetModule(slugOrId: string): TrackModule | undefined {
+  return findModule(mindsetModules, slugOrId);
+}
+
+/** Old (before 18 Dec 2026) Podcast Lab day slugs, for moving page-keyed data (Ask Claude, highlights). */
+export function oldPodcastSlug(day: number): string {
+  const pieces = OLD_PODCAST_DAYS[day - 1];
+  const main = pieces.reduce((m, p) => (p[2] - p[1] > m[2] - m[1] ? p : m), pieces[0]);
+  const e = EPISODES[main[0]];
+  const n = OLD_PARTS[main[0]].findIndex(([x]) => x === main[1]) + 1;
+  return `day-${day}-${slugify(shortTitle(e))}${n > 1 ? `-${n}` : ""}`;
 }

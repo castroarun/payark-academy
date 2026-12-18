@@ -16,7 +16,8 @@ const COURSE: Record<string, string> = {
   research: `"Research Lab", a 90-day course where Arun learns to read and judge health research (critical appraisal), one paper a day`,
   bloodwork: `"Bloodwork", a course where Arun learns to read Indian lab reports marker by marker`,
   healthspan: `"Longevity & Healthspan", a video course on living longer and better (exercise, sleep, nutrition, healthspan science). He can't share the video itself, only the page around it`,
-  podcasts: `"Podcast Lab", where Arun listens to one health podcast segment a day (nutrition, training, mindset) and takes notes. You can't hear the podcast, only see the page (title, chapters, his notes)`,
+  podcasts: `"Podcast Lab", where Arun listens to one health podcast segment a day (nutrition and training) and takes notes. You can't hear the podcast, only see the page (title, chapters, his notes)`,
+  mindset: `"Mindset", self-paced mindset podcast sessions (habits, discipline, focus) where Arun takes notes. You can't hear the podcast, only see the page (title, chapters, his notes)`,
   practice: `"INFS CPT Practice", an exam coach for the INFS Certified Personal Trainer exam and Advanced Nutrition course`,
 };
 

@@ -1,13 +1,14 @@
 // Shared by Ask Claude and page highlights: which My notes entry belongs to a page,
 // and how text is written into it.
 
-export type AskCourse = "research" | "bloodwork" | "healthspan" | "podcasts" | "practice";
+export type AskCourse = "research" | "bloodwork" | "healthspan" | "podcasts" | "mindset" | "practice";
 
 export const COURSE_NAME: Record<AskCourse, string> = {
   research: "Research Lab",
   bloodwork: "Bloodwork",
   healthspan: "Longevity & Healthspan",
   podcasts: "Podcast Lab",
+  mindset: "Mindset",
   practice: "INFS CPT Practice",
 };
 

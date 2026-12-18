@@ -34,8 +34,67 @@ export const PODCAST_CHAPTERS: Record<string, { length: string; chapters: [strin
   "qWnCPONcyLM": { length: "2:04:47", chapters: [["0:00", "Preview of today's topics"],["1:15", "Introductions"],["2:38", "Format of the podcast"],["10:59", "Creatine and hair loss"],["17:48", "The study linking creatine to hair loss"],["24:16", "DHT, hair loss and steroids"],["26:28", "Theories from the hair loss literature"],["31:40", "Caffeine, creatine and stomach upset"],["38:45", "How supplement combinations work"],["42:55", "How your genes (and knowing them) affect performance"],["49:18", "Genes vs perceived genes; DTC genetic testing"],["57:26", "Placebo steroids: how strong do people get?"],["1:06:06", "Gems, crystals and exercise science"],["1:16:17", "Interview with Dr. Peter Fitschen begins"],["1:18:52", "Peter's book"],["1:19:50", "HMB supplementation"],["1:26:01", "Blood flow restriction training"],["1:35:20", "Bodybuilding contest preparation"],["1:38:17", "Peak week approaches"],["1:47:55", "Making weight for strength sports"],["1:55:04", "Peter's new book on training and nutrition"]] },
 };
 
-/** Each day: the pieces to watch, as [episode index, start, end] in seconds of that video. */
+/** Podcast Lab days (nutrition + training) from 18 Dec 2026: [episode index, start, end] in seconds.
+ *  Planned by scripts/podcasts/dp2.py (Arun, 18 Dec: mindset moved to its own course). */
 export const PODCAST_DAYS: [number, number, number][][] = [
+  [[1,0,2550]],
+  [[1,2550,4355],[2,0,780]],
+  [[2,780,3389]],
+  [[3,0,2700]],
+  [[3,2700,3437],[4,0,1996]],
+  [[4,1996,4502]],
+  [[4,4502,5934],[5,0,1070]],
+  [[5,1070,3620]],
+  [[5,3620,4799],[6,0,1539]],
+  [[6,1539,4303]],
+  [[6,4303,4914],[8,0,1990]],
+  [[8,1990,4288]],
+  [[8,4288,4872],[10,0,1997]],
+  [[10,1997,2928],[11,0,1860]],
+  [[11,1860,2516],[12,0,2165]],
+  [[12,2165,2674],[13,0,2335]],
+  [[13,2335,5159]],
+  [[13,5159,7572]],
+  [[13,7572,8774],[14,0,1200]],
+  [[14,1200,2617],[15,0,967]],
+  [[15,967,3387]],
+  [[15,3387,5714]],
+  [[17,0,2600]],
+  [[17,2600,5061]],
+  [[17,5061,6155],[18,0,1571]],
+  [[18,1571,3660],[19,0,480]],
+  [[19,480,2198],[21,0,702]],
+  [[21,702,3493]],
+  [[21,3493,5183],[22,0,900]],
+  [[22,900,2762],[23,0,671]],
+  [[24,0,2570]],
+  [[24,2570,4630]],
+  [[26,0,2727]],
+  [[27,0,2575]],
+  [[27,2575,5161]],
+  [[27,5161,7487]],
+];
+
+/** Mindset course sessions (self-paced). Sessions 1–3 are the old Podcast Lab Days 1–3, unchanged. */
+export const MINDSET_DAYS: [number, number, number][][] = [
+  [[0,0,2676]],
+  [[0,2676,4939]],
+  [[0,4939,7271]],
+  [[0,7271,8007],[7,0,1635]],
+  [[7,1635,4082]],
+  [[7,4082,5867],[9,0,684]],
+  [[9,684,2834]],
+  [[9,2834,4097],[16,0,982]],
+  [[16,982,3073]],
+  [[16,3073,3970],[20,0,1736]],
+  [[20,1736,3906]],
+  [[20,3906,5898]],
+  [[20,5898,7339],[25,0,601]],
+];
+
+/** The Podcast Lab plan used until 18 Dec 2026, kept only so saved ticks and notes can be moved
+ *  (src/lib/podcast-split.ts). Old step ids were pc<episode+1>-p<part>, notes podcasts:<day>. */
+export const OLD_PODCAST_DAYS: [number, number, number][][] = [
   [[0, 0, 2676]],
   [[0, 2676, 4939]],
   [[0, 4939, 7271]],

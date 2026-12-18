@@ -12,7 +12,8 @@ built around his **MEGA CHALLENGE**: 90 days, Day 1 = Tue 15 Dec 2026, Day 45 = 
 Day 90 = Sun 14 Mar 2027. Under "01 Up at 5 AM" his plan says he will, every morning:
 
 - study and prep for the INFS CPT certificate and the Advanced Nutrition course → **Practice** (`/practice`)
-- listen to one podcast a day (nutrition first, then training, then mindset) → **Podcast Lab** (`/podcasts`)
+- listen to one podcast a day (nutrition and training) → **Podcast Lab** (`/podcasts`); mindset episodes moved to their
+  own self-paced course **Mindset** (`/mindset`) on 18 Dec 2026 (his choice)
 - study one health research paper a day for 90 days → **Research Lab** (`/research`)
 - learn complete blood work, case by case → **Bloodwork** (`/bloodwork`, replacing the Blood Panel Case
   Trainer artifact https://claude.ai/artifact/KuBvR78JPUXADfjEW2UN8i)
@@ -29,6 +30,7 @@ The challenge itself (plan PDF, posters, daily Excel tracker, launch video) live
 | Build an LLM from Scratch | `/llm` | `src/data/llm/` | `payark-llm-progress-v1` |
 | Longevity & Healthspan | `/healthspan` | `src/data/healthspan/` | `payark-healthspan-progress-v1` |
 | Podcast Lab | `/podcasts` | `src/data/podcasts/` | `payark-podcasts-progress-v1` |
+| Mindset (podcasts, self-paced) | `/mindset` | `src/data/podcasts/` (MINDSET) | `payark-mindset-progress-v1` |
 | Research Lab | `/research` | `src/data/research/` | `payark-research-v1` |
 | Bloodwork: read your lab report | `/bloodwork` | `src/data/bloodwork/` | `payark-bloodwork-v1` |
 | Practice: INFS CPT exam coach | `/practice` | `src/data/practice/` | `payark-practice-cpt-v1` |
@@ -64,10 +66,16 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 
 - Mirrors his private YouTube playlist **"MEGA CHALLENGE · Podcasts"** (same videos, same order).
 - Max ~45 minutes a day (his rule, 15 Dec): episodes are cut at YouTube chapter breaks into days of
-  ~37–47 min; a short ending is followed by the start of the next episode. 28 episodes = 48 days
-  (to Sun 31 Jan 2027). Planner: `scripts/podcasts/dp.py` + `ch.json` → `src/data/podcasts/schedule.ts`.
-  When adding episodes, keep earlier days unchanged.
-- A reminder in his claude.ai chat fires Wed 27 Jan 2027 to add Days 49+.
+  ~37–47 min; a short ending is followed by the start of the next episode.
+- **Split on 18 Dec 2026** (Arun: "I don't want to go through mindset in the podcast lab"): Podcast Lab =
+  nutrition + training, 22 episodes = 36 days, Day 1 = Fri 18 Dec 2026 → Day 36 = Fri 22 Jan 2027.
+  Mindset = 6 episodes, 13 undated sessions (Sessions 1–3 = the old Days 1–3, watched). Planner:
+  `scripts/podcasts/dp2.py` + `ch.json` → `plan.json` → `PODCAST_DAYS` / `MINDSET_DAYS` in schedule.ts.
+  When adding episodes, keep earlier days unchanged. Step ids: `pd<ep>-p<n>` (Podcast Lab), `md<ep>-p<n>` (Mindset).
+- The split moved his saved data once per browser (`src/lib/podcast-split.ts`, inline script in the root
+  layout; backup in `payark-backup-podcast-split-2026-12-18`). Keep `OLD_PODCAST_DAYS` and that script.
+- His claude.ai reminder (Wed 27 Jan 2027, "add Days 49+") is now late: new episodes are needed by ~20 Jan.
+  The YouTube playlist order no longer matches the app (mindset is out of the daily run).
 - Notes sit beside the video with "pause the video while I write" (resumes 3 s after typing stops); the
   course menu collapses to a rail.
 

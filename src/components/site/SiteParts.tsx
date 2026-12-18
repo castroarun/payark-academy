@@ -37,6 +37,7 @@ export const OVERVIEW_HREF = {
   llm: `${TRACKS.llm.basePath}/overview`,
   healthspan: `${TRACKS.healthspan.basePath}/overview`,
   podcasts: `${TRACKS.podcasts.basePath}/overview`,
+  mindset: `${TRACKS.mindset.basePath}/overview`,
 } as const;
 
 const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
