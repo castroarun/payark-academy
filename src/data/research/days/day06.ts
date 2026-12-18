@@ -1,0 +1,137 @@
+import type { DayMaterial } from "../types";
+
+// Day 6: Nunes et al. 2022, protein intake to support muscle mass and function in healthy adults
+// (J Cachexia Sarcopenia Muscle 13(2):795–810). PMID 35187864. PROSPERO CRD42020159001.
+// Written from the full text (PMC8978023), read 2026-12-18. The text gives no per-g/kg slope for the
+// dose-response, so none is quoted.
+
+export const DAY06: DayMaterial = {
+  day: 6,
+  pmid: "35187864",
+  brief: [
+    {
+      heading: "Why this paper",
+      body: "Day 3 (Morton 2018) gave you \"about 1.6 g of protein per kg per day\". This newer review, from the same research group, pools **74 randomised trials** and asks the same question more broadly: does eating more protein add muscle and strength, and does it depend on how much you eat, whether you lift, and your age? It's the natural follow-up, and a lesson in reading a result that's real but small.",
+    },
+    {
+      heading: "The methods idea: dose-response, and subgroups by age",
+      body: "A **dose-response** analysis asks: when people eat *more* protein, does the benefit get bigger? This paper does it two ways:\n- **Meta-regression:** does the effect rise as intake rises across studies?\n- **Categories:** split trials into bands (under 1.2, 1.2–1.59, 1.6 g/kg/day or more) and compare.\n\nA **subgroup** analysis splits trials by a feature such as age (under 65 vs 65+). Two rules: a subgroup with few trials is fragile, and \"no significant difference between subgroups\" doesn't prove the groups are the same.",
+    },
+    {
+      heading: "What to look for",
+      body: "- How big the extra lean mass is (SMD and kilos), with and without resistance training.\n- Whether more protein gave more benefit, and where the 1.6 g/kg figure comes from this time.\n- What we know for people over 65, and how many trials that's based on.\n- The certainty ratings: moderate for lean mass, low for strength.\n- Who funded it, and which authors work for companies.",
+    },
+  ],
+  passes: {
+    pass1: [
+      "Abstract, then Table 2 (lean body mass results, with subgroups and meta-regression).",
+      "Figure 2: the forest plot of lean mass by daily protein intake in people who lifted.",
+      "Write PICO.",
+    ],
+    pass2: [
+      "Methods: eligibility, the intake bands (<1.2, 1.2–1.59, ≥1.6 g/kg/day), how certainty was rated.",
+      "Results: lean mass with and without resistance training; the dose-response; the age subgroups.",
+      "Tables 3–5: bench press, lower-body strength, handgrip and physical function.",
+    ],
+    pass3: [
+      "Limitations: baseline intake, animal vs plant protein, older adults, single studies driving subgroups.",
+      "Funding and conflicts of interest, at the end.",
+      "Ask: is \"1.6 g/kg/day or more\" a proven rule here, or a hypothesis?",
+    ],
+  },
+  keyNumbers: [
+    { label: "Studies / people", value: "74 RCTs; lean mass: 66 studies, 2,665 people, mean ages 19–85; 62 of them with resistance training" },
+    { label: "Lean mass, all trials", value: "SMD 0.22 (95% CI 0.15 to 0.29), I² 7%. Certainty moderate (with training)" },
+    { label: "In kilos (with training)", value: "About 1.3–1.4 kg gained vs about 0.8 kg in controls" },
+    { label: "Without resistance training", value: "SMD 0.21 (−0.15 to 0.58), 6 studies: not clear" },
+    { label: "By intake (with training)", value: "<1.2 g/kg: −0.14 (−0.56 to 0.27) · 1.2–1.59: 0.17 (0.06 to 0.28) · ≥1.6: 0.30 (0.17 to 0.43)" },
+    { label: "Age (with training)", value: "Under 65: 0.25 (0.16 to 0.35), 48 studies · 65+: 0.13 (−0.00 to 0.28), 14 studies" },
+    { label: "Strength", value: "Lower body SMD 0.20 (0.08 to 0.33); bench 0.20 (0.06 to 0.34); handgrip 0.15 (−0.03 to 0.32). Certainty low to very low" },
+  ],
+  appraisal: [
+    {
+      heading: "PICO",
+      body: "- **P:** healthy, non-obese adults 18+, trained or untrained; mean ages 19 to 85.\n- **I:** extra protein from diet or supplements. Total intake 1–4.4 g/kg/day.\n- **C:** placebo or no extra protein (total 0.8–2.3 g/kg/day).\n- **O:** lean body mass, strength (lower body, bench press, handgrip), physical function tests.",
+    },
+    {
+      heading: "What they found",
+      body: "More protein gave a **small** extra gain in lean mass: SMD 0.22, about 1.3–1.4 kg vs about 0.8 kg in controls, in people who also lifted (moderate certainty). Without lifting, only 6 trials, and the result wasn't clear.\n\nMore was better, up to a point: trials at **1.6 g/kg/day or more** showed the largest effect (0.30), 1.2–1.59 a smaller one (0.17), and under 1.2 no clear effect. The authors suggest 1.6 g/kg/day or more for younger people who lift, and call it a hypothesis that needs testing.\n\nIn people **65 and over**, the effect was smaller and not clear (0.13, −0.00 to 0.28, 14 studies), and there were **no trials** of 1.6 g/kg or more in older adults. Strength gains were small (0.20) and low certainty.",
+    },
+    {
+      heading: "Strengths",
+      body: "- Registered in advance (PROSPERO CRD42020159001).\n- Large: 74 randomised trials; lean-mass trials agreed closely (I² 7%).\n- Dose-response looked at two ways, plus subgroups by age and by training.\n- Certainty rated for each outcome, and honest about where it's low.",
+    },
+    {
+      heading: "Weaknesses and things to watch",
+      body: "- **Small effects.** About half a kilo of extra lean mass over a trial is real but modest, and the authors say it may not all be muscle.\n- **Older adults are under-studied:** 14 trials, none at 1.6 g/kg+, and the 1.2–1.59 result in older people leans on one study (Nakayama et al.).\n- **Most people already ate enough:** about 80% of trials had a starting intake of 1.2 g/kg/day or more, which can hide effects at lower intakes.\n- **Mostly animal protein** (65 of 74 trials): it says little about plant protein.\n- **Blinding problems** in many trials; strength is low certainty.\n- **Conflicts of interest:** funded through an ILSI Europe grant, and several authors work for or are funded by nutrition companies (Abbott, IFF, Givaudan, Nutricia, Fresenius-Kabi, Ajinomoto); the senior author has dairy and beef honoraria. That's a reason to check the steps where bias could enter, as on Day 3, not to discard it.",
+    },
+    {
+      heading: "What it means for you or your clients",
+      body: "For healthy adults who lift, getting total protein to around 1.6 g/kg/day gives a small extra gain in lean mass on top of training. Training stays the main driver. For clients over 65, the evidence is thinner and less clear: don't promise more than it shows. Below about 1.2 g/kg/day, no extra gain was clear. Anyone with kidney disease or other health conditions should check with their doctor or a registered dietitian before raising protein.",
+    },
+    {
+      heading: "Trust rating",
+      body: "**4/5** that extra protein adds a small amount of lean mass to resistance training in younger adults. **2/5** for any firm figure in people over 65, and for strength.",
+    },
+  ],
+  quiz: [
+    {
+      id: "d6q1",
+      q: "With resistance training, extra protein gave an SMD of 0.22 for lean mass (about 1.3–1.4 kg vs 0.8 kg). How would you describe that?",
+      options: [
+        { text: "Large enough that protein matters as much as the training itself.", why: "Both groups trained; the training gave most of the gain. Protein added a smaller extra slice on top." },
+        { text: "A real but small extra gain on top of what training gives.", why: "The CI (0.15 to 0.29) is above zero, so the effect is real, and 0.22 is small by the usual rule of thumb. Roughly half a kilo extra over the trial, on top of training's gain. The authors add it may not all be muscle." },
+        { text: "Too small to be real, so it's probably just chance.", why: "The 95% CI doesn't include zero and the trials agreed closely (I² 7%), so chance is an unlikely explanation." },
+        { text: "Proof that protein alone, without training, builds muscle.", why: "Only 6 trials had no training, and their result wasn't clear (−0.15 to 0.58)." },
+      ],
+      answer: 1,
+    },
+    {
+      id: "d6q2",
+      q: "By intake band: under 1.2 g/kg showed no clear effect, 1.2–1.59 showed 0.17, and 1.6+ showed 0.30. What does that pattern suggest?",
+      options: [
+        { text: "There's a hard cut-off at 1.6 g/kg, below which protein does nothing.", why: "The 1.2–1.59 band did show an effect (0.17). Bands are steps, not a sharp line, and the authors call 1.6 a hypothesis." },
+        { text: "Eating under 1.2 g/kg/day causes people to lose lean mass.", why: "The under-1.2 result (−0.14, CI −0.56 to 0.27) includes zero and comes from only 4 studies. It doesn't show loss." },
+        { text: "More protein tends to give more benefit, up to the highest band tested.", why: "The effect grows from no clear effect, to 0.17, to 0.30 as intake rises. That's a dose-response pattern, which supports a real effect. It doesn't tell you the exact best number." },
+        { text: "Protein intake makes no difference once people start training.", why: "The bands show a difference: the effect is larger at higher intakes." },
+      ],
+      answer: 2,
+    },
+    {
+      id: "d6q3",
+      q: "In people 65+, the effect was 0.13 (−0.00 to 0.28) from 14 studies, and no study tested 1.6 g/kg or more. What's the fairest reading?",
+      options: [
+        { text: "Extra protein doesn't help older adults build any lean mass at all.", why: "The CI just touches zero; a small benefit is quite possible. \"Not shown\" isn't \"shown not to work\"." },
+        { text: "Older adults need exactly the same 1.6 g/kg as younger people.", why: "Nobody tested 1.6 g/kg or more in older adults here, so this paper can't say." },
+        { text: "Older adults respond better to protein than younger people do.", why: "The estimate was smaller in older adults (0.13 vs 0.25), though the difference between groups wasn't significant." },
+        { text: "The benefit for over-65s is unclear; too little evidence.", why: "Few trials, a CI that touches zero, no high-intake trials, and one subgroup leaning on a single study. The honest answer is \"we don't know enough yet\", which matters for older clients." },
+      ],
+      answer: 3,
+    },
+    {
+      id: "d6q4",
+      q: "About 80% of the trials started with people already eating 1.2 g/kg/day or more. Why does that matter?",
+      options: [
+        { text: "It can hide what happens to people who eat little protein.", why: "Most participants weren't short of protein to begin with, so the trials say less about people eating little protein, who might gain more. It limits who the results apply to." },
+        { text: "It proves that 1.2 g/kg/day is all that anyone ever needs to eat.", why: "The trials didn't test that question; they tested adding protein on top of what people ate." },
+        { text: "It means the trials weren't properly randomised between groups.", why: "Starting intake and randomisation are separate issues. These trials can be randomised and still have well-fed participants." },
+        { text: "It doesn't matter, because starting intake can't affect results.", why: "It can: the same extra protein may help more someone who started low." },
+      ],
+      answer: 0,
+    },
+    {
+      id: "d6q5",
+      q: "Several authors work for or are funded by nutrition companies. What should you do with that?",
+      options: [
+        { text: "Ignore the review, since industry-linked authors can't be trusted.", why: "Too far. Conflicts raise the bar for checking; they don't make results wrong by themselves." },
+        { text: "Nothing, because a registered review can't be influenced by funders.", why: "Registration helps, but choices about which studies to include and how to word results can still lean." },
+        { text: "Note it, and check where bias could enter: study choice and the wording.", why: "As on Day 3: a conflict means look harder. Here, the methods were registered and the authors were open about small effects and weak areas, which is reassuring. Still note that the 1.6 g/kg advice is called a hypothesis." },
+        { text: "Assume protein supplements are being oversold, so take the opposite view.", why: "Bias makes results uncertain, not reversed. Check the evidence itself." },
+      ],
+      answer: 2,
+    },
+  ],
+  links: [
+    { title: "Day 3 for comparison: Morton et al. 2018", url: "/research/day/3", note: "Same question, earlier review, same research group." },
+  ],
+};

@@ -118,7 +118,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
     - 18 Dec: **Day 4 written** (Currier 2023 network meta-analysis): brief incl. plan codes, passes, key numbers,
       worked appraisal, 5-question quiz (option lengths checked), links to the podcast script doc
       https://claude.ai/artifact/4HcdnufDVYmFHysoyNq7pT. Tau values weren't in the readable text: none quoted.
-      NEXT: write Days 5+ in a batch, ahead of where Arun is.
+      Days 5 (Fransen 2015 Cochrane, knee OA) and 6 (Nunes 2022 protein) written 18 Dec from full texts;
+      quiz option lengths checked with /home/claude/work/quizcheck.py logic (right answer never clearly longest).
+      NEXT: Days 7–18.
     - Read tab: a "How this tab works" box (open the paper, do the passes, timers are only a guide, then
       Journal), after Arun asked on Day 2 what to do there (16 Dec).
     - 16 Dec: first push of this batch failed on Vercel: Google Fonts download failed at build time

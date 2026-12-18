@@ -4,6 +4,8 @@ import { DAY01 } from "./days/day01";
 import { DAY02 } from "./days/day02";
 import { DAY03 } from "./days/day03";
 import { DAY04 } from "./days/day04";
+import { DAY05 } from "./days/day05";
+import { DAY06 } from "./days/day06";
 
 // ─────────────────────────────────────────────────────────────
 // Research Lab: "a paper a day" for 90 days.
@@ -29,7 +31,7 @@ export const PHASES = [
   { id: "capstone", days: [86, 90] as const, title: "Capstone", blurb: "You pick five papers and appraise them on your own." },
 ];
 
-const MATERIAL: Record<number, DayMaterial> = { 1: DAY01, 2: DAY02, 3: DAY03, 4: DAY04 };
+const MATERIAL: Record<number, DayMaterial> = { 1: DAY01, 2: DAY02, 3: DAY03, 4: DAY04, 5: DAY05, 6: DAY06 };
 
 /** The standard journal template for a paper day. */
 export const PAPER_JOURNAL: JournalField[] = [
