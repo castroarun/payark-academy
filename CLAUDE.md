@@ -55,7 +55,7 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 6. Each day: short brief → read in three timed passes → journal (PICO, results, red flags, trust 1–5) →
    compare with the worked appraisal → short quiz → discuss with Claude in the app.
 7. The next day opens when the current one is finished. A field guide stays open as reference.
-8. Status: material written for Days 1–8 (Day 4 on 18 Dec, after Arun hit an empty Compare tab); later days are
+8. Status: material written for Days 1–10 (Day 4 on 18 Dec, after Arun hit an empty Compare tab); later days are
    written in batches, always ahead of the day he's on. Quiz rule: the right option must not stand out (similar
    length and tone; wrong options are real misconceptions); check lengths before publishing.
    His open action item: review the 100-paper list and finalise it.

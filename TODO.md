@@ -122,7 +122,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       quiz option lengths checked with /home/claude/work/quizcheck.py logic (right answer never clearly longest).
       Days 7 (Momma 2022) and 8 (Paluch 2022) written 18 Dec. FIX IN THE SHEET: Day 8's concept says "pooling raw
       data"; the paper pooled study-level results from a shared protocol (not individual-participant data).
-      NEXT: Days 9–18.
+      Days 9 (PRISMA 2020, own journal fields) and 10 (Hayden 2021 back pain, MCID) written 18 Dec.
+      NEXT: Days 11–18.
     - Read tab: a "How this tab works" box (open the paper, do the passes, timers are only a guide, then
       Journal), after Arun asked on Day 2 what to do there (16 Dec).
     - 16 Dec: first push of this batch failed on Vercel: Google Fonts download failed at build time
