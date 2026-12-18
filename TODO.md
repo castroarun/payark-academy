@@ -115,6 +115,10 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
     - Quizzes Days 1–3: options rewritten so the right one isn't the longest or most careful (all four
       ~same length and tone, wrong ones are real misconceptions); every explanation now walks through
       the reasoning. Question ids and answer indexes unchanged, so saved progress scores the same.
+    - 18 Dec: **Day 4 written** (Currier 2023 network meta-analysis): brief incl. plan codes, passes, key numbers,
+      worked appraisal, 5-question quiz (option lengths checked), links to the podcast script doc
+      https://claude.ai/artifact/4HcdnufDVYmFHysoyNq7pT. Tau values weren't in the readable text: none quoted.
+      NEXT: write Days 5+ in a batch, ahead of where Arun is.
     - Read tab: a "How this tab works" box (open the paper, do the passes, timers are only a guide, then
       Journal), after Arun asked on Day 2 what to do there (16 Dec).
     - 16 Dec: first push of this batch failed on Vercel: Google Fonts download failed at build time
