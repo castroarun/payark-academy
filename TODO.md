@@ -351,3 +351,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [ ] Clips: pick exact moments from transcripts instead of chapter starts.
 - [ ] Listen mode (official podcast audio, lock-screen controls) for Podcast Lab and Mindset.
 - [ ] Nuggets from his own notes (quotes, fact-check questions): needs an in-app "make nuggets from my notes" step.
+
+### 19 Dec 2026 (later)
+- Bloodwork progress now counts the whole course (Arun: "the bar should be according to the completion of this entire set"):
+  ~62 Part 1 lessons (12 written + planned units, one per marker group in PLANNED_UNITS.lessons, an estimate) + 40 Part 2
+  cases = COURSE_STEPS in src/data/bloodwork/index.ts. Card badge shows "% of course"; overview shows Course done %, lessons
+  / ~62, cases / 40. Update the estimates as units are written; count finished cases in once Part 2 exists.
+- Nuggets: no start screen (Arun: "the moment I come to this spot, it should start playing"). Plays at once; sound is on
+  straight away when he arrives from inside the app (browser user activation), otherwise it plays muted with a
+  "Tap for sound" pill and the first tap/swipe/key turns the voice on. Clips unmute in place (no restart).

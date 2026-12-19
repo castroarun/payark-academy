@@ -19,6 +19,13 @@ export default function ClipPlayer({ youtubeId, start, end, title, sound }: { yo
   const [pos, setPos] = useState(0); // seconds into the clip
   const [state, setState] = useState<"loading" | "playing" | "paused" | "ended">("loading");
   const len = Math.max(1, end - start);
+  // Sound can switch on after the first tap: unmute the running player instead of restarting it.
+  const soundRef = useRef(sound);
+  useEffect(() => {
+    soundRef.current = sound;
+    const p = player.current;
+    if (p) { if (sound) p.unMute?.(); else p.mute?.(); }
+  }, [sound]);
 
   useEffect(() => {
     if (mode !== "api" || !holder.current) return;
@@ -48,7 +55,7 @@ export default function ClipPlayer({ youtubeId, start, end, title, sound }: { yo
         player.current = new YT.Player(mount, {
           host: "https://www.youtube-nocookie.com",
           videoId: youtubeId,
-          playerVars: { start, end, autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, mute: sound ? 0 : 1 },
+          playerVars: { start, end, autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, mute: soundRef.current ? 0 : 1 },
           events: {
             onStateChange: (e) => {
               window.clearInterval(timer);
@@ -77,7 +84,7 @@ export default function ClipPlayer({ youtubeId, start, end, title, sound }: { yo
       player.current = null;
       mount.remove();
     };
-  }, [mode, youtubeId, start, end, len, sound]);
+  }, [mode, youtubeId, start, end, len]);
 
   if (mode === "plain") {
     const src = `https://www.youtube-nocookie.com/embed/${youtubeId}?start=${start}&end=${end}&autoplay=1&playsinline=1&rel=0&modestbranding=1${sound ? "" : "&mute=1"}`;

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { BLOODWORK, LESSONS, PLANNED_UNITS, UNITS, lessonHref, lessonKey } from "@/data/bloodwork";
+import { BLOODWORK, CASES_PLANNED, COURSE_STEPS, LESSONS, PLANNED_LESSONS, PLANNED_UNITS, UNITS, lessonHref, lessonKey } from "@/data/bloodwork";
 import { completedLessons, currentLesson, isLessonComplete, isLessonOpen, lessonRecord, questionRight, useBloodworkProgress, type BloodworkProgress } from "@/lib/bloodwork-progress";
 import { correctSet } from "./QuickCheck";
 import { download } from "@/lib/research-export";
@@ -32,7 +32,7 @@ export default function BloodworkOverview() {
   const [msg, setMsg] = useState("");
   const done = completedLessons(progress);
   const cur = currentLesson(progress);
-  const pct = Math.round((100 * done) / LESSONS.length);
+  const pct = Math.round((100 * done) / COURSE_STEPS); // whole course: all Part 1 lessons + Part 2 cases
   const asked = LESSONS.reduce((n, l) => n + lessonRecord(progress, l).chat.filter((c) => c.role === "user").length, 0);
 
   const unitScore = (lessons: typeof LESSONS) => {
@@ -72,7 +72,7 @@ export default function BloodworkOverview() {
           <div className="hero-body">
             <div className="row wrap" style={{ gap: 8 }}>
               <span className="pill ok">{done ? "Up next" : "Start here"}</span>
-              <span className="faint" style={{ fontSize: 13 }}>Lesson {LESSONS.indexOf(cur) + 1} of {LESSONS.length}</span>
+              <span className="faint" style={{ fontSize: 13 }}>Lesson {LESSONS.indexOf(cur) + 1} of ~{PLANNED_LESSONS}</span>
             </div>
             <h2>{cur.title}</h2>
             <p className="muted" style={{ fontSize: 14 }}>{cur.oneLine}</p>
@@ -82,10 +82,13 @@ export default function BloodworkOverview() {
             </div>
           </div>
           <div className="rl-hero-stats">
-            <div className="stat"><span className="label">Lessons done</span><b>{done}<span className="faint" style={{ fontSize: 15, fontWeight: 500 }}> / {LESSONS.length}</span></b></div>
+            <div className="stat"><span className="label">Course done</span><b>{pct}%</b></div>
+            <div className="stat"><span className="label">Lessons done</span><b>{done}<span className="faint" style={{ fontSize: 15, fontWeight: 500 }}> / ~{PLANNED_LESSONS}</span></b></div>
+            <div className="stat"><span className="label">Cases done</span><b>0<span className="faint" style={{ fontSize: 15, fontWeight: 500 }}> / {CASES_PLANNED}</span></b></div>
             <div className="stat"><span className="label">Units</span><b>{UNITS.length}<span className="faint" style={{ fontSize: 15, fontWeight: 500 }}> of {UNITS.length + PLANNED_UNITS.length}</span></b></div>
             <div className="stat"><span className="label">Questions asked</span><b>{asked}</b></div>
             <div className="bar" style={{ gridColumn: "1 / -1" }} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress"><span style={{ width: `${pct}%` }} /></div>
+            <p className="faint" style={{ gridColumn: "1 / -1", fontSize: 12, margin: 0 }}>Whole course: ~{PLANNED_LESSONS} lessons in Part 1 ({LESSONS.length} written so far; the rest are estimates, one per marker group) and {CASES_PLANNED} cases in Part 2.</p>
           </div>
         </section>
 

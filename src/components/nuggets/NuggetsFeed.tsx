@@ -187,15 +187,17 @@ export default function NuggetsFeed() {
   const [limit, setLimit] = useState(NUGGETS.setSize);
   const [active, setActive] = useState(0);
   const [started, setStarted] = useState(false);
+  // Browsers only allow sound after the person has touched the page. Coming in from inside the app
+  // (bell, menu, banner) already counts; opening the link directly plays muted until the first tap.
+  const [unlocked, setUnlocked] = useState(false);
   const [toast, setToast] = useState("");
   const feed = useRef<HTMLDivElement>(null);
-  const sound = state.sound;
+  const sound = state.sound && unlocked;
 
   // Build the order when the feed starts or the filter changes, from the state at that moment
   // (so it doesn't reshuffle while swiping).
   const load = (f: Filter) => {
     setFilter(f);
-    // eslint-disable-next-line react-hooks/purity -- runs in click handlers only
     setQueue(buildQueue(ALL_SHORTS, readNuggets(), f, Date.now()));
     setLimit(NUGGETS.setSize);
     setActive(0);
@@ -237,12 +239,31 @@ export default function NuggetsFeed() {
   }, [go]);
 
   const flash = (t: string) => { setToast(t); setTimeout(() => setToast(""), 1800); };
-  const start = () => {
-    const f = new URLSearchParams(window.location.search).get("f");
-    load(f === "new" || f === "saved" ? f : filter);
-    setStarted(true);
-    if (sound && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
-  };
+  // Start playing as soon as the page opens, like Shorts: no start screen.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const f = new URLSearchParams(window.location.search).get("f");
+      load(f === "new" || f === "saved" ? f : "all");
+      setStarted(true);
+      const nav = navigator as Navigator & { userActivation?: { hasBeenActive: boolean } };
+      if (nav.userActivation?.hasBeenActive) setUnlocked(true);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  // First tap, swipe or key anywhere turns the voice on.
+  useEffect(() => {
+    if (unlocked) return;
+    const on = () => {
+      if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
+      setUnlocked(true);
+    };
+    const opts = { once: true, capture: true } as const;
+    window.addEventListener("pointerdown", on, opts);
+    window.addEventListener("touchstart", on, opts);
+    window.addEventListener("keydown", on, opts);
+    return () => { window.removeEventListener("pointerdown", on, opts); window.removeEventListener("touchstart", on, opts); window.removeEventListener("keydown", on, opts); };
+  }, [unlocked]);
   const onMadeDone = useCallback(() => { /* stays on the end card; the user swipes on */ }, []);
 
   const toNotes = (s: Short) => {
@@ -265,29 +286,15 @@ export default function NuggetsFeed() {
         <nav className="ng-chips" aria-label="Filter">
           {chips.map((c) => <button key={c.id} type="button" className={filter === c.id ? "on" : ""} onClick={() => load(c.id)}>{c.label}</button>)}
         </nav>
-        <button type="button" className="ng-bell in-feed" onClick={() => { if (!started) setStarted(true); load("new"); }} aria-label={newCount ? `${newCount} new` : "New"}>
+        <button type="button" className="ng-bell in-feed" onClick={() => load("new")} aria-label={newCount ? `${newCount} new` : "New"}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" /></svg>
           {newCount > 0 && <span className="ng-bell-n">{newCount > 9 ? "9+" : newCount}</span>}
         </button>
-        <button type="button" className="ng-sound" onClick={() => setSound(!sound)} aria-label={sound ? "Turn sound off" : "Turn sound on"}>{sound ? "🔊" : "🔇"}</button>
+        <button type="button" className="ng-sound" onClick={() => setSound(!state.sound)} aria-label={state.sound ? "Turn sound off" : "Turn sound on"}>{state.sound ? "🔊" : "🔇"}</button>
       </header>
 
       <div className="ng-feed" ref={feed}>
-        {!started && (
-          <section className="ng-slide">
-            <div className="ng-card ng-start">
-              <span className="ng-start-mark">◆</span>
-              <h1>Nuggets</h1>
-              <p>Short, sourced pieces from your own courses: research, bloodwork, podcasts, mindset and the Bible. Swipe up for the next one.</p>
-              <ul>
-                <li>★ Save the ones you love</li>
-                <li>↻ &ldquo;Again&rdquo; brings one back after {AGAIN_DAYS.join(", then ")} days</li>
-                <li>A set is {NUGGETS.setSize}. Then it stops, on purpose.</li>
-              </ul>
-              <button type="button" className="ng-go" onClick={start}>Start {sound ? "with sound" : "(sound off)"}</button>
-            </div>
-          </section>
-        )}
+        {!started && <section className="ng-slide"><div className="ng-card ng-start" /></section>}
         {started && shown.length === 0 && (
           <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a nugget to save it here." : filter === "new" ? "Nothing new right now. The update agent looks for new papers and updates on Tuesday and Friday nights." : "No nuggets for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
         )}
@@ -352,6 +359,7 @@ export default function NuggetsFeed() {
           <button type="button" onClick={() => go(1)} aria-label="Next">▼</button>
         </div>
       )}
+      {started && state.sound && !unlocked && <div className="ng-tapsound" aria-hidden="true">🔊 Tap for sound</div>}
       {toast && <div className="ng-toast" role="status">{toast}</div>}
     </div>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { BLOODWORK, LESSONS, lessonHref, lessonKey, neighbours, unitById } from "@/data/bloodwork";
+import { BLOODWORK, LESSONS, PLANNED_LESSONS, lessonHref, lessonKey, neighbours, unitById } from "@/data/bloodwork";
 import type { Lesson, Widget } from "@/data/bloodwork/types";
 import { isLessonComplete, isLessonOpen, lessonRecord, useBloodworkProgress, type ChatMessage, type LessonRecord } from "@/lib/bloodwork-progress";
 import { Icon, ICONS, SiteTopBar } from "@/components/site/SiteParts";
@@ -154,7 +154,7 @@ export default function LessonView({ lesson: l }: { lesson: Lesson }) {
         </nav>
         <div className="row wrap" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
           <div className="stack" style={{ gap: 6, maxWidth: 780 }}>
-            <span className="label">Lesson {idx + 1} of {LESSONS.length}{complete ? " · Complete" : ""}</span>
+            <span className="label">Lesson {idx + 1} of ~{PLANNED_LESSONS}{complete ? " · Complete" : ""}</span>
             <h1>{l.title}</h1>
             <p className="muted" style={{ fontSize: 16 }}>{l.oneLine}</p>
             {(l.aka?.length || l.loinc?.length) ? (

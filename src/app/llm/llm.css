@@ -1013,3 +1013,4 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .ng-clipp-bar input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #ef4444; border: 0; }
 .llm .ng-clipp-bar { padding-right: 56px; }
 @media (min-width: 720px) { .llm .ng-clipp-bar { padding-right: 0; } }
+.llm .ng-tapsound { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); z-index: 6; background: #fff; color: #0b0f1a; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 20px #0006; pointer-events: none; animation: ng-up 0.4s ease both; }

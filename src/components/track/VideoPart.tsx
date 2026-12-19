@@ -24,6 +24,8 @@ export interface YTPlayer {
   pauseVideo(): void;
   getPlayerState(): number;
   destroy(): void;
+  mute?(): void;
+  unMute?(): void;
 }
 
 interface YTPlayerOptions {
