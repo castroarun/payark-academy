@@ -345,6 +345,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       400 vs 1200 IU vitamin D in infancy, with check) and `u-20261219-ada-2027` (ADA Standards of Care 2027, from ADA's press
       release of 14 Dec 2026). PubMed record pages were blocked for most other candidates this run, so they were left out.
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
+- [x] Clip timeline (19 Dec, Arun asked): clips now show their own bar, 0:00 → 1:00, instead of the whole video's timeline.
+      `src/components/nuggets/ClipPlayer.tsx` (YouTube API with controls hidden; tap to pause/play, drag to move within the
+      clip, "Play again" at the end; plain embed fallback if the API can't load). Tested with a stub player; check on phone.
 - [ ] Clips: pick exact moments from transcripts instead of chapter starts.
 - [ ] Listen mode (official podcast audio, lock-screen controls) for Podcast Lab and Mindset.
 - [ ] Nuggets from his own notes (quotes, fact-check questions): needs an in-app "make nuggets from my notes" step.

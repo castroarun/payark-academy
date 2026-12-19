@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SceneVisual, { NgIcon } from "@/components/nuggets/Visuals";
 import { ALL_SHORTS, NUGGETS, TOPICS, isNewItem, topicOf } from "@/data/shorts";
+import ClipPlayer from "./ClipPlayer";
 import type { ClipShort, MadeShort, Short, ShortTopic } from "@/data/shorts/types";
 import { AGAIN_DAYS, readNuggets, recOf, useNuggets, type NuggetsState } from "@/lib/nuggets-progress";
 import { appendToNote } from "@/lib/notes";
@@ -156,7 +157,6 @@ const fmtT = (sec: number) => `${Math.floor(sec / 3600) ? `${Math.floor(sec / 36
 function ClipCard({ s, active, started, sound }: { s: ClipShort; active: boolean; started: boolean; sound: boolean }) {
   const [tapped, setTapped] = useState(false);
   const play = active && (started || tapped);
-  const src = `https://www.youtube-nocookie.com/embed/${s.youtubeId}?start=${s.start}&end=${s.end}&autoplay=1&playsinline=1&rel=0&modestbranding=1${sound ? "" : "&mute=1"}`;
   return (
     <div className="ng-clip">
       <div className="ng-clip-bg" style={{ backgroundImage: `url(https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg)` }} aria-hidden="true" />
@@ -164,15 +164,15 @@ function ClipCard({ s, active, started, sound }: { s: ClipShort; active: boolean
         <span className="ng-clip-tag">▶ 1-minute clip · from {fmtT(s.start)}</span>
         <h2>{s.title}</h2>
       </div>
-      <div className="ng-clip-video">
-        {play ? (
-          <iframe src={src} title={s.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        ) : (
+      {play ? (
+        <ClipPlayer youtubeId={s.youtubeId} start={s.start} end={s.end} title={s.title} sound={sound} />
+      ) : (
+        <div className="ng-clip-video">
           <button type="button" className="ng-clip-play" onClick={() => setTapped(true)} style={{ backgroundImage: `url(https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg)` }} aria-label={`Play: ${s.title}`}>
             <span>▶</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
       <p className="ng-clip-why">{s.why}</p>
       <div className="ng-foot"><span className="ng-src">{s.show}</span></div>
     </div>

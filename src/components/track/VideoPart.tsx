@@ -17,7 +17,7 @@ import type { TrackVideoPart as LlmVideoPart } from "@/data/tracks/types";
 
 export const VIDEO_EVENT = "payark-video";
 
-interface YTPlayer {
+export interface YTPlayer {
   getCurrentTime(): number;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   playVideo(): void;
@@ -32,6 +32,7 @@ interface YTPlayerOptions {
   playerVars: Record<string, number | string>;
   events: {
     onStateChange?: (e: { data: number }) => void;
+    onReady?: () => void;
   };
 }
 
@@ -49,7 +50,7 @@ declare global {
 
 let apiPromise: Promise<YTNamespace> | null = null;
 
-function loadYouTubeApi(): Promise<YTNamespace> {
+export function loadYouTubeApi(): Promise<YTNamespace> {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   if (apiPromise) return apiPromise;
   apiPromise = new Promise<YTNamespace>((resolve, reject) => {
