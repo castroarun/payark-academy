@@ -341,6 +341,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       once seen. Data: `src/data/shorts/updates.ts` (agent appends at the end; never change earlier ids).
 - [x] Update agent: claude.ai scheduled task "Nuggets: new research & updates", Tue + Fri 22:43 IST. Finds new papers,
       guidelines and episodes outside the courses, writes 3–5 update nuggets, checks, builds, pushes to main.
+- [x] 19 Dec 2026 update run: 2 new. `u-20261219-vitd-kids` (Hauta-Alus 2026, JAMA Netw Open, PMID 43153224, 1 Dec 2026;
+      400 vs 1200 IU vitamin D in infancy, with check) and `u-20261219-ada-2027` (ADA Standards of Care 2027, from ADA's press
+      release of 14 Dec 2026). PubMed record pages were blocked for most other candidates this run, so they were left out.
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [ ] Clips: pick exact moments from transcripts instead of chapter starts.
 - [ ] Listen mode (official podcast audio, lock-screen controls) for Podcast Lab and Mindset.
