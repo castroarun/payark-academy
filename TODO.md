@@ -360,3 +360,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - Nuggets: no start screen (Arun: "the moment I come to this spot, it should start playing"). Plays at once; sound is on
   straight away when he arrives from inside the app (browser user activation), otherwise it plays muted with a
   "Tap for sound" pill and the first tap/swipe/key turns the voice on. Clips unmute in place (no restart).
+- Nuggets voice on phones (19 Dec, Arun: "there is no audio"): the tap that switched sound on also paused the nugget
+  under it (fixed: taps within 0.8 s of unlocking don't pause); after unlocking, the current nugget restarts from scene 1
+  with the voice; on Android no voice is forced (phone default, lang en-IN); if the voice is blocked or never starts
+  (error, or nothing within 2.5 s), the big "Tap for sound" button comes back. Quick checks stay (Arun: keep the quiz).

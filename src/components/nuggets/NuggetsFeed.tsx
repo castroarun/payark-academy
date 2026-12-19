@@ -48,14 +48,19 @@ export function buildQueue(all: Short[], s: NuggetsState, filter: Filter, now: n
 }
 
 // ── Speech ─────────────────────────────────────────────────
+/** When sound was last switched on by a tap: that same tap must not also pause the nugget underneath. */
+let unlockAt = 0;
+const isAndroid = () => typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
 function pickVoice(): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-  const vs = window.speechSynthesis.getVoices();
+  // On Android, forcing a voice (often a network voice) can play nothing: let the phone use its default.
+  if (isAndroid()) return null;
+  const vs = window.speechSynthesis.getVoices().filter((v) => v.localService !== false);
   return vs.find((v) => v.lang === "en-IN") ?? vs.find((v) => v.lang === "en-GB") ?? vs.find((v) => v.lang.startsWith("en")) ?? null;
 }
 const estMs = (text: string) => Math.max(2200, text.split(/\s+/).length * 360 + 700);
 
-function MadeCard({ s, active, started, sound, onDone }: { s: MadeShort; active: boolean; started: boolean; sound: boolean; onDone: () => void }) {
+function MadeCard({ s, active, started, sound, onDone, onSoundFail }: { s: MadeShort; active: boolean; started: boolean; sound: boolean; onDone: () => void; onSoundFail: () => void }) {
   const [scene, setScene] = useState(0);
   const [paused, setPaused] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -85,27 +90,38 @@ function MadeCard({ s, active, started, sound, onDone }: { s: MadeShort; active:
     const tick = setInterval(() => { wi = Math.min(words - 1, wi + 1); setWord(wi); }, (est - 700) / words);
     const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
     if (sound && synth) {
-      synth.cancel();
+      if (synth.speaking || synth.pending) synth.cancel();
       const u = new SpeechSynthesisUtterance(cur.say);
       const v = pickVoice();
-      if (v) { u.voice = v; u.lang = v.lang; }
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-IN"; }
       u.rate = 1.02;
-      u.onend = advance;
-      u.onerror = advance;
-      timers.push(setTimeout(() => { if (!done) synth.speak(u); }, 80)); // Chrome can drop a speak() right after cancel()
+      let startedAt = 0;
+      u.onstart = () => { startedAt = Date.now(); };
+      u.onend = () => {
+        // Ended almost at once without really speaking: the phone blocked or dropped the voice.
+        if (!startedAt && Date.now() - t0 < 600 && words > 3) onSoundFail();
+        advance();
+      };
+      u.onerror = (e) => {
+        if (e.error !== "interrupted" && e.error !== "canceled") onSoundFail();
+        advance();
+      };
+      timers.push(setTimeout(() => { if (!done) { synth.resume(); synth.speak(u); } }, 80)); // Chrome can drop a speak() right after cancel()
+      // Nothing started within 2.5 s: treat it as blocked, so the "Tap for sound" button comes back.
+      timers.push(setTimeout(() => { if (!done && !startedAt && !synth.speaking) onSoundFail(); }, 2500));
       timers.push(setTimeout(advance, est * 2 + 1500)); // some phones never fire onend
     } else {
       timers.push(setTimeout(advance, est));
     }
     return () => { done = true; clearInterval(tick); timers.forEach(clearTimeout); synth?.cancel(); };
-  }, [active, started, paused, ended, scene, sound, s, onDone, run]);
+  }, [active, started, paused, ended, scene, sound, s, onDone, onSoundFail, run]);
 
 
   const cur = s.scenes[scene];
   const replay = () => { setScene(0); setEnded(false); setPaused(false); setWord(-1); setRun((r) => r + 1); };
 
   return (
-    <div className="ng-made" onClick={(e) => { if ((e.target as HTMLElement).closest("button,a")) return; if (!ended) setPaused((p) => !p); }}>
+    <div className="ng-made" onClick={(e) => { if ((e.target as HTMLElement).closest("button,a")) return; if (Date.now() - unlockAt < 800) return; if (!ended) setPaused((p) => !p); }}>
       <div className="ng-segs" aria-hidden="true">
         {s.scenes.map((sc, i) => (
           <span key={i} className="ng-seg">
@@ -255,7 +271,9 @@ export default function NuggetsFeed() {
   useEffect(() => {
     if (unlocked) return;
     const on = () => {
-      if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
+      // Speak something real inside the tap itself: Android only lets speech start from a user gesture.
+      if ("speechSynthesis" in window) { const sy = window.speechSynthesis; sy.cancel(); sy.resume(); const u = new SpeechSynthesisUtterance("."); u.lang = "en-IN"; sy.speak(u); }
+      unlockAt = Date.now();
       setUnlocked(true);
     };
     const opts = { once: true, capture: true } as const;
@@ -265,6 +283,7 @@ export default function NuggetsFeed() {
     return () => { window.removeEventListener("pointerdown", on, opts); window.removeEventListener("touchstart", on, opts); window.removeEventListener("keydown", on, opts); };
   }, [unlocked]);
   const onMadeDone = useCallback(() => { /* stays on the end card; the user swipes on */ }, []);
+  const onSoundFail = useCallback(() => setUnlocked(false), []);
 
   const toNotes = (s: Short) => {
     const body = s.kind === "made"
@@ -313,7 +332,7 @@ export default function NuggetsFeed() {
                 {s.fresh && <div className="ng-fresh"><b>NEW</b> {s.fresh.kind} · published {s.fresh.published}</div>}
                 {s.kind === "made" && <h3 className="ng-title">{s.title}</h3>}
                 {near ? (s.kind === "made"
-                  ? <MadeCard key={`${s.id}:${i === active}`} s={s} active={i === active} started={started} sound={sound} onDone={onMadeDone} />
+                  ? <MadeCard key={`${s.id}:${i === active}:${i === active && sound}`} s={s} active={i === active} started={started} sound={sound} onDone={onMadeDone} onSoundFail={onSoundFail} />
                   : <ClipCard key={`${s.id}:${i === active}`} s={s} active={i === active} started={started} sound={sound} />) : <div className="ng-made" />}
                 {review && (
                   <div className="ng-review-bar">
@@ -359,7 +378,7 @@ export default function NuggetsFeed() {
           <button type="button" onClick={() => go(1)} aria-label="Next">▼</button>
         </div>
       )}
-      {started && state.sound && !unlocked && <div className="ng-tapsound" aria-hidden="true">🔊 Tap for sound</div>}
+      {started && state.sound && !unlocked && <button type="button" className="ng-tapsound">🔊 Tap for sound</button>}
       {toast && <div className="ng-toast" role="status">{toast}</div>}
     </div>
   );
