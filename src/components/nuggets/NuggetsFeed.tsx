@@ -267,6 +267,21 @@ export default function NuggetsFeed() {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  // Keep the screen awake while Nuggets is open (Arun: "the display should not go off" while watching).
+  // The power button still turns it off. Browsers drop the lock when the tab is hidden, so take it again on return.
+  useEffect(() => {
+    if (!started) return;
+    type Lock = { release: () => Promise<void> };
+    const nav = navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<Lock> } };
+    if (!nav.wakeLock) return;
+    let lock: Lock | null = null;
+    let gone = false;
+    const take = () => { if (document.visibilityState === "visible") nav.wakeLock!.request("screen").then((l) => { if (gone) l.release(); else lock = l; }).catch(() => {}); };
+    take();
+    document.addEventListener("visibilitychange", take);
+    return () => { gone = true; document.removeEventListener("visibilitychange", take); lock?.release().catch(() => {}); };
+  }, [started]);
+
   // First tap, swipe or key anywhere turns the voice on.
   useEffect(() => {
     if (unlocked) return;
