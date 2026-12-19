@@ -88,7 +88,10 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - Mixed by topic, never two from the same paper or video back to back; sets of 12 then a stop card ("6 more").
   Save (★), "Again" (comes back after 1, 3, 7 days until "Got it"), send to My notes (`nuggets:saved`), quick check
   questions (same no-easy-options rule).
-- Agreed next: a weekly scheduled batch of new nuggets; a "Listen" mode for Podcast Lab and Mindset using each show's
+- **New list + update agent (19 Dec):** a claude.ai scheduled task ("Nuggets: new research & updates", Tue and Fri
+  nights IST) adds new papers, guideline changes and new episodes from his shows to `src/data/shorts/updates.ts`
+  (`fresh` field) and pushes; the app shows a YouTube-style bell count and a "New" list. Agent rules are in that file.
+- Agreed next: a "Listen" mode for Podcast Lab and Mindset using each show's
   official podcast audio (plays with the screen off; YouTube embeds can't). Natural recorded voice would need a TTS
   service (his choice later). He'd like nuggets to take a mild lead from his own notes (quotes, "fact check" items);
   his notes are browser-only, so that needs an in-app step.

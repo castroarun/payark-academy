@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SceneVisual, { NgIcon } from "@/components/nuggets/Visuals";
-import { ALL_SHORTS, NUGGETS, TOPICS, topicOf } from "@/data/shorts";
+import { ALL_SHORTS, NUGGETS, TOPICS, isNewItem, topicOf } from "@/data/shorts";
 import type { ClipShort, MadeShort, Short, ShortTopic } from "@/data/shorts/types";
 import { AGAIN_DAYS, readNuggets, recOf, useNuggets, type NuggetsState } from "@/lib/nuggets-progress";
 import { appendToNote } from "@/lib/notes";
@@ -17,7 +17,7 @@ import { appendToNote } from "@/lib/notes";
 // - Clips: one minute of a course video via the YouTube player (start/end).
 // ─────────────────────────────────────────────────────────────
 
-type Filter = "all" | "saved" | ShortTopic;
+type Filter = "all" | "new" | "saved" | ShortTopic;
 const DAY = 86_400_000;
 
 function seeded(seed: number) {
@@ -26,13 +26,15 @@ function seeded(seed: number) {
 }
 
 export function buildQueue(all: Short[], s: NuggetsState, filter: Filter, now: number): { short: Short; review: boolean }[] {
-  const pool = all.filter((x) => (filter === "all" ? true : filter === "saved" ? recOf(s, x.id).fav : x.topic === filter));
+  const pool = all.filter((x) => (filter === "all" ? true : filter === "new" ? isNewItem(x, now) : filter === "saved" ? recOf(s, x.id).fav : x.topic === filter));
   const rand = seeded(Math.floor(now / DAY) + 7);
   const due = pool.filter((x) => { const a = recOf(s, x.id).again; return a && a.due <= now; });
   const dueIds = new Set(due.map((x) => x.id));
   const unseen = pool.filter((x) => !dueIds.has(x.id) && !recOf(s, x.id).seen).map((x) => ({ x, r: rand() })).sort((a, b) => a.r - b.r).map((o) => o.x);
   const seen = pool.filter((x) => !dueIds.has(x.id) && recOf(s, x.id).seen).sort((a, b) => (recOf(s, a.id).lastSeen ?? 0) - (recOf(s, b.id).lastSeen ?? 0));
-  const order = [...due, ...unseen, ...seen];
+  // New updates the agent added, not yet seen, come first (after reviews that are due).
+  const freshFirst = unseen.filter((x) => isNewItem(x, now));
+  const order = [...due, ...freshFirst, ...unseen.filter((x) => !freshFirst.includes(x)), ...seen];
   const out: Short[] = [];
   while (order.length) {
     const prev = out[out.length - 1];
@@ -236,7 +238,8 @@ export default function NuggetsFeed() {
 
   const flash = (t: string) => { setToast(t); setTimeout(() => setToast(""), 1800); };
   const start = () => {
-    load(filter);
+    const f = new URLSearchParams(window.location.search).get("f");
+    load(f === "new" || f === "saved" ? f : filter);
     setStarted(true);
     if (sound && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
   };
@@ -250,7 +253,9 @@ export default function NuggetsFeed() {
     flash("Added to My notes");
   };
 
-  const chips: { id: Filter; label: string }[] = [{ id: "all", label: "For you" }, { id: "saved", label: "★ Saved" }, ...TOPICS.map((t) => ({ id: t.id as Filter, label: t.label }))];
+  const [now] = useState(() => Date.now());
+  const newCount = ALL_SHORTS.filter((x) => isNewItem(x, now) && !recOf(state, x.id).seen).length;
+  const chips: { id: Filter; label: string }[] = [{ id: "all", label: "For you" }, { id: "new", label: newCount ? `New · ${newCount}` : "New" }, { id: "saved", label: "★ Saved" }, ...TOPICS.map((t) => ({ id: t.id as Filter, label: t.label }))];
 
   return (
     <div className="ng-root">
@@ -260,6 +265,10 @@ export default function NuggetsFeed() {
         <nav className="ng-chips" aria-label="Filter">
           {chips.map((c) => <button key={c.id} type="button" className={filter === c.id ? "on" : ""} onClick={() => load(c.id)}>{c.label}</button>)}
         </nav>
+        <button type="button" className="ng-bell in-feed" onClick={() => { if (!started) setStarted(true); load("new"); }} aria-label={newCount ? `${newCount} new` : "New"}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" /></svg>
+          {newCount > 0 && <span className="ng-bell-n">{newCount > 9 ? "9+" : newCount}</span>}
+        </button>
         <button type="button" className="ng-sound" onClick={() => setSound(!sound)} aria-label={sound ? "Turn sound off" : "Turn sound on"}>{sound ? "🔊" : "🔇"}</button>
       </header>
 
@@ -280,7 +289,7 @@ export default function NuggetsFeed() {
           </section>
         )}
         {started && shown.length === 0 && (
-          <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a nugget to save it here." : "No nuggets for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
+          <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a nugget to save it here." : filter === "new" ? "Nothing new right now. The update agent looks for new papers and updates on Tuesday and Friday nights." : "No nuggets for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
         )}
         {started && shown.map(({ short: s, review }, i) => {
           const rec = recOf(state, s.id);
@@ -294,6 +303,7 @@ export default function NuggetsFeed() {
                   {review && <span className="ng-review">↻ Back for review</span>}
                   <span className="ng-from">{s.href ? <Link href={s.href}>{s.from}</Link> : s.from}</span>
                 </div>
+                {s.fresh && <div className="ng-fresh"><b>NEW</b> {s.fresh.kind} · published {s.fresh.published}</div>}
                 {s.kind === "made" && <h3 className="ng-title">{s.title}</h3>}
                 {near ? (s.kind === "made"
                   ? <MadeCard key={`${s.id}:${i === active}`} s={s} active={i === active} started={started} sound={sound} onDone={onMadeDone} />

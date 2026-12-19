@@ -1,10 +1,15 @@
 import { MADE } from "./made";
 import { CLIPS } from "./clips";
+import { UPDATES } from "./updates";
 import type { Short, ShortTopic } from "./types";
 
 export const NUGGETS = { name: "Nuggets", path: "/nuggets", storageKey: "payark-nuggets-v1", setSize: 12, moreSize: 6 };
 
-export const ALL_SHORTS: Short[] = [...MADE, ...CLIPS];
+export const ALL_SHORTS: Short[] = [...MADE, ...CLIPS, ...UPDATES];
+
+/** Items for the New list: added by the update agent in the last NEW_DAYS days. */
+export const NEW_DAYS = 30;
+export const isNewItem = (s: Short, now: number) => Boolean(s.fresh && now - Date.parse(`${s.fresh.added}T00:00:00+05:30`) < NEW_DAYS * 86_400_000);
 
 export const TOPICS: { id: ShortTopic; label: string; color: string }[] = [
   { id: "research", label: "Research", color: "#0d9488" },

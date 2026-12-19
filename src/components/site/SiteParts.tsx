@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import NewBell from "@/components/nuggets/NewBell";
 import type { User } from "@supabase/supabase-js";
 import { TRACKS } from "@/data/tracks";
 import type { PreviewTile } from "@/lib/course-summary";
@@ -99,6 +100,7 @@ export function SiteTopBar() {
           <Link href="/theology">Theology</Link>
           <Link href="/nuggets">Nuggets</Link>
         </nav>
+        <NewBell className="topbar-bell" />
         {!isSupabaseConfigured ? (
           <span className="pill" title="No database yet: progress is saved in this browser">Local preview</span>
         ) : user ? (

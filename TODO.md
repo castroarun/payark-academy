@@ -336,7 +336,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] 18 clips at chapter breaks: James Clear (7), Ryan Holiday (2), protein (4), labs (4), Iron Culture (1).
 - [x] Tested 390 px and desktop: order mixing, save, again, to-notes, saved filter, scene pacing (minimum time per scene
       so a voice that ends instantly doesn't skip scenes). YouTube embeds can't load in the test browser; check on phone.
-- [ ] Weekly scheduled batch writing new nuggets from upcoming Research/Podcast days.
+- [x] New list + bell badge (19 Dec): items with `fresh` (added by the update agent) show in "New", first in For you,
+      with a red count on a bell in the site top bar, in the Nuggets header and on the dashboard banner; count clears
+      once seen. Data: `src/data/shorts/updates.ts` (agent appends at the end; never change earlier ids).
+- [x] Update agent: claude.ai scheduled task "Nuggets: new research & updates", Tue + Fri 22:43 IST. Finds new papers,
+      guidelines and episodes outside the courses, writes 3–5 update nuggets, checks, builds, pushes to main.
+- [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [ ] Clips: pick exact moments from transcripts instead of chapter starts.
 - [ ] Listen mode (official podcast audio, lock-screen controls) for Podcast Lab and Mindset.
 - [ ] Nuggets from his own notes (quotes, fact-check questions): needs an in-app "make nuggets from my notes" step.

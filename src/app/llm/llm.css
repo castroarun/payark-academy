@@ -988,3 +988,10 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .ng-banner-text { flex: 1; display: grid; gap: 2px; }
 .llm .ng-banner-text span { font-size: 13px; color: #cbd5e1; }
 .llm .ng-banner-go { font-weight: 700; color: #f59e0b; white-space: nowrap; }
+.llm .ng-bell { position: relative; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; color: inherit; text-decoration: none; border: 0; background: transparent; cursor: pointer; }
+.llm .ng-bell.in-feed { background: #ffffff1a; color: #fff; }
+.llm .topbar-bell { color: var(--l-ink, currentColor); margin-left: auto; }
+.llm .topbar-bell:hover { background: var(--l-surface-2); }
+.llm .ng-bell-n { position: absolute; top: -2px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; line-height: 1; border: 2px solid var(--l-bg, #0b0f1a); }
+.llm .ng-fresh { margin-top: 8px; align-self: flex-start; font-size: 12px; background: #ef444426; border: 1px solid #ef444466; color: #fecaca; padding: 4px 10px; border-radius: 999px; }
+.llm .ng-fresh b { color: #fff; background: #ef4444; padding: 1px 6px; border-radius: 6px; margin-right: 4px; font-size: 10.5px; letter-spacing: 0.05em; }

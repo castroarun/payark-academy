@@ -31,8 +31,19 @@ export interface ShortCheck {
   answer: number;
 }
 
+/** Set on items the update agent adds (new papers, new guidelines, new episodes). Drives the New list and badge. */
+export interface Fresh {
+  /** What kind of news: "New paper", "New guideline", "New episode", "Update" */
+  kind: string;
+  /** When it was published by its source, as the source gives it (e.g. "12 Dec 2026") */
+  published: string;
+  /** Day it was added to the app, YYYY-MM-DD (IST) */
+  added: string;
+}
+
 interface ShortBase {
   id: string;
+  fresh?: Fresh;
   topic: ShortTopic;
   /** Items with the same group are never shown back to back (same paper, same video). */
   group: string;
