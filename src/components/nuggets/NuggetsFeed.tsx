@@ -1,0 +1,349 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import SceneVisual, { NgIcon } from "@/components/nuggets/Visuals";
+import { ALL_SHORTS, NUGGETS, TOPICS, topicOf } from "@/data/shorts";
+import type { ClipShort, MadeShort, Short, ShortTopic } from "@/data/shorts/types";
+import { AGAIN_DAYS, readNuggets, recOf, useNuggets, type NuggetsState } from "@/lib/nuggets-progress";
+import { appendToNote } from "@/lib/notes";
+
+// ─────────────────────────────────────────────────────────────
+// Nuggets: a vertical swipe feed (phone first, desktop too).
+// - Mixed by topic; never two from the same paper or video back to back.
+// - Order: due "see again" items, then unseen, then the least recently seen.
+// - A set ends after NUGGETS.setSize with a stop card (no endless scroll).
+// - Made nuggets: animated scenes + the phone's own voice (speechSynthesis).
+// - Clips: one minute of a course video via the YouTube player (start/end).
+// ─────────────────────────────────────────────────────────────
+
+type Filter = "all" | "saved" | ShortTopic;
+const DAY = 86_400_000;
+
+function seeded(seed: number) {
+  let h = seed >>> 0;
+  return () => { h = (h * 1103515245 + 12345) >>> 0; return h / 2 ** 32; };
+}
+
+export function buildQueue(all: Short[], s: NuggetsState, filter: Filter, now: number): { short: Short; review: boolean }[] {
+  const pool = all.filter((x) => (filter === "all" ? true : filter === "saved" ? recOf(s, x.id).fav : x.topic === filter));
+  const rand = seeded(Math.floor(now / DAY) + 7);
+  const due = pool.filter((x) => { const a = recOf(s, x.id).again; return a && a.due <= now; });
+  const dueIds = new Set(due.map((x) => x.id));
+  const unseen = pool.filter((x) => !dueIds.has(x.id) && !recOf(s, x.id).seen).map((x) => ({ x, r: rand() })).sort((a, b) => a.r - b.r).map((o) => o.x);
+  const seen = pool.filter((x) => !dueIds.has(x.id) && recOf(s, x.id).seen).sort((a, b) => (recOf(s, a.id).lastSeen ?? 0) - (recOf(s, b.id).lastSeen ?? 0));
+  const order = [...due, ...unseen, ...seen];
+  const out: Short[] = [];
+  while (order.length) {
+    const prev = out[out.length - 1];
+    let i = prev ? order.findIndex((x) => x.group !== prev.group && x.topic !== prev.topic) : 0;
+    if (i < 0) i = order.findIndex((x) => x.group !== prev!.group);
+    if (i < 0) i = 0;
+    out.push(order.splice(i, 1)[0]);
+  }
+  return out.map((short) => ({ short, review: dueIds.has(short.id) }));
+}
+
+// ── Speech ─────────────────────────────────────────────────
+function pickVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+  const vs = window.speechSynthesis.getVoices();
+  return vs.find((v) => v.lang === "en-IN") ?? vs.find((v) => v.lang === "en-GB") ?? vs.find((v) => v.lang.startsWith("en")) ?? null;
+}
+const estMs = (text: string) => Math.max(2200, text.split(/\s+/).length * 360 + 700);
+
+function MadeCard({ s, active, started, sound, onDone }: { s: MadeShort; active: boolean; started: boolean; sound: boolean; onDone: () => void }) {
+  const [scene, setScene] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [word, setWord] = useState(-1);
+  const [run, setRun] = useState(0); // bump to replay
+  const { state, answer } = useNuggets();
+  const chosen = recOf(state, s.id).check;
+
+  useEffect(() => {
+    if (!active || !started || paused || ended) return;
+    const cur = s.scenes[scene];
+    const words = cur.say.split(/\s+/).length;
+    const est = estMs(cur.say);
+    let done = false;
+    let wi = -1;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const t0 = Date.now();
+    const minMs = Math.max(1800, est * 0.75); // a voice that ends instantly (not ready, failed) mustn't skip the scene
+    const advance = () => {
+      if (done) return;
+      done = true;
+      const wait = Math.max(450, minMs - (Date.now() - t0));
+      timers.push(setTimeout(() => {
+        if (scene + 1 < s.scenes.length) { setScene(scene + 1); setWord(-1); } else { setEnded(true); onDone(); }
+      }, wait));
+    };
+    const tick = setInterval(() => { wi = Math.min(words - 1, wi + 1); setWord(wi); }, (est - 700) / words);
+    const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+    if (sound && synth) {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(cur.say);
+      const v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = 1.02;
+      u.onend = advance;
+      u.onerror = advance;
+      timers.push(setTimeout(() => { if (!done) synth.speak(u); }, 80)); // Chrome can drop a speak() right after cancel()
+      timers.push(setTimeout(advance, est * 2 + 1500)); // some phones never fire onend
+    } else {
+      timers.push(setTimeout(advance, est));
+    }
+    return () => { done = true; clearInterval(tick); timers.forEach(clearTimeout); synth?.cancel(); };
+  }, [active, started, paused, ended, scene, sound, s, onDone, run]);
+
+
+  const cur = s.scenes[scene];
+  const replay = () => { setScene(0); setEnded(false); setPaused(false); setWord(-1); setRun((r) => r + 1); };
+
+  return (
+    <div className="ng-made" onClick={(e) => { if ((e.target as HTMLElement).closest("button,a")) return; if (!ended) setPaused((p) => !p); }}>
+      <div className="ng-segs" aria-hidden="true">
+        {s.scenes.map((sc, i) => (
+          <span key={i} className="ng-seg">
+            <i className={i < scene || ended ? "full" : i === scene && active && started ? (paused ? "go paused" : "go") : ""} style={i === scene ? { animationDuration: `${estMs(sc.say)}ms` } : undefined} key={`${run}-${i}-${scene}`} />
+          </span>
+        ))}
+      </div>
+      {!ended ? (
+        <>
+          <div className="ng-stage" key={`${run}-${scene}`}><SceneVisual show={cur.show} /></div>
+          <p className="ng-caption" aria-live="polite">
+            {cur.say.split(/\s+/).map((w, i) => <span key={i} className={i <= word ? "on" : ""}>{w} </span>)}
+          </p>
+          {paused && <div className="ng-paused"><span>❚❚</span> Paused · tap to go on</div>}
+        </>
+      ) : (
+        <div className="ng-end">
+          {s.check ? (
+            <div className="ng-check">
+              <span className="ng-check-tag">Quick check</span>
+              <p className="ng-check-q">{s.check.q}</p>
+              {s.check.options.map((o, i) => {
+                const done = chosen !== undefined;
+                const cls = !done ? "" : i === s.check!.answer ? " right" : i === chosen ? " wrong" : " dim";
+                return (
+                  <button key={i} type="button" className={`ng-opt${cls}`} disabled={done} onClick={() => answer(s.id, i)}>
+                    <span>{o.text}</span>
+                    {done && (i === chosen || i === s.check!.answer) && <small>{o.why}</small>}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="ng-done"><NgIcon name="check" size={40} /><p>{s.title}</p></div>
+          )}
+          <button type="button" className="ng-replay" onClick={replay}>↺ Play again</button>
+        </div>
+      )}
+      <div className="ng-foot">
+        <span className="ng-src">{s.source.url ? <a href={s.source.url} target="_blank" rel="noreferrer">{s.source.label}</a> : s.source.label}</span>
+        {s.note && <span className="ng-note">{s.note}</span>}
+      </div>
+    </div>
+  );
+}
+
+const fmtT = (sec: number) => `${Math.floor(sec / 3600) ? `${Math.floor(sec / 3600)}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}` : Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+
+function ClipCard({ s, active, started, sound }: { s: ClipShort; active: boolean; started: boolean; sound: boolean }) {
+  const [tapped, setTapped] = useState(false);
+  const play = active && (started || tapped);
+  const src = `https://www.youtube-nocookie.com/embed/${s.youtubeId}?start=${s.start}&end=${s.end}&autoplay=1&playsinline=1&rel=0&modestbranding=1${sound ? "" : "&mute=1"}`;
+  return (
+    <div className="ng-clip">
+      <div className="ng-clip-bg" style={{ backgroundImage: `url(https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg)` }} aria-hidden="true" />
+      <div className="ng-clip-top">
+        <span className="ng-clip-tag">▶ 1-minute clip · from {fmtT(s.start)}</span>
+        <h2>{s.title}</h2>
+      </div>
+      <div className="ng-clip-video">
+        {play ? (
+          <iframe src={src} title={s.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        ) : (
+          <button type="button" className="ng-clip-play" onClick={() => setTapped(true)} style={{ backgroundImage: `url(https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg)` }} aria-label={`Play: ${s.title}`}>
+            <span>▶</span>
+          </button>
+        )}
+      </div>
+      <p className="ng-clip-why">{s.why}</p>
+      <div className="ng-foot"><span className="ng-src">{s.show}</span></div>
+    </div>
+  );
+}
+
+// ── Feed ───────────────────────────────────────────────────
+export default function NuggetsFeed() {
+  const { state, markSeen, toggleFav, seeAgain, gotIt, setSound } = useNuggets();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [queue, setQueue] = useState<{ short: Short; review: boolean }[]>([]);
+  const [limit, setLimit] = useState(NUGGETS.setSize);
+  const [active, setActive] = useState(0);
+  const [started, setStarted] = useState(false);
+  const [toast, setToast] = useState("");
+  const feed = useRef<HTMLDivElement>(null);
+  const sound = state.sound;
+
+  // Build the order when the feed starts or the filter changes, from the state at that moment
+  // (so it doesn't reshuffle while swiping).
+  const load = (f: Filter) => {
+    setFilter(f);
+    // eslint-disable-next-line react-hooks/purity -- runs in click handlers only
+    setQueue(buildQueue(ALL_SHORTS, readNuggets(), f, Date.now()));
+    setLimit(NUGGETS.setSize);
+    setActive(0);
+    feed.current?.scrollTo({ top: 0 });
+  };
+
+  useEffect(() => {
+    const root = feed.current;
+    if (!root) return;
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+    }, { root, threshold: 0.6 });
+    root.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [queue, limit, started]);
+
+  const shown = queue.slice(0, limit);
+  const cur = shown[active]?.short;
+  useEffect(() => {
+    if (!cur || !started) return;
+    const t = setTimeout(() => markSeen(cur.id), 3000);
+    return () => clearTimeout(t);
+  }, [cur, started, markSeen]);
+
+  const go = useCallback((d: number) => {
+    const el = feed.current;
+    if (!el) return;
+    el.scrollTo({ top: (active + d) * el.clientHeight, behavior: "smooth" });
+  }, [active]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest("input,textarea,[contenteditable]")) return;
+      if (e.key === "ArrowDown" || e.key === "j" || e.key === "PageDown") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowUp" || e.key === "k" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go]);
+
+  const flash = (t: string) => { setToast(t); setTimeout(() => setToast(""), 1800); };
+  const start = () => {
+    load(filter);
+    setStarted(true);
+    if (sound && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
+  };
+  const onMadeDone = useCallback(() => { /* stays on the end card; the user swipes on */ }, []);
+
+  const toNotes = (s: Short) => {
+    const body = s.kind === "made"
+      ? `<ul>${s.scenes.map((sc) => `<li>${sc.say}</li>`).join("")}</ul><p><em>Source: ${s.source.label}</em></p>`
+      : `<p>${s.why} <a href="https://www.youtube.com/watch?v=${s.youtubeId}&t=${s.start}s">Watch from ${fmtT(s.start)}</a> (${s.show})</p>`;
+    appendToNote("nuggets:saved", `<h3>${s.title}</h3>${body}`, { course: "Nuggets", title: "Saved from Nuggets", href: NUGGETS.path });
+    flash("Added to My notes");
+  };
+
+  const chips: { id: Filter; label: string }[] = [{ id: "all", label: "For you" }, { id: "saved", label: "★ Saved" }, ...TOPICS.map((t) => ({ id: t.id as Filter, label: t.label }))];
+
+  return (
+    <div className="ng-root">
+      <header className="ng-top">
+        <Link href="/" className="ng-home" aria-label="Back to PayArk Academy">←</Link>
+        <span className="ng-brand"><b>Nuggets</b></span>
+        <nav className="ng-chips" aria-label="Filter">
+          {chips.map((c) => <button key={c.id} type="button" className={filter === c.id ? "on" : ""} onClick={() => load(c.id)}>{c.label}</button>)}
+        </nav>
+        <button type="button" className="ng-sound" onClick={() => setSound(!sound)} aria-label={sound ? "Turn sound off" : "Turn sound on"}>{sound ? "🔊" : "🔇"}</button>
+      </header>
+
+      <div className="ng-feed" ref={feed}>
+        {!started && (
+          <section className="ng-slide">
+            <div className="ng-card ng-start">
+              <span className="ng-start-mark">◆</span>
+              <h1>Nuggets</h1>
+              <p>Short, sourced pieces from your own courses: research, bloodwork, podcasts, mindset and the Bible. Swipe up for the next one.</p>
+              <ul>
+                <li>★ Save the ones you love</li>
+                <li>↻ &ldquo;Again&rdquo; brings one back after {AGAIN_DAYS.join(", then ")} days</li>
+                <li>A set is {NUGGETS.setSize}. Then it stops, on purpose.</li>
+              </ul>
+              <button type="button" className="ng-go" onClick={start}>Start {sound ? "with sound" : "(sound off)"}</button>
+            </div>
+          </section>
+        )}
+        {started && shown.length === 0 && (
+          <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a nugget to save it here." : "No nuggets for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
+        )}
+        {started && shown.map(({ short: s, review }, i) => {
+          const rec = recOf(state, s.id);
+          const near = Math.abs(i - active) <= 1;
+          const t = topicOf(s.topic);
+          return (
+            <section key={s.id} className="ng-slide" data-i={i}>
+              <article className="ng-card" style={{ ["--ng-c" as string]: t.color }}>
+                <div className="ng-meta">
+                  <span className="ng-topic">{t.label}</span>
+                  {review && <span className="ng-review">↻ Back for review</span>}
+                  <span className="ng-from">{s.href ? <Link href={s.href}>{s.from}</Link> : s.from}</span>
+                </div>
+                {s.kind === "made" && <h3 className="ng-title">{s.title}</h3>}
+                {near ? (s.kind === "made"
+                  ? <MadeCard key={`${s.id}:${i === active}`} s={s} active={i === active} started={started} sound={sound} onDone={onMadeDone} />
+                  : <ClipCard key={`${s.id}:${i === active}`} s={s} active={i === active} started={started} sound={sound} />) : <div className="ng-made" />}
+                {review && (
+                  <div className="ng-review-bar">
+                    <button type="button" onClick={() => { gotIt(s.id); flash("Got it: won't come back"); }}>✓ Got it</button>
+                    <button type="button" onClick={() => { seeAgain(s.id); flash("Will come back later"); }}>↻ Still learning</button>
+                  </div>
+                )}
+              </article>
+              <div className="ng-actions">
+                <button type="button" className={rec.fav ? "on" : ""} onClick={() => { toggleFav(s.id); flash(rec.fav ? "Removed from Saved" : "Saved"); }} aria-pressed={!!rec.fav}><span>{rec.fav ? "★" : "☆"}</span><small>Save</small></button>
+                <button type="button" className={rec.again ? "on" : ""} onClick={() => { seeAgain(s.id); flash(`Back in ${AGAIN_DAYS[rec.again ? Math.min(rec.again.step + 1, AGAIN_DAYS.length - 1) : 0]} day(s)`); }}><span>↻</span><small>Again</small></button>
+                <button type="button" onClick={() => toNotes(s)}><span>✎</span><small>Notes</small></button>
+                {s.kind === "clip"
+                  ? <a href={`https://www.youtube.com/watch?v=${s.youtubeId}&t=${s.start}s`} target="_blank" rel="noreferrer"><span>↗</span><small>Full</small></a>
+                  : s.href && <Link href={s.href}><span>↗</span><small>Lesson</small></Link>}
+              </div>
+            </section>
+          );
+        })}
+        {started && queue.length > limit && (
+          <section className="ng-slide" data-i={shown.length}>
+            <div className="ng-card ng-start">
+              <span className="ng-start-mark">✓</span>
+              <h1>That&apos;s today&apos;s set</h1>
+              <p>{shown.length} nuggets. Good place to stop, or take a few more.</p>
+              <div className="ng-stop-btns">
+                <button type="button" className="ng-go" onClick={() => setLimit((l) => l + NUGGETS.moreSize)}>{Math.min(NUGGETS.moreSize, queue.length - limit)} more</button>
+                <Link href="/" className="ng-go ghost">Back to my courses</Link>
+              </div>
+            </div>
+          </section>
+        )}
+        {started && shown.length > 0 && queue.length <= limit && (
+          <section className="ng-slide" data-i={shown.length}>
+            <div className="ng-card ng-start"><span className="ng-start-mark">✓</span><h1>You&apos;re all caught up</h1><p>New nuggets arrive as your courses move on.</p><Link href="/" className="ng-go">Back to my courses</Link></div>
+          </section>
+        )}
+      </div>
+
+      {started && (
+        <div className="ng-nav" aria-label="Next and previous">
+          <button type="button" onClick={() => go(-1)} disabled={active === 0} aria-label="Previous">▲</button>
+          <button type="button" onClick={() => go(1)} aria-label="Next">▼</button>
+        </div>
+      )}
+      {toast && <div className="ng-toast" role="status">{toast}</div>}
+    </div>
+  );
+}
+

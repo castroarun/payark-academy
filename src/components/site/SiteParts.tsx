@@ -97,6 +97,7 @@ export function SiteTopBar() {
           <Link href="/health">Health &amp; Nutrition</Link>
           <Link href="/practice">INFS CPT</Link>
           <Link href="/theology">Theology</Link>
+          <Link href="/nuggets">Nuggets</Link>
         </nav>
         {!isSupabaseConfigured ? (
           <span className="pill" title="No database yet: progress is saved in this browser">Local preview</span>

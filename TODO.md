@@ -326,3 +326,17 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       Sources: BibleProject guide (hevel 38x), Mishnah Yadayim 3:5, NOAB dating note, Word & World 2023, BDB pardes.
 - [ ] Days 2–6 (ch. 3–12). Check each quiz with `python3 /home/claude/work/quizcheck.py` (ids e<day>q<n>, e<day>w<n>).
 - [ ] After Ecclesiastes: ask Arun which book next.
+
+## Nuggets (short swipe feed), started 19 Dec 2026
+
+- [x] `/nuggets` feed: vertical snap scroll, filters (For you, Saved, topics), sound toggle, start card (unlocks speech),
+      stop card after 12, keyboard ↑/↓ and side buttons on desktop, dashboard banner, top-nav link, icon.
+- [x] 21 made nuggets: Research Lab Days 1–12, Bloodwork (VLDL, Friedewald LDL, ratio vs non-HDL, SGPT/SGOT, fluoride tube,
+      ferritin and illness, NABL star), Bible (hevel, Hemingway). 8 with a quick check.
+- [x] 18 clips at chapter breaks: James Clear (7), Ryan Holiday (2), protein (4), labs (4), Iron Culture (1).
+- [x] Tested 390 px and desktop: order mixing, save, again, to-notes, saved filter, scene pacing (minimum time per scene
+      so a voice that ends instantly doesn't skip scenes). YouTube embeds can't load in the test browser; check on phone.
+- [ ] Weekly scheduled batch writing new nuggets from upcoming Research/Podcast days.
+- [ ] Clips: pick exact moments from transcripts instead of chapter starts.
+- [ ] Listen mode (official podcast audio, lock-screen controls) for Podcast Lab and Mindset.
+- [ ] Nuggets from his own notes (quotes, fact-check questions): needs an in-app "make nuggets from my notes" step.

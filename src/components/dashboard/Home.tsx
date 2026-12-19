@@ -9,6 +9,7 @@ import Course from "./CourseCard";
 import ResearchCard from "@/components/research/ResearchCard";
 import BloodworkCard from "@/components/bloodwork/BloodworkCard";
 import BibleCard from "@/components/bible/BibleCard";
+import NuggetsBanner from "@/components/nuggets/NuggetsBanner";
 
 // ─────────────────────────────────────────────────────────────
 // Dashboard: a "continue learning" card for the course you're furthest
@@ -103,6 +104,8 @@ export default function Home({ name }: { name: string }) {
           </div>
           <PracticeCards />
         </section>
+
+        <NuggetsBanner />
 
         <section aria-labelledby="sec-theology">
           <div className="section-head">
