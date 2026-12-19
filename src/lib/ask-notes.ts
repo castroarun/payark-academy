@@ -1,7 +1,7 @@
 // Shared by Ask Claude and page highlights: which My notes entry belongs to a page,
 // and how text is written into it.
 
-export type AskCourse = "research" | "bloodwork" | "healthspan" | "podcasts" | "mindset" | "practice";
+export type AskCourse = "research" | "bloodwork" | "healthspan" | "podcasts" | "mindset" | "practice" | "bible";
 
 export const COURSE_NAME: Record<AskCourse, string> = {
   research: "Research Lab",
@@ -10,6 +10,7 @@ export const COURSE_NAME: Record<AskCourse, string> = {
   podcasts: "Podcast Lab",
   mindset: "Mindset",
   practice: "INFS CPT Practice",
+  bible: "Bible Study",
 };
 
 /** Which course a path belongs to, for Ask Claude and page highlights (null = neither is shown). */

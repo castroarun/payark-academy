@@ -314,3 +314,15 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - Also 18 Dec: Day 4 leftover (James Clear, "Broad funnel, tight filter", 2:01–2:13) summarised for his notes
   from a published episode summary + the show's lesson list (no transcript available; members only).
 
+
+
+## Bible Study (Theology), started 19 Dec 2026
+
+- [x] Theology category, `/theology` hub, `/bible` overview, `/bible/ecclesiastes/1..6`, dashboard section, nav link, icon.
+- [x] Ecclesiastes WEB text (all 12 chapters; verses per chapter checked against the standard English count)
+      Source: TehShrike/world-english-bible json, 19 Dec 2026.
+- [x] Day 1, Ecclesiastes 1–2: warm-up (2), 14 verse notes, 7 study sections, 4 word studies, 10 cross refs,
+      BibleProject overview video (VeUiuSK81-0, id from BibleProject's own podcast page), quiz (6, balanced), reflect (3).
+      Sources: BibleProject guide (hevel 38x), Mishnah Yadayim 3:5, NOAB dating note, Word & World 2023, BDB pardes.
+- [ ] Days 2–6 (ch. 3–12). Check each quiz with `python3 /home/claude/work/quizcheck.py` (ids e<day>q<n>, e<day>w<n>).
+- [ ] After Ecclesiastes: ask Arun which book next.

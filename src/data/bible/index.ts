@@ -1,0 +1,46 @@
+import type { BibleBook, BibleStudy } from "./types";
+import { ECCLESIASTES_WEB, type ScriptureBlock } from "./text/ecclesiastes";
+import { ECCL_1 } from "./ecclesiastes/day01";
+
+// ─────────────────────────────────────────────────────────────
+// Bible Study: two chapters a day, studied in depth. All days are open
+// (Arun reads alongside his own Bible reading and jumps to where he is).
+// Progress: localStorage "payark-bible-v1" (src/lib/bible-progress.ts).
+// Notes: My notes key "bible:<book>/<day>".
+// ─────────────────────────────────────────────────────────────
+
+export const BIBLE = {
+  title: "Bible Study",
+  basePath: "/bible",
+  storageKey: "payark-bible-v1",
+  translation: "World English Bible (WEB), public domain",
+};
+
+export const BOOKS: BibleBook[] = [
+  {
+    id: "ecclesiastes",
+    name: "Ecclesiastes",
+    chapters: 12,
+    blurb: "The Preacher's search for what lasts \"under the sun\": smoke, gift and the fear of God.",
+    intro: "Twelve chapters, six days. A king tests pleasure, work, wisdom and wealth, calls it all hevel (breath, vapour), and still finds joy as a gift from God. The book ends: fear God and keep His commandments.",
+  },
+];
+
+const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB };
+
+const STUDIES: Record<string, Record<number, BibleStudy>> = {
+  ecclesiastes: { 1: ECCL_1 },
+};
+
+export const bookById = (id: string) => BOOKS.find((b) => b.id === id);
+export const daysInBook = (b: BibleBook) => Math.ceil(b.chapters / 2);
+export const chaptersForDay = (b: BibleBook, day: number) => [2 * day - 1, 2 * day].filter((c) => c <= b.chapters);
+export const studyFor = (bookId: string, day: number): BibleStudy | undefined => STUDIES[bookId]?.[day];
+export const chapterText = (bookId: string, ch: number): ScriptureBlock[] => TEXT[bookId]?.[ch] ?? [];
+export const dayHref = (bookId: string, day: number) => `${BIBLE.basePath}/${bookId}/${day}`;
+export const dayKey = (bookId: string, day: number) => `${bookId}/${day}`;
+export const dayLabel = (b: BibleBook, day: number) => {
+  const ch = chaptersForDay(b, day);
+  return `${b.name} ${ch.length > 1 ? `${ch[0]}–${ch[ch.length - 1]}` : ch[0]}`;
+};
+export const allDays = () => BOOKS.flatMap((b) => Array.from({ length: daysInBook(b) }, (_, i) => ({ book: b, day: i + 1 })));

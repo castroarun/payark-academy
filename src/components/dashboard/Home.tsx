@@ -8,6 +8,7 @@ import PracticeCards from "@/components/practice/PracticeCards";
 import Course from "./CourseCard";
 import ResearchCard from "@/components/research/ResearchCard";
 import BloodworkCard from "@/components/bloodwork/BloodworkCard";
+import BibleCard from "@/components/bible/BibleCard";
 
 // ─────────────────────────────────────────────────────────────
 // Dashboard: a "continue learning" card for the course you're furthest
@@ -101,6 +102,16 @@ export default function Home({ name }: { name: string }) {
             <Link href="/practice" className="faint" style={{ fontSize: 13 }}>Certified Personal Trainer revision: quiz rounds, mocks and viva drills</Link>
           </div>
           <PracticeCards />
+        </section>
+
+        <section aria-labelledby="sec-theology">
+          <div className="section-head">
+            <h2 id="sec-theology">Theology</h2>
+            <Link href="/theology" className="faint" style={{ fontSize: 13 }}>Bible study, two chapters a day, in depth</Link>
+          </div>
+          <div className="courses">
+            <BibleCard />
+          </div>
         </section>
 
         <section aria-labelledby="my-progress">

@@ -9,6 +9,7 @@ export const CATEGORIES = [
   { id: "technology", label: "Technology" },
   { id: "health", label: "Health & nutrition" },
   { id: "fintech", label: "Fintech" },
+  { id: "theology", label: "Theology" },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
