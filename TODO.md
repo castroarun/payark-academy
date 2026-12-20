@@ -437,3 +437,4 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ## DojoTV / Bytes navigation, 20 Dec 2026
 - [x] Bytes button in DojoTV's header (block-play icon) and a Bytes row in the right rail; a "Dojo TV" button on the Bytes page goes back.
 - [x] DojoTV has its own home-screen app: `public/dojotv.webmanifest` (name DojoTV, opens /dojo, share target kept), icons `public/dojotv-192/512.png`, `src/app/dojo/apple-icon.png`. Arun's old "Nuggets" shortcut must be removed and DojoTV added again from /dojo.
+- [x] Bytes restyled to DojoTV's look (20 Dec, Arun: "not in line with Dojo TV"): white/black page and header follow the app's light/dark switch (same toggle as DojoTV), "bytes" logo, YouTube-style chips, grey round action/nav buttons on desktop, DojoTV button top right, end cards go "Back to DojoTV". The bytes themselves stay dark like Shorts. Original CSS kept in work/orig/llm.css.bak-bytes.

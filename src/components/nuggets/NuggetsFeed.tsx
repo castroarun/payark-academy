@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BytesMark, DojoMark } from "@/components/dojo/bits";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SceneVisual, { NgIcon } from "@/components/nuggets/Visuals";
 import { ALL_SHORTS, NUGGETS, TOPICS, isNewItem, topicOf } from "@/data/shorts";
@@ -316,17 +317,18 @@ export default function NuggetsFeed() {
   return (
     <div className="ng-root">
       <header className="ng-top">
-        <Link href="/" className="ng-home" aria-label="Back to PayArk Academy">←</Link>
-        <span className="ng-brand"><b>Bytes</b></span>
+        <Link href="/bytes" className="ng-logo" aria-label="Bytes"><BytesMark size={28} />bytes</Link>
         <nav className="ng-chips" aria-label="Filter">
           {chips.map((c) => <button key={c.id} type="button" className={filter === c.id ? "on" : ""} onClick={() => load(c.id)}>{c.label}</button>)}
         </nav>
-        <button type="button" className="ng-bell in-feed" onClick={() => load("new")} aria-label={newCount ? `${newCount} new` : "New"}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" /></svg>
+        <button type="button" className="ng-bell in-feed" onClick={() => load("new")} aria-label={newCount ? `${newCount} new` : "New"} title="New">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" /></svg>
           {newCount > 0 && <span className="ng-bell-n">{newCount > 9 ? "9+" : newCount}</span>}
         </button>
-        <Link href="/dojo" className="ng-home" aria-label="Open DojoTV" title="DojoTV" style={{ width: "auto", padding: "0 10px", borderRadius: 18, fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>Dojo<span style={{ background: "#ef4444", borderRadius: 4, padding: "0 4px", marginLeft: 2, fontSize: 11 }}>TV</span></Link>
-        <button type="button" className="ng-sound" onClick={() => setSound(!state.sound)} aria-label={state.sound ? "Turn sound off" : "Turn sound on"}>{state.sound ? "🔊" : "🔇"}</button>
+        <button type="button" className="ng-sound" onClick={() => setSound(!state.sound)} aria-label={state.sound ? "Turn sound off" : "Turn sound on"} title={state.sound ? "Sound on" : "Sound off"}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />{state.sound ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5m0-5-5 5" />}</svg>
+        </button>
+        <Link href="/dojo" className="ng-dojo" aria-label="Back to DojoTV" title="Back to DojoTV"><DojoMark size={24} /><span>Dojo<i>TV</i></span></Link>
       </header>
 
       <div className="ng-feed" ref={feed}>
@@ -377,14 +379,14 @@ export default function NuggetsFeed() {
               <p>{shown.length} bytes. Good place to stop, or take a few more.</p>
               <div className="ng-stop-btns">
                 <button type="button" className="ng-go" onClick={() => setLimit((l) => l + NUGGETS.moreSize)}>{Math.min(NUGGETS.moreSize, queue.length - limit)} more</button>
-                <Link href="/" className="ng-go ghost">Back to my courses</Link>
+                <Link href="/dojo" className="ng-go ghost">Back to DojoTV</Link>
               </div>
             </div>
           </section>
         )}
         {started && shown.length > 0 && queue.length <= limit && (
           <section className="ng-slide" data-i={shown.length}>
-            <div className="ng-card ng-start"><span className="ng-start-mark">✓</span><h1>You&apos;re all caught up</h1><p>New bytes arrive as your courses move on.</p><Link href="/" className="ng-go">Back to my courses</Link></div>
+            <div className="ng-card ng-start"><span className="ng-start-mark">✓</span><h1>You&apos;re all caught up</h1><p>New bytes arrive as your courses move on.</p><Link href="/dojo" className="ng-go">Back to DojoTV</Link></div>
           </section>
         )}
       </div>

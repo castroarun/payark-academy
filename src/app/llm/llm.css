@@ -849,22 +849,39 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .bb-thumb-word { font-family: "Times New Roman", serif; font-size: 56px; color: rgba(255, 255, 255, 0.9); }
 
 /* ── Nuggets (src/components/nuggets) ─────────────────────────── */
-.llm .ng-root { position: fixed; inset: 0; background: #0b0f1a; color: #f8fafc; z-index: 40; }
-.llm .ng-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: linear-gradient(#0b0f1a99, #0b0f1a00); pointer-events: none; }
-.llm .ng-top > * { pointer-events: auto; }
-.llm .ng-home, .llm .ng-sound { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #ffffff1a; color: #fff; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; }
-.llm .ng-brand { font-size: 17px; letter-spacing: 0.02em; flex: none; }
-.llm .ng-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+/* Bytes (20 Dec 2026): DojoTV's YouTube-like look; page, header and buttons follow the app's light/dark switch.
+   The bytes themselves stay dark, like Shorts videos. */
+.llm .ng-root { --ng-bg: #fff; --ng-ink: #0f0f0f; --ng-muted: #606060; --ng-chip: #f2f2f2; --ng-chip-hover: #e5e5e5; --ng-chip-on: #0f0f0f; --ng-chip-on-ink: #fff;
+  position: fixed; inset: 0; background: var(--ng-bg); color: var(--ng-ink); z-index: 40; font-family: Roboto, "Segoe UI", Arial, sans-serif; }
+html[data-llm-theme="dark"] .llm .ng-root { --ng-bg: #0f0f0f; --ng-ink: #f1f1f1; --ng-muted: #aaaaaa; --ng-chip: #272727; --ng-chip-hover: #3f3f3f; --ng-chip-on: #f1f1f1; --ng-chip-on-ink: #0f0f0f; }
+.llm .ng-card { color: #f8fafc; }
+.llm .ng-top { position: absolute; top: 0; left: 0; right: 0; height: 56px; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--ng-bg); }
+.llm .ng-logo { display: flex; align-items: center; gap: 6px; flex: none; color: var(--ng-ink); text-decoration: none; font-family: Inter, Roboto, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.8px; }
+.llm .ng-dojo { flex: none; height: 36px; padding: 0 12px 0 8px; border-radius: 18px; background: var(--ng-chip); color: var(--ng-ink); display: flex; align-items: center; gap: 6px; text-decoration: none; font-family: Inter, Roboto, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.4px; white-space: nowrap; }
+.llm .ng-dojo:hover { background: var(--ng-chip-hover); }
+.llm .ng-dojo i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .04em; background: #ef4444; color: #fff; border-radius: 4px; padding: 1px 4px; margin-left: 2px; position: relative; top: -5px; }
+.llm .ng-home, .llm .ng-sound { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--ng-ink); text-decoration: none; border: 0; cursor: pointer; }
+.llm .ng-sound:hover, .llm .ng-bell.in-feed:hover { background: var(--ng-chip); }
+.llm .ng-chips { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding-left: 12px; }
 .llm .ng-chips::-webkit-scrollbar { display: none; }
-.llm .ng-chips button { flex: none; border: 0; border-radius: 999px; padding: 6px 12px; background: #ffffff1f; color: #e2e8f0; font-size: 13px; cursor: pointer; }
-.llm .ng-chips button.on { background: #fff; color: #0b0f1a; font-weight: 600; }
-.llm .ng-feed { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.llm .ng-chips button { flex: none; height: 32px; border: 0; border-radius: 8px; padding: 0 12px; background: var(--ng-chip); color: var(--ng-ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.llm .ng-chips button:hover { background: var(--ng-chip-hover); }
+.llm .ng-chips button.on { background: var(--ng-chip-on); color: var(--ng-chip-on-ink); }
+@media (max-width: 719px) {
+  .llm .ng-top { height: auto; flex-wrap: wrap; padding: 8px 12px; row-gap: 8px; gap: 4px; }
+  .llm .ng-logo { margin-right: auto; }
+  .llm .ng-chips { order: 5; flex: 1 0 100%; padding-left: 0; gap: 8px; }
+  .llm .ng-dojo span { display: none; }
+  .llm .ng-dojo { padding: 0 6px; }
+}
+.llm .ng-feed { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; overflow-y: scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .llm .ng-feed::-webkit-scrollbar { display: none; }
 .llm .ng-slide { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; justify-content: center; align-items: center; }
 .llm .ng-card { --ng-c: #6366f1; position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; padding: 68px 18px 18px; background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--ng-c) 45%, #0b0f1a) 0%, #0b0f1a 70%); overflow: hidden; }
 @media (min-width: 720px) {
-  .llm .ng-card { width: auto; height: calc(100% - 84px); margin-top: 52px; aspect-ratio: 9 / 16; border-radius: 22px; box-shadow: 0 20px 60px #0008; padding-top: 18px; }
+  .llm .ng-card { width: auto; height: calc(100% - 24px); aspect-ratio: 9 / 16; border-radius: 16px; padding-top: 18px; }
 }
+@media (max-width: 719px) { .llm .ng-feed { top: 96px; } .llm .ng-card { padding-top: 16px; } }
 .llm .ng-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
 .llm .ng-topic { background: var(--ng-c); color: #fff; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
 .llm .ng-review { background: #f59e0b; color: #111; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
@@ -960,7 +977,13 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 @media (min-width: 720px) { .llm .ng-clip-why { padding-right: 0; } }
 /* actions */
 .llm .ng-actions { position: absolute; right: 10px; bottom: 120px; display: grid; gap: 14px; z-index: 3; }
-@media (min-width: 720px) { .llm .ng-actions { position: static; margin-left: 14px; align-self: flex-end; margin-bottom: 60px; } }
+@media (min-width: 720px) {
+  .llm .ng-actions { position: static; margin-left: 16px; align-self: flex-end; margin-bottom: 24px; }
+  .llm .ng-actions > * { color: var(--ng-ink) !important; }
+  .llm .ng-actions span { background: var(--ng-chip) !important; color: var(--ng-ink); backdrop-filter: none; }
+  .llm .ng-actions .on span { background: #f59e0b !important; color: #111; }
+  .llm .ng-actions small { color: var(--ng-ink) !important; }
+}
 .llm .ng-actions > * { display: grid; justify-items: center; gap: 2px; background: none; border: 0; color: #fff; cursor: pointer; text-decoration: none; }
 .llm .ng-actions span { width: 46px; height: 46px; border-radius: 50%; background: #ffffff26; display: grid; place-items: center; font-size: 20px; backdrop-filter: blur(6px); }
 .llm .ng-actions .on span { background: #f59e0b; color: #111; }
@@ -970,10 +993,11 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .ng-nav { display: none; }
 @media (min-width: 720px) {
   .llm .ng-nav { display: grid; gap: 10px; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); z-index: 4; }
-  .llm .ng-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffffff1f; color: #fff; cursor: pointer; }
+  .llm .ng-nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--ng-chip); color: var(--ng-ink); cursor: pointer; }
+  .llm .ng-nav button:hover { background: var(--ng-chip-hover); }
   .llm .ng-nav button:disabled { opacity: 0.3; }
 }
-.llm .ng-toast { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); background: #fff; color: #0b0f1a; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 6; }
+.llm .ng-toast { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--ng-ink); color: var(--ng-bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; z-index: 6; }
 /* start / stop cards */
 .llm .ng-start { justify-content: center; align-items: center; text-align: center; gap: 14px; --ng-c: #f59e0b; }
 .llm .ng-start h1 { font-size: 34px; font-weight: 800; margin: 0; }
@@ -989,10 +1013,10 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .ng-banner-text span { font-size: 13px; color: #cbd5e1; }
 .llm .ng-banner-go { font-weight: 700; color: #f59e0b; white-space: nowrap; }
 .llm .ng-bell { position: relative; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; color: inherit; text-decoration: none; border: 0; background: transparent; cursor: pointer; }
-.llm .ng-bell.in-feed { background: #ffffff1a; color: #fff; }
+.llm .ng-bell.in-feed { width: 40px; height: 40px; background: transparent; color: var(--ng-ink); }
 .llm .topbar-bell { color: var(--l-ink, currentColor); margin-left: auto; }
 .llm .topbar-bell:hover { background: var(--l-surface-2); }
-.llm .ng-bell-n { position: absolute; top: -2px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; line-height: 1; border: 2px solid var(--l-bg, #0b0f1a); }
+.llm .ng-bell-n { position: absolute; top: -2px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; line-height: 1; border: 2px solid var(--ng-bg, var(--l-bg, #0b0f1a)); }
 .llm .ng-fresh { margin-top: 8px; align-self: flex-start; font-size: 12px; background: #ef444426; border: 1px solid #ef444466; color: #fecaca; padding: 4px 10px; border-radius: 999px; }
 .llm .ng-fresh b { color: #fff; background: #ef4444; padding: 1px 6px; border-radius: 6px; margin-right: 4px; font-size: 10.5px; letter-spacing: 0.05em; }
 
@@ -1119,3 +1143,6 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 @media (min-width: 1000px) {
   .llm .bb-row.has-side .bb-main .bb-poem, .llm .bb-row.has-side .bb-main .bb-prose { border-left: 2px solid #f3d9a6; padding-left: 10px; margin-left: -12px; }
 }
+/* Dark mode: lift the black logo tiles off the black page (Bytes and DojoTV). */
+html[data-llm-theme="dark"] .llm .ng-logo svg > rect:first-child,
+html[data-llm-theme="dark"] .llm .ng-dojo svg > rect:first-child { fill: #272727; }
