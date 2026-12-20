@@ -3,7 +3,8 @@ import { CLIPS } from "./clips";
 import { UPDATES } from "./updates";
 import type { Short, ShortTopic } from "./types";
 
-export const NUGGETS = { name: "Nuggets", path: "/nuggets", storageKey: "payark-nuggets-v1", setSize: 12, moreSize: 6 };
+// Renamed Nuggets → Bytes on 20 Dec 2026 (display only). Route is /bytes; /nuggets redirects. Storage key and ids unchanged.
+export const NUGGETS = { name: "Bytes", path: "/bytes", storageKey: "payark-nuggets-v1", setSize: 12, moreSize: 6 };
 
 export const ALL_SHORTS: Short[] = [...MADE, ...CLIPS, ...UPDATES];
 

@@ -35,7 +35,7 @@ The challenge itself (plan PDF, posters, daily Excel tracker, launch video) live
 | Bloodwork: read your lab report | `/bloodwork` | `src/data/bloodwork/` | `payark-bloodwork-v1` |
 | Practice: INFS CPT exam coach | `/practice` | `src/data/practice/` | `payark-practice-cpt-v1` |
 | Bible Study (Theology section) | `/bible`, `/theology` | `src/data/bible/` | `payark-bible-v1` |
-| Nuggets → to be renamed **Bytes** (short swipe feed) | `/nuggets` | `src/data/shorts/` | `payark-nuggets-v1` |
+| **Bytes** (was Nuggets; short swipe feed) | `/bytes` (`/nuggets` redirects) | `src/data/shorts/` | `payark-nuggets-v1` (kept) |
 | My notes (all courses) | `/notes` | `src/lib/notes.ts` | `payark-notes-v1` |
 
 Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under "Health & nutrition";
@@ -78,7 +78,7 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - Started with Ecclesiastes (he is reading it now): 12 chapters = 6 days. All 6 days written (20 Dec 2026). Text built by `scripts/bible/build_text.py` (checks all verses are present).
 - Faith stays coded only in his PUBLIC content (THE LONG WAY); this private app can name it plainly.
 
-### Nuggets, in Arun's words (19 Dec 2026)
+### Bytes (named Nuggets until 20 Dec), in Arun's words (19 Dec 2026)
 
 - His idea: YouTube-Shorts-style 30–60 s pieces from his own topics, to replace idle scrolling. Name chosen by him:
   **Nuggets** ("Atoms" was taken by James Clear's own app). Phone first, works on desktop.
@@ -110,8 +110,8 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - Add any video: Share target on the phone, a bookmarklet on the laptop, paste a link (start time kept, topic, follow
   the channel, a note). Add a channel: search, follow, topics, "bring in" rule, notify, back catalogue.
 - Saved and "Revisit" moments become one-minute **Bytes**.
-- **Bytes** = the new name for Nuggets (chosen 20 Dec). Rename is display-only when done: keep the route `/nuggets`
-  (add `/bytes`), the storage key `payark-nuggets-v1` and ids, so nothing is lost.
+- **Bytes** = the new name for Nuggets (chosen and done 20 Dec). Display-only: page at `/bytes`, `/nuggets` redirects
+  (next.config.ts), storage key `payark-nuggets-v1`, code folder `components/nuggets` and ids unchanged. Bytes tab icon = the block play button.
 - Logos: Dojo = black tile, open brush circle, red play button. Bytes = black tile, play button made of small red blocks.
 - Later (his ask): Posters, a well-organised poster library (Claude-made visuals from Ask Claude), searchable,
   Instagram-style swipe for revision, optional free-library music. Claude makes posters as designed graphics, not photo-AI.

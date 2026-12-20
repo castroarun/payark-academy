@@ -13,9 +13,9 @@ export default function NuggetsBanner() {
   const updates = ALL_SHORTS.filter((s) => isNewItem(s, now) && !recOf(state, s.id).seen).length;
   const due = ALL_SHORTS.filter((s) => { const a = recOf(state, s.id).again; return a && a.due <= now; }).length;
   return (
-    <Link href={updates ? "/nuggets?f=new" : "/nuggets"} className="ng-banner">
+    <Link href={updates ? "/bytes?f=new" : "/bytes"} className="ng-banner">
       <span className="ng-banner-mark" aria-hidden="true">◆</span>
-      <span className="ng-banner-text"><b>Nuggets</b><span>{updates ? `🔔 ${updates} new update${updates > 1 ? "s" : ""} · ` : ""}{fresh} not watched yet{due ? ` · ${due} back for review` : ""} · short, sourced pieces from your courses</span></span>
+      <span className="ng-banner-text"><b>Bytes</b><span>{updates ? `🔔 ${updates} new update${updates > 1 ? "s" : ""} · ` : ""}{fresh} not watched yet{due ? ` · ${due} back for review` : ""} · short, sourced pieces from your courses</span></span>
       <span className="ng-banner-go">Watch →</span>
     </Link>
   );

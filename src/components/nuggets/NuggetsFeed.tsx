@@ -304,7 +304,7 @@ export default function NuggetsFeed() {
     const body = s.kind === "made"
       ? `<ul>${s.scenes.map((sc) => `<li>${sc.say}</li>`).join("")}</ul><p><em>Source: ${s.source.label}</em></p>`
       : `<p>${s.why} <a href="https://www.youtube.com/watch?v=${s.youtubeId}&t=${s.start}s">Watch from ${fmtT(s.start)}</a> (${s.show})</p>`;
-    appendToNote("nuggets:saved", `<h3>${s.title}</h3>${body}`, { course: "Nuggets", title: "Saved from Nuggets", href: NUGGETS.path });
+    appendToNote("nuggets:saved", `<h3>${s.title}</h3>${body}`, { course: "Bytes", title: "Saved from Bytes", href: NUGGETS.path });
     flash("Added to My notes");
   };
 
@@ -316,7 +316,7 @@ export default function NuggetsFeed() {
     <div className="ng-root">
       <header className="ng-top">
         <Link href="/" className="ng-home" aria-label="Back to PayArk Academy">←</Link>
-        <span className="ng-brand"><b>Nuggets</b></span>
+        <span className="ng-brand"><b>Bytes</b></span>
         <nav className="ng-chips" aria-label="Filter">
           {chips.map((c) => <button key={c.id} type="button" className={filter === c.id ? "on" : ""} onClick={() => load(c.id)}>{c.label}</button>)}
         </nav>
@@ -330,7 +330,7 @@ export default function NuggetsFeed() {
       <div className="ng-feed" ref={feed}>
         {!started && <section className="ng-slide"><div className="ng-card ng-start" /></section>}
         {started && shown.length === 0 && (
-          <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a nugget to save it here." : filter === "new" ? "Nothing new right now. The update agent looks for new papers and updates on Tuesday and Friday nights." : "No nuggets for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
+          <section className="ng-slide"><div className="ng-card ng-start"><h1>Nothing here yet</h1><p>{filter === "saved" ? "Tap ★ on a byte to save it here." : filter === "new" ? "Nothing new right now. The update agent looks for new papers and updates on Tuesday and Friday nights." : "No bytes for this topic yet."}</p><button type="button" className="ng-go" onClick={() => load("all")}>Back to For you</button></div></section>
         )}
         {started && shown.map(({ short: s, review }, i) => {
           const rec = recOf(state, s.id);
@@ -372,7 +372,7 @@ export default function NuggetsFeed() {
             <div className="ng-card ng-start">
               <span className="ng-start-mark">✓</span>
               <h1>That&apos;s today&apos;s set</h1>
-              <p>{shown.length} nuggets. Good place to stop, or take a few more.</p>
+              <p>{shown.length} bytes. Good place to stop, or take a few more.</p>
               <div className="ng-stop-btns">
                 <button type="button" className="ng-go" onClick={() => setLimit((l) => l + NUGGETS.moreSize)}>{Math.min(NUGGETS.moreSize, queue.length - limit)} more</button>
                 <Link href="/" className="ng-go ghost">Back to my courses</Link>
@@ -382,7 +382,7 @@ export default function NuggetsFeed() {
         )}
         {started && shown.length > 0 && queue.length <= limit && (
           <section className="ng-slide" data-i={shown.length}>
-            <div className="ng-card ng-start"><span className="ng-start-mark">✓</span><h1>You&apos;re all caught up</h1><p>New nuggets arrive as your courses move on.</p><Link href="/" className="ng-go">Back to my courses</Link></div>
+            <div className="ng-card ng-start"><span className="ng-start-mark">✓</span><h1>You&apos;re all caught up</h1><p>New bytes arrive as your courses move on.</p><Link href="/" className="ng-go">Back to my courses</Link></div>
           </section>
         )}
       </div>

@@ -21,7 +21,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
   // Longevity are video courses and add them in their own layout files.)
   const ask = askCourseFor(pathname);
   if (ask) return <div className="llm">{children}<AskClaude course={ask} /><PageMarks course={ask} /></div>;
-  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/theology" || pathname === "/nuggets" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/notes" || pathname === "/bloodwork" || pathname.startsWith("/bloodwork/")) return <div className="llm">{children}</div>;
+  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/theology" || pathname === "/bytes" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/notes" || pathname === "/bloodwork" || pathname.startsWith("/bloodwork/")) return <div className="llm">{children}</div>;
   return (
     <div className="llm legacy">
       <SiteTopBar />

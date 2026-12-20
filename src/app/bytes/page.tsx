@@ -1,8 +1,8 @@
 import NuggetsFeed from "@/components/nuggets/NuggetsFeed";
 
-export const metadata = { title: "Nuggets — PayArk Academy" };
+export const metadata = { title: "Bytes — PayArk Academy" };
 export const viewport = { themeColor: "#0b0f1a" };
 
-export default function NuggetsPage() {
+export default function BytesPage() {
   return <NuggetsFeed />;
 }

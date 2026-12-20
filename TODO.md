@@ -402,7 +402,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ## Dojo (YouTube on his topics) and Bytes, 20 Dec 2026
 - [x] Mockups on a canvas: https://claude.ai/artifact/LeVnZezzBGwpthgvZu9oAi (A row, B row in History's YouTube-like
       look, add video/channel dialog, logo options, chosen pair). Names chosen "for now": **Dojo** and **Bytes**.
-- [ ] Rename Nuggets → Bytes in the app (labels, nav, `/bytes` route; keep `/nuggets` and `payark-nuggets-v1`).
+- [x] Renamed Nuggets → Bytes (20 Dec): nav, banner, bell, feed, notes label, tab title and icon; page `/bytes`,
+      `/nuggets?…` redirects with its query; saved data in `payark-nuggets-v1` checked intact after the redirect.
 - [ ] Build Dojo: channel feeds (YouTube RSS, no key) → inbox + bell; player with notes / Ask Claude (open chat) /
       resize / collapse / full screen; Save moment · Revisit · Fact-check → Bytes; history and statuses; add video
       (share target, bookmarklet, paste) and add channel. New storage key, new course icon.
