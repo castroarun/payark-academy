@@ -398,3 +398,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       under the verse (cross refs and words as tags). Every word and cross ref now has `at` ("11:5"), set by hand in day01–06.
       Words & links is the revision view: today's verse beside the linked passage in context, "Read in context ↗" jumps to
       the verse in Read. Long quoted passages under notes fold ("Read all"). Originals in /home/claude/work/orig/days/.
+
+## Dojo (YouTube on his topics) and Bytes, 20 Dec 2026
+- [x] Mockups on a canvas: https://claude.ai/artifact/LeVnZezzBGwpthgvZu9oAi (A row, B row in History's YouTube-like
+      look, add video/channel dialog, logo options, chosen pair). Names chosen "for now": **Dojo** and **Bytes**.
+- [ ] Rename Nuggets → Bytes in the app (labels, nav, `/bytes` route; keep `/nuggets` and `payark-nuggets-v1`).
+- [ ] Build Dojo: channel feeds (YouTube RSS, no key) → inbox + bell; player with notes / Ask Claude (open chat) /
+      resize / collapse / full screen; Save moment · Revisit · Fact-check → Bytes; history and statuses; add video
+      (share target, bookmarklet, paste) and add channel. New storage key, new course icon.
+- [ ] Posters library (design first): organised, searchable, swipe view, optional music from a free library.

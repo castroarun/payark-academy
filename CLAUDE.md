@@ -35,7 +35,7 @@ The challenge itself (plan PDF, posters, daily Excel tracker, launch video) live
 | Bloodwork: read your lab report | `/bloodwork` | `src/data/bloodwork/` | `payark-bloodwork-v1` |
 | Practice: INFS CPT exam coach | `/practice` | `src/data/practice/` | `payark-practice-cpt-v1` |
 | Bible Study (Theology section) | `/bible`, `/theology` | `src/data/bible/` | `payark-bible-v1` |
-| Nuggets (short swipe feed) | `/nuggets` | `src/data/shorts/` | `payark-nuggets-v1` |
+| Nuggets → to be renamed **Bytes** (short swipe feed) | `/nuggets` | `src/data/shorts/` | `payark-nuggets-v1` |
 | My notes (all courses) | `/notes` | `src/lib/notes.ts` | `payark-notes-v1` |
 
 Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under "Health & nutrition";
@@ -95,6 +95,26 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
   official podcast audio (plays with the screen off; YouTube embeds can't). Natural recorded voice would need a TTS
   service (his choice later). He'd like nuggets to take a mild lead from his own notes (quotes, "fact check" items);
   his notes are browser-only, so that needs an in-app step.
+
+### Dojo (YouTube on his topics) and Bytes, in Arun's words (20 Dec 2026)
+
+- **Dojo** (name chosen 20 Dec, "for now"): his own YouTube without the feed. Only channels he follows (starting with the
+  Podcast Lab and Mindset channels) and videos he adds; new uploads go to an inbox with a bell count. No daily limit
+  ("a proxy for YouTube: I browse when I want"). Not built yet: **mockups only**, canvas
+  https://claude.ai/artifact/LeVnZezzBGwpthgvZu9oAi (row A = first look, row B = the chosen YouTube-like look, History
+  screen 3 is the reference; B7 = add video / add channel dialog; logo boards).
+- Player: notes left, video centre, Ask Claude right (an **open** chat, not tied to the page), drag to resize, collapse
+  either panel, full screen. Toolbar: Save moment · Revisit later · Fact-check; status In progress / Done / Enough / Later.
+  Chapters on the progress bar and as a list; Up next. History with Unfinished / Later / Done / Enough / Saved moments /
+  Fact-checks, icon buttons (done, enough, remove) and a ⋮ menu.
+- Add any video: Share target on the phone, a bookmarklet on the laptop, paste a link (start time kept, topic, follow
+  the channel, a note). Add a channel: search, follow, topics, "bring in" rule, notify, back catalogue.
+- Saved and "Revisit" moments become one-minute **Bytes**.
+- **Bytes** = the new name for Nuggets (chosen 20 Dec). Rename is display-only when done: keep the route `/nuggets`
+  (add `/bytes`), the storage key `payark-nuggets-v1` and ids, so nothing is lost.
+- Logos: Dojo = black tile, open brush circle, red play button. Bytes = black tile, play button made of small red blocks.
+- Later (his ask): Posters, a well-organised poster library (Claude-made visuals from Ask Claude), searchable,
+  Instagram-style swipe for revision, optional free-library music. Claude makes posters as designed graphics, not photo-AI.
 
 ### Podcast Lab, key decisions
 
