@@ -37,6 +37,7 @@ The challenge itself (plan PDF, posters, daily Excel tracker, launch video) live
 | Bible Study (Theology section) | `/bible`, `/theology` | `src/data/bible/` | `payark-bible-v1` |
 | **Bytes** (was Nuggets; short swipe feed) | `/bytes` (`/nuggets` redirects) | `src/data/shorts/` | `payark-nuggets-v1` (kept) |
 | **DojoTV** (his own YouTube) | `/dojo`, `/dojo/watch/[id]`, `/dojo/history` | `src/data/dojo/`, APIs `/api/dojo/feed`, `/api/dojo/lookup` | `payark-dojo-v1` (+ `payark-dojo-layout`) |
+| **Posters** (library, revision, make with Claude) | `/posters`, `/posters/[id]`, `/posters/revise`, `/posters/make` | `src/data/posters/`, APIs `/api/posters/*` → PayArk store on Contabo | server (store) + caches `payark-posters-cache-v1`, `payark-posters-links-v1` |
 | My notes (all courses) | `/notes` | `src/lib/notes.ts` | `payark-notes-v1` |
 
 Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under "Health & nutrition";
@@ -129,6 +130,11 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - Service `payark-store` at https://store.13-140-56-99.sslip.io (Caddy HTTPS), code in `server/payark-store/` (README there).
   Token-only API; images reach the browser through short-lived signed links. App-side env: `PAYARK_STORE_URL`, `PAYARK_STORE_TOKEN`
   (not yet added to Vercel).
+- **Posters built 20 Dec** on the store (`src/components/posters/`): library (search over title/tags/words, topics, made by,
+  collections, sorts), one poster (versions, edit, download, delete), revision swipe (Again = tomorrow, Got it = 1, 3, 7, 21 days),
+  upload (Claude reads the words: `/api/posters/read`), make with Claude (`/api/posters/make` returns poster data, the browser
+  draws `PosterArt` and saves it as an image; never invent numbers, unsourced steps say [needs a source]). All `/api/posters/*`
+  routes need the chat passcode. Music in revision not built yet (needs a free-licence track list).
 - The server also runs his other apps (Compound First on :3000, Classroom on :5055, Quantifyd/Qntfd on :5000): never touch them
   without asking. Quantifyd uses ~94 GB of the disk.
 - Claude's access: a Claude-only key (`claude-payark@arun-laptop` in root's authorized_keys), used through his laptop. Promise:

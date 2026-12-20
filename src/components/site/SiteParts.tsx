@@ -100,6 +100,7 @@ export function SiteTopBar() {
           <Link href="/theology">Theology</Link>
           <Link href="/dojo">DojoTV</Link>
           <Link href="/bytes">Bytes</Link>
+          <Link href="/posters">Posters</Link>
         </nav>
         <NewBell className="topbar-bell" />
         {!isSupabaseConfigured ? (

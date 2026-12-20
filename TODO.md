@@ -427,7 +427,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ## PayArk store (Contabo), 20 Dec 2026
 - [x] Store service live at https://store.13-140-56-99.sslip.io (files + JSON documents, token auth, signed image links). Tested end to end over HTTPS; his other sites unaffected.
 - [ ] Add `PAYARK_STORE_URL` and `PAYARK_STORE_TOKEN` to Vercel (token copy on his laptop: Claude-Tools\contabo-key\payark-store-token.txt).
-- [ ] Nightly backup of /srv/payark-store/data to Google Drive.
-- [ ] Build Posters on it after his mockup feedback.
+- [x] Nightly snapshot on the server (02:40 server time, /srv/payark-store/backups, 14 days).
+- [ ] Off-server copy (Google Drive) of the backups.
+- [x] Posters built on it (20 Dec, he said proceed without mockup changes): library, one poster, revision swipe, upload with Claude reading the words, make/revise with Claude. Tested locally end to end (desktop + 390 px) against a test store.
+- [ ] Posters next: revision music (free-licence tracks), "Make a poster" button inside Ask Claude, "Quiz me on it", link posters to lessons/DojoTV moments.
 - [ ] Afterwards: limited user for Claude, remove Claude's root key (promised).
 - [ ] Suggested, his call: Qntfd behind Caddy HTTPS and close port 5000.

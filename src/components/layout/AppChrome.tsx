@@ -20,10 +20,11 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
   // Health courses: "Ask Claude" and page highlights on every page. (Podcast Lab and
   // Longevity are video courses and add them in their own layout files.)
   // Dojo: the watch page has Ask Claude built into its right column, so no floating button there.
+  // Posters draw their own top bar; "New poster with Claude" has its own chat.
   if (pathname.startsWith("/dojo/watch/")) return <div className="llm">{children}</div>;
   const ask = askCourseFor(pathname);
   if (ask) return <div className="llm">{children}<AskClaude course={ask} /><PageMarks course={ask} /></div>;
-  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/theology" || pathname === "/bytes" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/notes" || pathname === "/bloodwork" || pathname.startsWith("/bloodwork/")) return <div className="llm">{children}</div>;
+  if (pathname === "/" || pathname === "/curriculum" || pathname === "/practice" || pathname.startsWith("/practice/") || pathname === "/health" || pathname === "/theology" || pathname === "/bytes" || pathname === "/posters" || pathname.startsWith("/posters/") || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/notes" || pathname === "/bloodwork" || pathname.startsWith("/bloodwork/")) return <div className="llm">{children}</div>;
   return (
     <div className="llm legacy">
       <SiteTopBar />
