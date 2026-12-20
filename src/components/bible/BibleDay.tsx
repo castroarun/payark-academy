@@ -6,9 +6,10 @@ import { SiteTopBar, Icon, ICONS } from "@/components/site/SiteParts";
 import Md from "@/components/research/Md";
 import NotesPanel from "@/components/notes/NotesPanel";
 import QuizList from "@/components/bible/QuizList";
-import { BIBLE, bookById, chapterText, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
+import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
+import { findRefs } from "@/lib/bible-refs";
+import { BIBLE, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
 import { XREF_TEXT } from "@/data/bible/xrefs";
-import type { BibleStudy } from "@/data/bible/types";
 import { dayRec, useBibleProgress, type BibleDayRecord } from "@/lib/bible-progress";
 
 // ─────────────────────────────────────────────────────────────
@@ -27,55 +28,6 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "quiz", label: "Quiz" },
   { id: "reflect", label: "Reflect" },
 ];
-
-function Scripture({ bookId, chapters, study }: { bookId: string; chapters: number[]; study?: BibleStudy }) {
-  const [showNotes, setShowNotes] = useState(true);
-  const notesAt = new Map<string, string[]>();
-  for (const n of study?.notes ?? []) notesAt.set(n.ref, [...(notesAt.get(n.ref) ?? []), n.text]);
-  return (
-    <div className="stack" style={{ gap: 18 }}>
-      {study && (
-        <label className="row" style={{ gap: 8, fontSize: 14 }}>
-          <input type="checkbox" checked={showNotes} onChange={(e) => setShowNotes(e.target.checked)} data-no-voice />
-          Show study notes beside the verses ({study.notes.length})
-        </label>
-      )}
-      {chapters.map((ch) => (
-        <section key={ch} className="bb-text" aria-label={`Chapter ${ch}`}>
-          <h2 className="bb-ch">Chapter {ch}</h2>
-          {chapterText(bookId, ch).map((blk, bi) => {
-            const verses = [...new Set(blk.parts.map(([v]) => v))];
-            const notes = showNotes ? verses.flatMap((v) => (notesAt.get(`${ch}:${v}`) ?? []).map((t) => ({ v, t }))) : [];
-            let lastV = -1;
-            return (
-              <div key={bi}>
-                {blk.poem ? (
-                  <div className="bb-poem">
-                    {blk.parts.map(([v, t], li) => {
-                      const num = v !== lastV; lastV = v;
-                      return <p key={li}>{num && <sup className="bb-v">{v}</sup>}{t}</p>;
-                    })}
-                  </div>
-                ) : (
-                  <p className="bb-prose">
-                    {blk.parts.map(([v, t], li) => {
-                      const num = v !== lastV; lastV = v;
-                      return <span key={li}>{num && <sup className="bb-v">{v}</sup>}{t} </span>;
-                    })}
-                  </p>
-                )}
-                {notes.map((n, i) => (
-                  <aside key={i} className="bb-note"><b>{ch}:{n.v}</b> <Md text={n.t} /></aside>
-                ))}
-              </div>
-            );
-          })}
-        </section>
-      ))}
-      <p className="faint" style={{ fontSize: 12 }}>Text: {BIBLE.translation}.</p>
-    </div>
-  );
-}
 
 function NoStudy({ label }: { label: string }) {
   return <div className="notice">The study material for {label} isn’t written yet. The text is in Read, and Ask Claude (bottom right) can walk you through it meanwhile.</div>;
@@ -139,7 +91,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                   <ul className="rl-list">{study.lookFor.map((l) => <li key={l}><Md text={l} /></li>)}</ul>
                 </section>
               )}
-              <Scripture bookId={bookId} chapters={chapters} study={study} />
+              <Scripture bookId={bookId} bookName={book.name} chapters={chapters} study={study} noteKey={`bible:${key}`} noteMeta={{ course: BIBLE.title, title: `${label} · ${study?.title ?? "Study"}`, href: dayHref(bookId, day) }} />
               <div className="row wrap" style={{ gap: 8 }}>
                 <button type="button" className="btn" disabled={Boolean(rec.readAt)} onClick={() => update((r) => ({ ...r, readAt: Date.now() }))}>{rec.readAt ? "Read ✓" : "I've read both chapters"}</button>
                 {study && next("study", "Study")}
@@ -153,6 +105,9 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                 <section key={s.heading} className="stack" style={{ gap: 6 }}>
                   <h2 style={{ fontSize: 18, fontWeight: 700 }}>{s.heading}</h2>
                   <Md text={s.body} />
+                  {findRefs(s.body).some((r) => XREF_TEXT[r]) && (
+                    <details className="bb-refs-more"><summary>Read the verses mentioned</summary><RefQuotes text={s.body} /></details>
+                  )}
                 </section>
               ))}
               <section className="card pad stack" style={{ gap: 8 }}>
@@ -221,6 +176,23 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
 
           {tab === "reflect" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
+              {(() => {
+                const marks = Object.entries(progress.verses ?? {}).filter(([k]) => { const [bk, r] = k.split(" "); return bk === bookId && chapters.includes(Number(r.split(":")[0])); })
+                  .sort(([a], [b]) => { const [c1, v1] = a.split(" ")[1].split(":").map(Number); const [c2, v2] = b.split(" ")[1].split(":").map(Number); return c1 - c2 || v1 - v2; });
+                return marks.length ? (
+                  <section className="card pad stack" style={{ gap: 8 }}>
+                    <span className="label">Your highlights and notes in these chapters</span>
+                    <ul className="bb-mylist">
+                      {marks.map(([k, m]) => (
+                        <li key={k}>
+                          <span className="bb-mydot" style={{ background: COLORS.find((c) => c.id === m.color)?.bg ?? "transparent" }} />
+                          <b>{k.split(" ")[1]}</b>{m.note ? <> · {m.note}</> : <span className="faint"> · highlighted</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null;
+              })()}
               <p className="muted" style={{ fontSize: 14 }}>Write a few lines for each. Saved in this browser as you type.</p>
               {study.reflect.map((q, i) => (
                 <label key={i} className="stack" style={{ gap: 6 }}>

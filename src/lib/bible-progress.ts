@@ -13,7 +13,9 @@ export interface BibleDayRecord {
   readAt?: number;
   quizDoneAt?: number;
 }
-export interface BibleProgress { days: Record<string, BibleDayRecord>; v: 1 }
+/** Arun's own marks on a verse, keyed "ecclesiastes 1:2" (added 20 Dec 2026; optional, so old saves still load). */
+export interface VerseMark { color?: string; note?: string; at: number }
+export interface BibleProgress { days: Record<string, BibleDayRecord>; verses?: Record<string, VerseMark>; v: 1 }
 
 const EMPTY: BibleProgress = { days: {}, v: 1 };
 const EVENT = "payark-bible-change";
@@ -46,5 +48,15 @@ export function useBibleProgress() {
     try { localStorage.setItem(BIBLE.storageKey, JSON.stringify(next)); } catch { /* storage blocked */ }
     window.dispatchEvent(new Event(EVENT));
   }, []);
-  return { progress, updateDay };
+  const updateVerses = useCallback((refs: string[], fn: (m: VerseMark | undefined) => VerseMark | undefined) => {
+    const cur = read();
+    const verses = { ...(cur.verses ?? {}) };
+    for (const r of refs) {
+      const next = fn(verses[r]);
+      if (next && (next.color || next.note)) verses[r] = next; else delete verses[r];
+    }
+    try { localStorage.setItem(BIBLE.storageKey, JSON.stringify({ ...cur, verses })); } catch { /* storage blocked */ }
+    window.dispatchEvent(new Event(EVENT));
+  }, []);
+  return { progress, updateDay, updateVerses };
 }

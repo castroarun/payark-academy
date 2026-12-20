@@ -384,3 +384,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       (OneDrive\Pictures\Posters\HDL journey*.png, How high LDL leads to Atherosclerosis.png): title bar, numbered steps
       with arrows, explainer panels, Key takeaway. Content in `src/data/bloodwork/flows.ts`, taken only from the lesson
       text (which carries the sources); component `src/components/bloodwork/FlowSummary.tsx`. New lessons need a flow too.
+
+### Bible Study, 20 Dec 2026 (later)
+- [x] Tap a verse (or several) in Read → bar: 4 highlight colours, note on the verse, Ask Claude (opens with the verse),
+      ➜ My notes, copy. Saved in `payark-bible-v1` under `verses` ("ecclesiastes 1:2"); your notes show under the verse in
+      blue; Reflect lists your highlights and notes for the day. Text selection (PageMarks) still works too.
+- [x] Every book-named reference in a study note is quoted (WEB) under the note; Study sections get "Read the verses
+      mentioned". `src/lib/bible-refs.ts` + `build_xrefs.py` share one pattern (95 refs now).
+- [x] Bible Study cover image `public/thumbs/bible.jpg` (source `scripts/bible/thumb/bible.html`).
