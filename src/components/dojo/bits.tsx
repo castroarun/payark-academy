@@ -53,11 +53,11 @@ export function DojoHead({ query, setQuery, onAdd, newCount, showSearch = true }
 }) {
   return (
     <div className="dj-head">
-      <Link href="/dojo" className="dj-logo"><DojoMark />dojo</Link>
+      <Link href="/dojo" className="dj-logo" aria-label="DojoTV home"><DojoMark />dojo<span className="dj-tv">TV</span></Link>
       {showSearch && setQuery && (
         <label className="dj-search">
           <I n="search" size={18} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search Dojo" aria-label="Search Dojo" data-no-voice />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search DojoTV" aria-label="Search DojoTV" data-no-voice />
         </label>
       )}
       <button type="button" className="dj-pill" onClick={onAdd} style={showSearch ? undefined : { marginLeft: "auto" }}><I n="plus" size={18} w={2} />Add</button>

@@ -404,7 +404,14 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       look, add video/channel dialog, logo options, chosen pair). Names chosen "for now": **Dojo** and **Bytes**.
 - [x] Renamed Nuggets → Bytes (20 Dec): nav, banner, bell, feed, notes label, tab title and icon; page `/bytes`,
       `/nuggets?…` redirects with its query; saved data in `payark-nuggets-v1` checked intact after the redirect.
-- [ ] Build Dojo: channel feeds (YouTube RSS, no key) → inbox + bell; player with notes / Ask Claude (open chat) /
-      resize / collapse / full screen; Save moment · Revisit · Fact-check → Bytes; history and statuses; add video
-      (share target, bookmarklet, paste) and add channel. New storage key, new course icon.
+- [x] Built Dojo, renamed **DojoTV** the same day (20 Dec): /dojo home (Continue, Recommended, New from your channels via
+      RSS, Saved for later; rail with new-since-last-visit, channels, history, bookmarklet), /dojo/watch/[id] (notes | video |
+      Ask Claude, drag to resize with pointer capture so the video can't swallow the drag, collapse, full screen, Save moment /
+      Revisit later / Fact-check, status switch, chapters from the description, Up next; position saved every 5 s, 95% = Done),
+      /dojo/history (tabs, quick icons, ⋮ menu, clear >30 days), Add dialog (video by link with start time / follow / note;
+      channel by link or @handle, topics, bring-in rule, recent uploads), manifest share target, dashboard banner, top-bar link.
+      7 channel IDs checked against their RSS feeds. Tested at 1440 and 390 px. Shorts left out of the inbox.
+- [x] Scheduled task "Dojo: video recommendations" (Mon/Thu 22:17 IST) fills the Recommended shelf; first run Mon 21 Dec.
+- [ ] Possible next: phone notifications for new uploads (needs web push), durations and search by name (YouTube Data API
+      key, his choice), transcripts for Ask Claude.
 - [ ] Posters library (design first): organised, searchable, swipe view, optional music from a free library.

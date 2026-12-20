@@ -36,6 +36,7 @@ The challenge itself (plan PDF, posters, daily Excel tracker, launch video) live
 | Practice: INFS CPT exam coach | `/practice` | `src/data/practice/` | `payark-practice-cpt-v1` |
 | Bible Study (Theology section) | `/bible`, `/theology` | `src/data/bible/` | `payark-bible-v1` |
 | **Bytes** (was Nuggets; short swipe feed) | `/bytes` (`/nuggets` redirects) | `src/data/shorts/` | `payark-nuggets-v1` (kept) |
+| **DojoTV** (his own YouTube) | `/dojo`, `/dojo/watch/[id]`, `/dojo/history` | `src/data/dojo/`, APIs `/api/dojo/feed`, `/api/dojo/lookup` | `payark-dojo-v1` (+ `payark-dojo-layout`) |
 | My notes (all courses) | `/notes` | `src/lib/notes.ts` | `payark-notes-v1` |
 
 Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under "Health & nutrition";
@@ -96,11 +97,11 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
   service (his choice later). He'd like nuggets to take a mild lead from his own notes (quotes, "fact check" items);
   his notes are browser-only, so that needs an in-app step.
 
-### Dojo (YouTube on his topics) and Bytes, in Arun's words (20 Dec 2026)
+### DojoTV (YouTube on his topics) and Bytes, in Arun's words (20 Dec 2026)
 
-- **Dojo** (name chosen 20 Dec, "for now"): his own YouTube without the feed. Only channels he follows (starting with the
+- **DojoTV** (named Dojo 20 Dec, renamed DojoTV the same day; display only, route stays `/dojo`): his own YouTube without the feed. Only channels he follows (starting with the
   Podcast Lab and Mindset channels) and videos he adds; new uploads go to an inbox with a bell count. No daily limit
-  ("a proxy for YouTube: I browse when I want"). Not built yet: **mockups only**, canvas
+  ("a proxy for YouTube: I browse when I want"). **Built 20 Dec** (`src/components/dojo/`); mockups on the canvas
   https://claude.ai/artifact/LeVnZezzBGwpthgvZu9oAi (row A = first look, row B = the chosen YouTube-like look, History
   screen 3 is the reference; B7 = add video / add channel dialog; logo boards).
 - Player: notes left, video centre, Ask Claude right (an **open** chat, not tied to the page), drag to resize, collapse
@@ -109,7 +110,13 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
   Fact-checks, icon buttons (done, enough, remove) and a ⋮ menu.
 - Add any video: Share target on the phone, a bookmarklet on the laptop, paste a link (start time kept, topic, follow
   the channel, a note). Add a channel: search, follow, topics, "bring in" rule, notify, back catalogue.
-- Saved and "Revisit" moments become one-minute **Bytes**.
+- Saved and "Revisit" moments become one-minute **Bytes** (`src/data/shorts/dojo.ts`, topic "dojo", 10 s before to 50 s after).
+- How it works: feeds = public channel RSS (no key; Shorts left out by their /shorts/ link); video details = oEmbed; an @handle
+  is resolved by reading the channel page (YouTube may block that from servers: then a /channel/UC… link works). No durations
+  until the player loads; chapters only when the description lists timestamps. Ask Claude course "dojo" = open chat.
+  Share target in `src/app/manifest.ts` (needs Add to Home screen); "Send to DojoTV" bookmarklet on DojoTV home.
+- **Recommended shelf**: scheduled task "Dojo: video recommendations" (Mon and Thu 22:17 IST, trig_01PWjgum4ahoiX4HnAd2mk9o)
+  adds 3–5 verified videos from channels he doesn't follow to `src/data/dojo/recommended.ts` (rules in that file).
 - **Bytes** = the new name for Nuggets (chosen and done 20 Dec). Display-only: page at `/bytes`, `/nuggets` redirects
   (next.config.ts), storage key `payark-nuggets-v1`, code folder `components/nuggets` and ids unchanged. Bytes tab icon = the block play button.
 - Logos: Dojo = black tile, open brush circle, red play button. Bytes = black tile, play button made of small red blocks.

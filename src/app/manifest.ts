@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // Lets PayArk Academy be added to the phone's home screen. Once added, YouTube's
-// Share menu lists it: a shared video opens Dojo's "Add to Dojo" dialog
+// Share menu lists it: a shared video opens DojoTV's "Add to DojoTV" dialog
 // (Arun, 20 Dec 2026: "if I'm watching something in YouTube… add that to our channel").
 export default function manifest(): MetadataRoute.Manifest {
   return {

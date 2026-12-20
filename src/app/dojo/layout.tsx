@@ -1,7 +1,7 @@
 import "./dojo.css";
 import { SiteTopBar } from "@/components/site/SiteParts";
 
-export const metadata = { title: "Dojo — PayArk Academy" };
+export const metadata = { title: "DojoTV — PayArk Academy" };
 
 export default function DojoLayout({ children }: { children: React.ReactNode }) {
   return (

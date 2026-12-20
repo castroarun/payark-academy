@@ -19,7 +19,7 @@ const COURSE: Record<string, string> = {
   podcasts: `"Podcast Lab", where Arun listens to one health podcast segment a day (nutrition and training) and takes notes. You can't hear the podcast, only see the page (title, chapters, his notes)`,
   mindset: `"Mindset", self-paced mindset podcast sessions (habits, discipline, focus) where Arun takes notes. You can't hear the podcast, only see the page (title, chapters, his notes)`,
   practice: `"INFS CPT Practice", an exam coach for the INFS Certified Personal Trainer exam and Advanced Nutrition course`,
-  dojo: `"Dojo", his own YouTube for health, nutrition, training and mindset videos`,
+  dojo: `"DojoTV", his own YouTube for health, nutrition, training and mindset videos`,
   bible: `"Bible Study" (Theology section), where Arun studies the Bible two chapters a day, in depth: text, setting, Hebrew and Greek words, cross references, quiz`,
 };
 
@@ -44,7 +44,7 @@ ${str(b.pageText, 20_000) || "(The page text couldn't be read.)"}
 </page>`;
 }
 
-// Dojo (20 Dec 2026, Arun: "the Claude there should not be specific to that page. I can ask any questions outside,
+// DojoTV (20 Dec 2026, Arun: "the Claude there should not be specific to that page. I can ask any questions outside,
 // take a term and ask details and even go out of context"): an open chat; the video and his notes are context only.
 function dojoPrompt(b: Body): string {
   return `You are Claude, chatting with Arun inside ${COURSE.dojo}, part of PayArk Academy. Arun is 43, lives in India, trains six days a week (Muay Thai and gym), is a personal-trainer student and health-and-fitness learner. Not a doctor or statistician.

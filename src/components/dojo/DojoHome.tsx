@@ -10,9 +10,9 @@ import AddDialog from "./AddDialog";
 import { Avatar, DojoHead, I, ago } from "./bits";
 
 // ─────────────────────────────────────────────────────────────
-// Dojo home (mockup B1): Continue watching, Recommended (from the agent),
+// DojoTV home (mockup B1): Continue watching, Recommended (from the agent),
 // New from your channels (their RSS feeds), Saved for later; side column with
-// what's new since the last visit, the channels he follows and "Send to Dojo".
+// what's new since the last visit, the channels he follows and "Send to DojoTV".
 // ─────────────────────────────────────────────────────────────
 
 type Card = { id: string; title: string; channel: string; channelId?: string; topic: DojoTopic; published?: string; desc?: string };
@@ -189,9 +189,9 @@ export default function DojoHome() {
           </Link>
           <hr className="dj-sep" />
           <div className="dj-railbox">
-            <b>Send videos to Dojo</b>
+            <b>Send videos to DojoTV</b>
             <span className="dj-note">Laptop: drag this button to your bookmarks bar. On any YouTube video, click it and the video opens here at the same second.</span>
-            <a ref={bookmarklet} className="dj-pill" style={{ alignSelf: "flex-start", marginTop: 6 }} onClick={(e) => e.preventDefault()} title="Drag me to your bookmarks bar">＋ Send to Dojo</a>
+            <a ref={bookmarklet} className="dj-pill" style={{ alignSelf: "flex-start", marginTop: 6 }} onClick={(e) => e.preventDefault()} title="Drag me to your bookmarks bar">＋ Send to DojoTV</a>
             <span className="dj-note" style={{ marginTop: 6 }}>Phone: add PayArk Academy to your home screen (browser menu → Add to Home screen / Install). Then in the YouTube app tap Share → PayArk Academy.</span>
           </div>
         </aside>

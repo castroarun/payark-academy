@@ -7,7 +7,7 @@ import { useDojo } from "@/lib/dojo";
 import { I } from "./bits";
 
 // ─────────────────────────────────────────────────────────────
-// "Add to Dojo" (mockup B7): a video by link, or a channel by link / @handle.
+// "Add to DojoTV" (mockup B7): a video by link, or a channel by link / @handle.
 // Opened from the Add button, from the bookmarklet and from the phone's Share menu
 // (both land on /dojo?add=<link>).
 // ─────────────────────────────────────────────────────────────
@@ -94,9 +94,9 @@ export default function AddDialog({ initial, onClose }: { initial?: { text: stri
   return (
     <div className="dj-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="dj">
-        <div className="dj-dialog" role="dialog" aria-label="Add to Dojo" aria-modal="true">
+        <div className="dj-dialog" role="dialog" aria-label="Add to DojoTV" aria-modal="true">
           <div className="dj-dlg-head">
-            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Add to Dojo</h1>
+            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Add to DojoTV</h1>
             <button type="button" className="dj-ib" onClick={onClose} aria-label="Close" style={{ marginLeft: "auto" }}><I n="close" /></button>
           </div>
           <nav className="dj-tabs" role="tablist" style={{ padding: "0 24px" }}>
@@ -136,7 +136,7 @@ export default function AddDialog({ initial, onClose }: { initial?: { text: stri
                       {!following(video.channelId) && (
                         <label className="dj-check" style={{ opacity: video.channelId ? 1 : 0.5 }}>
                           <input type="checkbox" checked={alsoFollow} disabled={!video.channelId} onChange={(e) => setAlsoFollow(e.target.checked)} />
-                          <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><b style={{ fontWeight: 500 }}>Also follow this channel</b><span className="dj-note">{video.channelId ? "Its new videos will come to your Dojo inbox" : "Couldn't read this channel's ID; add it from the channel tab with its link"}</span></span>
+                          <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><b style={{ fontWeight: 500 }}>Also follow this channel</b><span className="dj-note">{video.channelId ? "Its new videos will come to your DojoTV inbox" : "Couldn't read this channel's ID; add it from the channel tab with its link"}</span></span>
                         </label>
                       )}
                       {video.start > 0 && (
@@ -154,7 +154,7 @@ export default function AddDialog({ initial, onClose }: { initial?: { text: stri
                 )}
               </div>
               <div className="dj-dlg-foot">
-                <span className="dj-note" style={{ flex: "1 1 260px" }}>Faster next time: Share from the YouTube app on your phone, or the &quot;Send to Dojo&quot; button on your laptop (on Dojo home).</span>
+                <span className="dj-note" style={{ flex: "1 1 260px" }}>Faster next time: Share from the YouTube app on your phone, or the &quot;Send to DojoTV&quot; button on your laptop (on DojoTV home).</span>
                 <button type="button" className="dj-pill" disabled={!video} onClick={() => saveVideo(false)}>Save for later</button>
                 <button type="button" className="dj-pill dark" disabled={!video} onClick={() => saveVideo(true)}>Watch now</button>
               </div>
@@ -191,7 +191,7 @@ export default function AddDialog({ initial, onClose }: { initial?: { text: stri
                 )}
               </div>
               <div className="dj-dlg-foot">
-                <span className="dj-note" style={{ flex: "1 1 260px" }}>You follow {state.channels.length} channels. New uploads show on Dojo home with a bell count.</span>
+                <span className="dj-note" style={{ flex: "1 1 260px" }}>You follow {state.channels.length} channels. New uploads show on DojoTV home with a bell count.</span>
                 <button type="button" className="dj-pill dark" disabled={!channel} onClick={saveChannel}>{channel && following(channel.id) ? "Update" : "Follow"}</button>
               </div>
             </>

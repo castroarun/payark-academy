@@ -15,7 +15,7 @@ import AddDialog from "./AddDialog";
 import { DojoHead, I } from "./bits";
 
 // ─────────────────────────────────────────────────────────────
-// Watching a video in Dojo (mockup B2). Notes | video | Ask Claude, the side
+// Watching a video in DojoTV (mockup B2). Notes | video | Ask Claude, the side
 // panels drag to resize and fold away (remembered in payark-dojo-layout).
 // Save moment / Revisit later become one-minute Bytes; Fact-check sends the claim
 // to Claude. Position and length are saved every 5 s; 95% watched = Done.
@@ -33,7 +33,7 @@ const STATUSES: { id: VideoStatus; label: string }[] = [
 ];
 const STATUS_NOTE: Record<VideoStatus, string> = {
   new: "", progress: "Stays in Continue watching and resumes here.", done: "Finished: moves to History as done.",
-  enough: "You got what you needed: off your list, kept in History.", later: "Saved for later: waits on Dojo home.",
+  enough: "You got what you needed: off your list, kept in History.", later: "Saved for later: waits on DojoTV home.",
 };
 
 function loadAsk(): Record<string, ChatMessage[]> {
@@ -68,7 +68,7 @@ export default function DojoWatch({ id }: { id: string }) {
   const pausedByNotes = useRef(false);
   const path = `/dojo/watch/${id}`;
 
-  // A link opened directly (not from Dojo home): read its title and channel once.
+  // A link opened directly (not from DojoTV home): read its title and channel once.
   useEffect(() => {
     if (readDojo().videos[id]?.title) return;
     let live = true;
@@ -200,9 +200,9 @@ export default function DojoWatch({ id }: { id: string }) {
       moments.length ? `His saved moments:\n${moments.map((m) => `${fmtTime(m.at)} [${KIND_LABEL[m.kind]}] ${m.text}`).join("\n")}` : "",
       notes ? `His notes:\n${notes.slice(0, 4000)}` : "",
     ].filter(Boolean).join("\n\n");
-    return { course: "dojo", path, title: video?.title ?? "Dojo", pageText: page };
+    return { course: "dojo", path, title: video?.title ?? "DojoTV", pageText: page };
   };
-  const toNotes = (text: string, from: "answer" | "highlight") => appendToNote(noteKey, toNoteHtml(text, from), { course: "Dojo", title: video?.title ?? id, href: path });
+  const toNotes = (text: string, from: "answer" | "highlight") => appendToNote(noteKey, toNoteHtml(text, from), { course: "DojoTV", title: video?.title ?? id, href: path });
 
   return (
     <div>
@@ -218,7 +218,7 @@ export default function DojoWatch({ id }: { id: string }) {
                 <button type="button" className="dj-ib sm" style={{ marginLeft: "auto" }} onClick={() => setLayout((l) => ({ ...l, notesOpen: false }))} aria-label="Hide notes" title="Hide notes"><I n="left" size={18} /></button>
               </div>
               <div className="dj-panel-body">
-                <NotesPanel noteKey={noteKey} meta={{ course: "Dojo", title: video?.title ?? id, href: path }} hint="Write as you watch. Typing pauses the video; it carries on 3 s after you stop." videoSync />
+                <NotesPanel noteKey={noteKey} meta={{ course: "DojoTV", title: video?.title ?? id, href: path }} hint="Write as you watch. Typing pauses the video; it carries on 3 s after you stop." videoSync />
                 <div className="dj-note" style={{ fontWeight: 600, textTransform: "uppercase", letterSpacing: ".06em", marginTop: 4 }}>Moments in this video</div>
                 {moments.length === 0 && <span className="dj-note">Save moment, Revisit later and Fact-check (under the video) collect here. Saved and Revisit moments become one-minute Bytes.</span>}
                 {moments.map((m) => (
@@ -288,7 +288,7 @@ export default function DojoWatch({ id }: { id: string }) {
             </div>
             <div className="dj-box" style={{ flex: "1 1 280px", padding: "12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "baseline" }}><b>Up next</b><Link href="/dojo" className="dj-note" style={{ marginLeft: "auto" }}>All videos</Link></div>
-              {upNext.length === 0 && <span className="dj-note">Your other videos show here. Open Dojo home for new uploads.</span>}
+              {upNext.length === 0 && <span className="dj-note">Your other videos show here. Open DojoTV home for new uploads.</span>}
               {upNext.map((v) => (
                 <a key={v.id} href={`/dojo/watch/${v.id}`} onClick={(e) => { e.preventDefault(); router.push(`/dojo/watch/${v.id}`); }} style={{ display: "flex", gap: 12, textDecoration: "none", alignItems: "center" }}>
                   <span className="dj-thumb" style={{ width: 120, flex: "none", borderRadius: 8 }}>

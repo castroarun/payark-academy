@@ -11,7 +11,7 @@ export const COURSE_NAME: Record<AskCourse, string> = {
   mindset: "Mindset",
   practice: "INFS CPT Practice",
   bible: "Bible Study",
-  dojo: "Dojo",
+  dojo: "DojoTV",
 };
 
 /** Which course a path belongs to, for Ask Claude and page highlights (null = neither is shown). */

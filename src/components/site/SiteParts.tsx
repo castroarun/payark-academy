@@ -98,7 +98,7 @@ export function SiteTopBar() {
           <Link href="/health">Health &amp; Nutrition</Link>
           <Link href="/practice">INFS CPT</Link>
           <Link href="/theology">Theology</Link>
-          <Link href="/dojo">Dojo</Link>
+          <Link href="/dojo">DojoTV</Link>
           <Link href="/bytes">Bytes</Link>
         </nav>
         <NewBell className="topbar-bell" />

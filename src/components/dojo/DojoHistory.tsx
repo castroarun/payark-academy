@@ -9,7 +9,7 @@ import AddDialog from "./AddDialog";
 import { DojoHead, I } from "./bits";
 
 // ─────────────────────────────────────────────────────────────
-// Dojo history (mockup 3, the look Arun chose). Every video he started, by state;
+// DojoTV history (mockup 3, the look Arun chose). Every video he started, by state;
 // "Done" or "Enough" takes it off his list. Saved moments and fact-checks too.
 // ─────────────────────────────────────────────────────────────
 
