@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLlmTheme } from "@/lib/llm-theme";
 import { topicInfo, type DojoTopic } from "@/data/dojo/channels";
 
 export function DojoMark({ size = 26 }: { size?: number }) {
@@ -59,6 +60,19 @@ export function BytesMark({ size = 24 }: { size?: number }) {
   );
 }
 
+/** Light / dark switch (the app-wide setting, so Bytes follows it too). */
+function ThemeButton() {
+  const { theme, toggle } = useLlmTheme();
+  const dark = theme === "dark";
+  return (
+    <button type="button" className="dj-ib" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
+      {dark
+        ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+        : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>}
+    </button>
+  );
+}
+
 export function DojoHead({ query, setQuery, onAdd, newCount, showSearch = true }: {
   query?: string; setQuery?: (q: string) => void; onAdd: () => void; newCount: number; showSearch?: boolean;
 }) {
@@ -71,9 +85,10 @@ export function DojoHead({ query, setQuery, onAdd, newCount, showSearch = true }
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search DojoTV" aria-label="Search DojoTV" data-no-voice />
         </label>
       )}
-      <button type="button" className="dj-pill" onClick={onAdd} style={showSearch ? undefined : { marginLeft: "auto" }}><I n="plus" size={18} w={2} />Add</button>
+      <button type="button" className="dj-pill" onClick={onAdd} style={showSearch ? undefined : { marginLeft: "auto" }}><I n="plus" size={18} w={2} /><span className="dj-addt">Add</span></button>
       <Link href="/bytes" className="dj-pill dj-bytes" aria-label="Open Bytes (short clips)" title="Bytes: short clips, incl. your saved DojoTV moments"><BytesMark size={22} /><span>Bytes</span></Link>
       <Link href="/dojo/history" className="dj-ib" aria-label="History" title="History"><I n="history" /></Link>
+      <ThemeButton />
       <Link href="/dojo?new=1" className="dj-ib" aria-label={newCount ? `${newCount} new videos` : "No new videos"} title={newCount ? `${newCount} new since your last visit` : "Nothing new"}>
         <I n="bell" size={22} />
         {newCount > 0 && <span className="dj-badge">{newCount > 99 ? "99+" : newCount}</span>}

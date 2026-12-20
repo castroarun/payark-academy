@@ -239,7 +239,7 @@ export default function DojoHome() {
                 <li>Delete the old globe one. Edge and Chrome usually keep the icon; if it turns back into a globe, that&apos;s the browser, not the button.</li>
               </ol>
             </details>
-            <span className="dj-note" style={{ marginTop: 6 }}>Phone: add PayArk Academy to your home screen (browser menu → Add to Home screen / Install). Then in the YouTube app tap Share → PayArk Academy.</span>
+            <span className="dj-note" style={{ marginTop: 6 }}>Phone: add DojoTV to your home screen (browser menu → Add to Home screen / Install). Then in the YouTube app tap Share → DojoTV.</span>
           </div>
         </aside>
       </div>

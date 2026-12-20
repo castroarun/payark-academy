@@ -129,3 +129,7 @@ html[data-llm-theme="dark"] .dj { --dj-bg: #0f0f0f; --dj-text: #f1f1f1; --dj-mut
 @media (max-width: 600px) { .dj .dj-bytes span { display: none; } .dj .dj-bytes { padding: 0 8px; } }
 @media (max-width: 600px) { .dj .dj-head { gap: 8px; } .dj .dj-head .dj-logo { margin-right: auto; } }
 html[data-llm-theme="dark"] .dj .dj-logo svg > rect:first-child, html[data-llm-theme="dark"] .dj .dj-bytes svg > rect:first-child, html[data-llm-theme="dark"] .dj .dj-row svg > rect:first-child { fill: #272727; }
+@media (max-width: 600px) { .dj .dj-head .dj-addt { display: none; } .dj .dj-head > .dj-pill:not(.dj-bytes) { padding: 0 10px; } .dj .dj-head .dj-ib { width: 36px; height: 36px; } .dj .dj-head { gap: 6px; } }
+.dj .dj-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.dj .dj-chips::-webkit-scrollbar { display: none; }
+.dj .dj-chips > * { flex: none; }
