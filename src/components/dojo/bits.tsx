@@ -48,6 +48,17 @@ export function Avatar({ name, topic, small }: { name: string; topic: DojoTopic;
   return <span className={`dj-av${small ? " sm" : ""}`} style={{ background: topicInfo(topic).color }} aria-hidden="true">{ini}</span>;
 }
 
+/** Bytes mark: black tile, play button made of small red blocks (same as /bytes icon). */
+export function BytesMark({ size = 24 }: { size?: number }) {
+  const b = [[14, 6], [14, 13.5], [14, 21], [14, 28.5], [14, 36], [21.5, 13.5], [21.5, 21], [21.5, 28.5], [29, 21]];
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="12" fill="#0f0f0f" />
+      <g fill="#ef4444" transform="translate(2.5 0)">{b.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" rx="1.5" />)}</g>
+    </svg>
+  );
+}
+
 export function DojoHead({ query, setQuery, onAdd, newCount, showSearch = true }: {
   query?: string; setQuery?: (q: string) => void; onAdd: () => void; newCount: number; showSearch?: boolean;
 }) {
@@ -61,6 +72,7 @@ export function DojoHead({ query, setQuery, onAdd, newCount, showSearch = true }
         </label>
       )}
       <button type="button" className="dj-pill" onClick={onAdd} style={showSearch ? undefined : { marginLeft: "auto" }}><I n="plus" size={18} w={2} />Add</button>
+      <Link href="/bytes" className="dj-pill dj-bytes" aria-label="Open Bytes (short clips)" title="Bytes: short clips, incl. your saved DojoTV moments"><BytesMark size={22} /><span>Bytes</span></Link>
       <Link href="/dojo/history" className="dj-ib" aria-label="History" title="History"><I n="history" /></Link>
       <Link href="/dojo?new=1" className="dj-ib" aria-label={newCount ? `${newCount} new videos` : "No new videos"} title={newCount ? `${newCount} new since your last visit` : "Nothing new"}>
         <I n="bell" size={22} />

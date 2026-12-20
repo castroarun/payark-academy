@@ -7,7 +7,7 @@ import { DOJO_TOPICS, fmtTime, thumbOf, type DojoTopic, type FeedVideo } from "@
 import { RECOMMENDED } from "@/data/dojo/recommended";
 import { fetchFeed, readDojo, useDojo, type DojoChannel } from "@/lib/dojo";
 import AddDialog from "./AddDialog";
-import { Avatar, DojoHead, I, ago } from "./bits";
+import { Avatar, BytesMark, DojoHead, I, ago } from "./bits";
 
 // ─────────────────────────────────────────────────────────────
 // DojoTV home (mockup B1): Continue watching, Recommended (from the agent),
@@ -214,6 +214,10 @@ export default function DojoHome() {
             ))}
           </div>
           <hr className="dj-sep" />
+          <Link href="/bytes" className="dj-row">
+            <BytesMark size={22} />
+            <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontWeight: 500 }}>Bytes</span><span className="dj-note">Short clips to scroll, incl. your saved moments</span></span>
+          </Link>
           <Link href="/dojo/history" className="dj-row">
             <I n="history" size={22} />
             <span style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontWeight: 500 }}>History</span><span className="dj-note">{Object.values(vids).filter((v) => v.status === "progress").length} unfinished · {state.moments.length} saved moments</span></span>

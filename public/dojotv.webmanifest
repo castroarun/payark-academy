@@ -1,0 +1,33 @@
+{
+  "name": "DojoTV",
+  "short_name": "DojoTV",
+  "id": "/dojo",
+  "start_url": "/dojo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    {
+      "src": "/dojotv-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/dojotv-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/dojo",
+    "method": "GET",
+    "params": {
+      "title": "addtitle",
+      "text": "addtext",
+      "url": "add"
+    }
+  }
+}

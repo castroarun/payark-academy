@@ -325,6 +325,7 @@ export default function NuggetsFeed() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" /></svg>
           {newCount > 0 && <span className="ng-bell-n">{newCount > 9 ? "9+" : newCount}</span>}
         </button>
+        <Link href="/dojo" className="ng-home" aria-label="Open DojoTV" title="DojoTV" style={{ width: "auto", padding: "0 10px", borderRadius: 18, fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>Dojo<span style={{ background: "#ef4444", borderRadius: 4, padding: "0 4px", marginLeft: 2, fontSize: 11 }}>TV</span></Link>
         <button type="button" className="ng-sound" onClick={() => setSound(!state.sound)} aria-label={state.sound ? "Turn sound off" : "Turn sound on"}>{state.sound ? "🔊" : "🔇"}</button>
       </header>
 

@@ -125,3 +125,6 @@ html[data-llm-theme="dark"] .dj { --dj-bg: #0f0f0f; --dj-text: #f1f1f1; --dj-mut
   .dj .dj-grid2 { grid-template-columns: 1fr; }
   .dj .dj-preview .dj-thumb { width: 100%; }
 }
+.dj .dj-bytes { gap: 6px; padding-left: 8px; }
+@media (max-width: 600px) { .dj .dj-bytes span { display: none; } .dj .dj-bytes { padding: 0 8px; } }
+@media (max-width: 600px) { .dj .dj-head { gap: 8px; } .dj .dj-head .dj-logo { margin-right: auto; } }

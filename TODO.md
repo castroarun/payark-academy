@@ -433,3 +433,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [ ] Posters next: revision music (free-licence tracks), "Make a poster" button inside Ask Claude, "Quiz me on it", link posters to lessons/DojoTV moments.
 - [ ] Afterwards: limited user for Claude, remove Claude's root key (promised).
 - [ ] Suggested, his call: Qntfd behind Caddy HTTPS and close port 5000.
+
+## DojoTV / Bytes navigation, 20 Dec 2026
+- [x] Bytes button in DojoTV's header (block-play icon) and a Bytes row in the right rail; a "Dojo TV" button on the Bytes page goes back.
+- [x] DojoTV has its own home-screen app: `public/dojotv.webmanifest` (name DojoTV, opens /dojo, share target kept), icons `public/dojotv-192/512.png`, `src/app/dojo/apple-icon.png`. Arun's old "Nuggets" shortcut must be removed and DojoTV added again from /dojo.
