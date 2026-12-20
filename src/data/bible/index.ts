@@ -1,6 +1,8 @@
 import type { BibleBook, BibleStudy } from "./types";
 import { ECCLESIASTES_WEB, type ScriptureBlock } from "./text/ecclesiastes";
 import { ECCL_1 } from "./ecclesiastes/day01";
+import { ECCL_2 } from "./ecclesiastes/day02";
+import { ECCL_6 } from "./ecclesiastes/day06";
 
 // ─────────────────────────────────────────────────────────────
 // Bible Study: two chapters a day, studied in depth. All days are open
@@ -29,7 +31,7 @@ export const BOOKS: BibleBook[] = [
 const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB };
 
 const STUDIES: Record<string, Record<number, BibleStudy>> = {
-  ecclesiastes: { 1: ECCL_1 },
+  ecclesiastes: { 1: ECCL_1, 2: ECCL_2, 6: ECCL_6 },
 };
 
 export const bookById = (id: string) => BOOKS.find((b) => b.id === id);

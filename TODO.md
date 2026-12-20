@@ -365,3 +365,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   with the voice; on Android no voice is forced (phone default, lang en-IN); if the voice is blocked or never starts
   (error, or nothing within 2.5 s), the big "Tap for sound" button comes back. Quick checks stay (Arun: keep the quiz).
 - Nuggets keeps the screen awake (Screen Wake Lock API) while open; re-taken when the tab comes back (19 Dec, Arun).
+
+### Bible Study, 20 Dec 2026
+- [x] Day 6 (Ecclesiastes 11–12), asked for first: warm-up 2, 23 verse notes, 7 study sections, 4 words, 10 cross refs, overview
+      video again (epilogue), quiz 6 (balanced), reflect 3. Sources: Talmud Shabbat 152a, Kohelet Rabbah/Avot 3:1, Keil &
+      Delitzsch (verse 13 repeated in public reading), Weeks (Durham) on the epilogue, NET notes.
+- [x] Day 2 (Ecclesiastes 3–4): no video (none good enough found; Watch tab says so). Gilgamesh three-ply rope (Cohen,
+      Cambridge 2025), olam debate (NET), "Turn! Turn! Turn!" history (no lyrics quoted).
+- [ ] Days 3–5 (ch. 5–10).

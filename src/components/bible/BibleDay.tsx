@@ -194,6 +194,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
 
           {tab === "watch" && (study ? (
             <div className="stack" style={{ gap: 18 }}>
+              {study.videos.length === 0 && <div className="notice">No video for these chapters: none explained them well enough to add. The Day 1 overview covers the whole book, and Ask Claude (bottom right) can walk you through any verse.</div>}
               {study.videos.map((v) => (
                 <section key={v.youtubeId} className="stack" style={{ gap: 8 }}>
                   <div className="bb-video">
