@@ -26,6 +26,15 @@ export default function DojoHome() {
   const sp = useSearchParams();
   const { state, upsertVideo, hide, unfollow, seen } = useDojo();
   const [feed, setFeed] = useState<FeedVideo[] | null>(null);
+  const [menu, setMenu] = useState<string | null>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = () => setMenu(null);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenu(null);
+    window.addEventListener("click", close);
+    window.addEventListener("keydown", esc);
+    return () => { window.removeEventListener("click", close); window.removeEventListener("keydown", esc); };
+  }, [menu]);
   const [failed, setFailed] = useState<string[]>([]);
   const [topic, setTopic] = useState<DojoTopic | "all" | "moments">("all");
   const [query, setQuery] = useState("");
@@ -98,19 +107,24 @@ export default function DojoHome() {
         <Avatar name={c.channel} topic={c.topic} />
         <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, flex: 1 }}>
           <a href={`/dojo/watch/${c.id}`} onClick={(e) => { e.preventDefault(); open(c); }} className="dj-title" style={{ textDecoration: "none" }}>{c.title}</a>
-          <span className="dj-sub">{c.channel}</span>
           <span className="dj-sub" style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-            {c.published && ago(c.published)}
+            <span>{c.channel}{c.published ? ` · ${ago(c.published)}` : ""}</span>
             {opts.isNew && <span className="dj-tag">New</span>}
           </span>
           {opts.why && <span className="dj-why">{opts.why}</span>}
-          {(opts.hideable || opts.follow !== undefined) && (
-            <div className="dj-card-actions" style={{ marginTop: 4 }}>
-              {opts.follow !== undefined && <button type="button" className="dj-pill" style={{ height: 32 }} onClick={() => followHandle(opts.follow)}>Follow channel</button>}
-              {opts.hideable && <button type="button" className="dj-pill" style={{ height: 32 }} onClick={() => hide(c.id)}>Not for me</button>}
+        </div>
+        {/* ⋮ menu, YouTube-style: "Not interested", "Follow channel" etc. live here instead of buttons under every video */}
+        <span className="dj-more">
+          <button type="button" className="dj-ib sm" aria-label="More actions" aria-haspopup="menu" aria-expanded={menu === c.id} onClick={(e) => { e.stopPropagation(); setMenu(menu === c.id ? null : c.id); }}><I n="more" /></button>
+          {menu === c.id && (
+            <div className="dj-menu" role="menu" onClick={(e) => e.stopPropagation()}>
+              {vids[c.id]?.status !== "later" && <button type="button" role="menuitem" onClick={() => { upsertVideo({ id: c.id, title: c.title, channel: c.channel, channelId: c.channelId, topic: c.topic, published: c.published, desc: c.desc, status: "later" }); setMenu(null); }}><I n="later" />Save for later</button>}
+              {opts.follow !== undefined && <button type="button" role="menuitem" onClick={() => { setMenu(null); followHandle(opts.follow); }}><I n="plus" />Follow this channel</button>}
+              <a role="menuitem" href={`https://www.youtube.com/watch?v=${c.id}`} target="_blank" rel="noreferrer" onClick={() => setMenu(null)}><I n="play" />Open on YouTube</a>
+              {opts.hideable && <button type="button" role="menuitem" onClick={() => { hide(c.id); setMenu(null); }}><I n="enough" />Not interested</button>}
             </div>
           )}
-        </div>
+        </span>
       </div>
     </div>
   );

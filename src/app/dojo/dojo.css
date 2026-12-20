@@ -133,3 +133,5 @@ html[data-llm-theme="dark"] .dj .dj-logo svg > rect:first-child, html[data-llm-t
 .dj .dj-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .dj .dj-chips::-webkit-scrollbar { display: none; }
 .dj .dj-chips > * { flex: none; }
+.dj .dj-more { position: relative; flex: none; align-self: flex-start; margin: -6px -8px 0 0; }
+.dj .dj-more .dj-menu { top: 38px; right: 0; min-width: 220px; }
