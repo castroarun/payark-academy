@@ -18,5 +18,6 @@ export const TOPICS: { id: ShortTopic; label: string; color: string }[] = [
   { id: "podcasts", label: "Podcasts", color: "#2563eb" },
   { id: "mindset", label: "Mindset", color: "#6366f1" },
   { id: "bible", label: "Bible", color: "#b45309" },
+  { id: "dojo", label: "From Dojo", color: "#0f0f0f" },
 ];
 export const topicOf = (t: ShortTopic) => TOPICS.find((x) => x.id === t)!;

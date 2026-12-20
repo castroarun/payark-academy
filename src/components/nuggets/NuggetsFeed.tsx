@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SceneVisual, { NgIcon } from "@/components/nuggets/Visuals";
 import { ALL_SHORTS, NUGGETS, TOPICS, isNewItem, topicOf } from "@/data/shorts";
+import { dojoShorts } from "@/data/shorts/dojo";
 import ClipPlayer from "./ClipPlayer";
 import type { ClipShort, MadeShort, Short, ShortTopic } from "@/data/shorts/types";
 import { AGAIN_DAYS, readNuggets, recOf, useNuggets, type NuggetsState } from "@/lib/nuggets-progress";
@@ -214,7 +215,7 @@ export default function NuggetsFeed() {
   // (so it doesn't reshuffle while swiping).
   const load = (f: Filter) => {
     setFilter(f);
-    setQueue(buildQueue(ALL_SHORTS, readNuggets(), f, Date.now()));
+    setQueue(buildQueue([...ALL_SHORTS, ...dojoShorts()], readNuggets(), f, Date.now()));
     setLimit(NUGGETS.setSize);
     setActive(0);
     feed.current?.scrollTo({ top: 0 });

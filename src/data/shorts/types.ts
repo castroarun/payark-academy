@@ -9,7 +9,7 @@
 // Progress (favourite, see again, seen): localStorage "payark-nuggets-v1". Never rename ids.
 // ─────────────────────────────────────────────────────────────
 
-export type ShortTopic = "research" | "bloodwork" | "podcasts" | "mindset" | "bible";
+export type ShortTopic = "research" | "bloodwork" | "podcasts" | "mindset" | "bible" | "dojo";
 
 export type IconName = "heart" | "drop" | "dumbbell" | "tube" | "book" | "brain" | "steps" | "egg" | "chart" | "warn" | "check" | "scroll" | "knee" | "back" | "gauge" | "lab" | "flame";
 
