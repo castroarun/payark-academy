@@ -392,3 +392,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Every book-named reference in a study note is quoted (WEB) under the note; Study sections get "Read the verses
       mentioned". `src/lib/bible-refs.ts` + `build_xrefs.py` share one pattern (95 refs now).
 - [x] Bible Study cover image `public/thumbs/bible.jpg` (source `scripts/bible/thumb/bible.html`).
+- [x] (20 Dec, Arun: "no connection between key words and the actual verses… I need before, after… two-page view")
+      Read is two columns on wide screens, one row per verse: study notes, key words (purple) and cross references (amber)
+      beside their own verse; tap a card for a pop-out with the passage and two verses before and after. On a phone they sit
+      under the verse (cross refs and words as tags). Every word and cross ref now has `at` ("11:5"), set by hand in day01–06.
+      Words & links is the revision view: today's verse beside the linked passage in context, "Read in context ↗" jumps to
+      the verse in Read. Long quoted passages under notes fold ("Read all"). Originals in /home/claude/work/orig/days/.

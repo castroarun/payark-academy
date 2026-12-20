@@ -1064,3 +1064,58 @@ html[data-llm-theme="dark"] .llm .bw-p circle { stroke: #1f2937; }
 .llm .bb-mylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .llm .bb-mylist li { display: flex; gap: 8px; align-items: baseline; }
 .llm .bb-mydot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #0002; }
+/* Bible: key words and cross references at their verse (20 Dec 2026) */
+.llm .bb-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.llm .bb-chip { border: 1px solid var(--l-border); background: var(--l-surface); border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer; color: var(--l-text); font-family: inherit; }
+.llm .bb-chip.word { border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6; }
+.llm .bb-chip.word span[lang] { font-size: 15px; }
+.llm .bb-chip.xref { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+.llm .bb-chip:hover { filter: brightness(0.97); }
+.llm .bb-pop { max-height: 60vh; }
+.llm .bb-pop-body { overflow-y: auto; max-height: 40vh; display: grid; gap: 8px; font-size: 15px; }
+.llm .bb-sum { display: grid; gap: 6px; }
+.llm .bb-sum-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; background: var(--l-surface); border: 1px solid var(--l-border); border-radius: 12px; padding: 10px 14px; }
+.llm .bb-sum-row > b { white-space: nowrap; }
+.llm .bb-sum-note { font-size: 14px; }
+.llm .bb-at { border: 0; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 3px 8px; font-size: 13px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.llm .bb-flash { animation: bbflash 1.8s ease; }
+@keyframes bbflash { 0%, 60% { background: #fef3c7; } 100% { background: transparent; } }
+@media (max-width: 560px) { .llm .bb-sum-row { grid-template-columns: 1fr auto; } .llm .bb-sum-row .bb-sum-note { grid-column: 1 / -1; grid-row: 2; } }
+/* Bible Read: two columns on wide screens, text left, notes / words / links beside their verse (20 Dec 2026) */
+.llm .bb-row { margin-bottom: 6px; }
+.llm .bb-sidecards { display: none; }
+.llm .bb-wcard, .llm .bb-xcard { padding: 10px 14px; border-radius: 0 var(--l-radius-sm) var(--l-radius-sm) 0; font-size: 14px; margin: 4px 0 10px; display: grid; gap: 6px; }
+.llm .bb-wcard { border-left: 3px solid #7c3aed; background: #f5f3ff; }
+.llm .bb-xcard { border-left: 3px solid #d97706; background: #fffbeb; }
+.llm .bb-xcard .bb-quote { margin: 0; font-size: 15px; }
+.llm .bb-at-tag { font-family: var(--l-mono); font-size: 12px; color: var(--l-muted); }
+@media (min-width: 1000px) {
+  .llm .bb-day .bb-text { max-width: none; }
+  .llm .bb-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .llm .bb-side { border-left: 1px dashed var(--l-border); padding-left: 20px; }
+  .llm .bb-side .bb-note { margin-top: 0; }
+  .llm .bb-sidecards { display: block; }
+  .llm .bb-side .bb-links { display: none; }
+}
+/* Passage with context */
+.llm .bb-ctx { display: grid; gap: 4px; font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.65; }
+.llm .bb-ctx p { margin: 0; color: var(--l-muted); }
+.llm .bb-ctx p.key { color: var(--l-text); background: #fef3c7; border-radius: 6px; padding: 2px 6px; margin: 0 -6px; }
+.llm .bb-ctx sup { font-family: var(--l-mono); font-size: 10px; margin-right: 4px; color: var(--l-muted); }
+.llm .bb-ctx-more { justify-self: start; border: 0; background: transparent; color: var(--l-accent, #4f46e5); font-size: 13px; cursor: pointer; padding: 2px 0; font-family: inherit; }
+.llm .bb-today { margin: 0; padding: 8px 12px; border-left: 3px solid #4f46e5; background: #eef2ff; border-radius: 0 8px 8px 0; font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.6; display: grid; gap: 6px; }
+.llm .bb-today .bb-at { justify-self: start; font-family: var(--l-sans, inherit); }
+.llm .bb-xcols { display: grid; gap: 16px; }
+@media (min-width: 800px) { .llm .bb-xcols { grid-template-columns: 1fr 1.3fr; } }
+.llm .bb-xnote { font-size: 15px; border-top: 1px solid var(--l-border); padding-top: 8px; }
+.llm button.bb-wcard, .llm button.bb-xcard { width: 100%; text-align: left; border: 0; cursor: pointer; font-family: inherit; color: var(--l-text); }
+.llm button.bb-wcard:hover, .llm button.bb-xcard:hover { filter: brightness(0.97); }
+.llm .bb-card-clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--l-muted); }
+.llm .bb-blk { margin-bottom: 14px; }
+.llm .bb-blk .bb-row { margin-bottom: 0; }
+.llm .bb-blk .bb-prose { margin: 0 0 6px; }
+.llm .bb-blk .bb-poem { margin: 0; }
+.llm .bb-side { padding-bottom: 6px; }
+@media (min-width: 1000px) {
+  .llm .bb-row.has-side .bb-main .bb-poem, .llm .bb-row.has-side .bb-main .bb-prose { border-left: 2px solid #f3d9a6; padding-left: 10px; margin-left: -12px; }
+}

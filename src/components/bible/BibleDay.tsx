@@ -6,6 +6,7 @@ import { SiteTopBar, Icon, ICONS } from "@/components/site/SiteParts";
 import Md from "@/components/research/Md";
 import NotesPanel from "@/components/notes/NotesPanel";
 import QuizList from "@/components/bible/QuizList";
+import { XrefContext, verseText } from "@/components/bible/Passage";
 import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
 import { findRefs } from "@/lib/bible-refs";
 import { BIBLE, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
@@ -45,6 +46,18 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
   const label = dayLabel(book, day);
   const last = daysInBook(book);
   const quizDone = Boolean(study?.quiz.length && study.quiz.every((q) => rec.quiz[q.id] !== undefined));
+  // From Words & links: jump to the verse in Read and flash it
+  const showVerse = (at: string) => {
+    setTab("read");
+    const [c, v] = at.split(":");
+    const go = (n: number) => requestAnimationFrame(() => {
+      const el = document.getElementById(`v-${c}-${v}`);
+      if (!el) { if (n < 10) go(n + 1); return; }
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.parentElement?.classList.add("bb-flash"); setTimeout(() => el.parentElement?.classList.remove("bb-flash"), 1800);
+    });
+    go(0);
+  };
   const next = (t: Tab, text: string) => <div><button type="button" className="btn primary" onClick={() => { setTab(t); window.scrollTo({ top: 0 }); }}>Next: {text} <Icon d={ICONS.arrow} /></button></div>;
 
   return (
@@ -91,7 +104,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                   <ul className="rl-list">{study.lookFor.map((l) => <li key={l}><Md text={l} /></li>)}</ul>
                 </section>
               )}
-              <Scripture bookId={bookId} bookName={book.name} chapters={chapters} study={study} noteKey={`bible:${key}`} noteMeta={{ course: BIBLE.title, title: `${label} · ${study?.title ?? "Study"}`, href: dayHref(bookId, day) }} />
+              <Scripture onOpenWords={() => { setTab("words"); window.scrollTo({ top: 0 }); }} bookId={bookId} bookName={book.name} chapters={chapters} study={study} noteKey={`bible:${key}`} noteMeta={{ course: BIBLE.title, title: `${label} · ${study?.title ?? "Study"}`, href: dayHref(bookId, day) }} />
               <div className="row wrap" style={{ gap: 8 }}>
                 <button type="button" className="btn" disabled={Boolean(rec.readAt)} onClick={() => update((r) => ({ ...r, readAt: Date.now() }))}>{rec.readAt ? "Read ✓" : "I've read both chapters"}</button>
                 {study && next("study", "Study")}
@@ -120,27 +133,42 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
 
           {tab === "words" && (study ? (
             <div className="stack" style={{ gap: 18 }}>
+              <p className="muted" style={{ fontSize: 14 }}>For revising. Each card shows today’s verse beside the passage it links to, with the verses around it. In <b>Read</b> the same words and links sit beside their verse.</p>
               <h2 style={{ fontSize: 18, fontWeight: 700 }}>Key words</h2>
               <div className="bb-words">
                 {study.words.map((w) => (
-                  <div key={w.translit} className="card pad stack" style={{ gap: 6 }}>
+                  <div key={w.translit} className="card pad stack" style={{ gap: 8 }}>
                     <div className="row wrap" style={{ gap: 10, alignItems: "baseline" }}>
                       <span className="bb-heb" lang="he" dir="rtl">{w.hebrew}</span>
                       <b>{w.translit}</b><span className="faint">“{w.word}”</span>
                     </div>
+                    {w.at && (
+                      <blockquote className="bb-today"><b>{book.name} {w.at}</b> {verseText(bookId, w.at)}
+                        <button type="button" className="bb-at" onClick={() => showVerse(w.at!)}>Read in context ↗</button></blockquote>
+                    )}
                     <Md text={w.body} />
                   </div>
                 ))}
               </div>
               <h2 style={{ fontSize: 18, fontWeight: 700 }}>Cross references</h2>
-              <p className="muted" style={{ fontSize: 14 }}>Open each one to read the verse (WEB), then the link to today’s chapters.</p>
-              <div className="stack" style={{ gap: 8 }}>
+              <div className="stack" style={{ gap: 12 }}>
                 {study.crossRefs.map((x) => (
-                  <details key={x.ref} className="card pad bb-xref">
-                    <summary><b>{x.ref}</b></summary>
-                    {XREF_TEXT[x.ref] && <blockquote className="bb-quote">{XREF_TEXT[x.ref]}</blockquote>}
-                    <Md text={x.note} />
-                  </details>
+                  <div key={x.ref} className="card pad stack bb-xpair" style={{ gap: 10 }}>
+                    <div className="bb-xcols">
+                      {x.at && (
+                        <div className="stack" style={{ gap: 6 }}>
+                          <span className="label">Today · {book.name} {x.at}</span>
+                          <blockquote className="bb-today">{verseText(bookId, x.at)}
+                            <button type="button" className="bb-at" onClick={() => showVerse(x.at!)}>Read in context ↗</button></blockquote>
+                        </div>
+                      )}
+                      <div className="stack" style={{ gap: 6 }}>
+                        <span className="label">Links to · {x.ref}</span>
+                        <XrefContext refName={x.ref} />
+                      </div>
+                    </div>
+                    <div className="bb-xnote"><Md text={x.note} /></div>
+                  </div>
                 ))}
               </div>
               {next("watch", "Watch")}

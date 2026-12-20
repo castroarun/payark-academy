@@ -17,10 +17,11 @@ export interface VerseNote { ref: string; text: string }
 
 export interface StudySection { heading: string; body: string }
 
-export interface WordStudy { word: string; hebrew: string; translit: string; body: string }
+/** `at` = the verse ("chapter:verse") in today's chapters where the word appears; shown as a marker in Read. */
+export interface WordStudy { word: string; hebrew: string; translit: string; at?: string; body: string }
 
 /** A cross reference. Its WEB text comes from xrefs.ts by `ref`. */
-export interface CrossRef { ref: string; note: string }
+export interface CrossRef { ref: string; at?: string; note: string }
 
 export interface StudyVideo { youtubeId: string; title: string; channel: string; length: string; note: string }
 
