@@ -2,6 +2,9 @@ import type { BibleBook, BibleStudy } from "./types";
 import { ECCLESIASTES_WEB, type ScriptureBlock } from "./text/ecclesiastes";
 import { ECCL_1 } from "./ecclesiastes/day01";
 import { ECCL_2 } from "./ecclesiastes/day02";
+import { ECCL_3 } from "./ecclesiastes/day03";
+import { ECCL_4 } from "./ecclesiastes/day04";
+import { ECCL_5 } from "./ecclesiastes/day05";
 import { ECCL_6 } from "./ecclesiastes/day06";
 
 // ─────────────────────────────────────────────────────────────
@@ -31,7 +34,7 @@ export const BOOKS: BibleBook[] = [
 const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB };
 
 const STUDIES: Record<string, Record<number, BibleStudy>> = {
-  ecclesiastes: { 1: ECCL_1, 2: ECCL_2, 6: ECCL_6 },
+  ecclesiastes: { 1: ECCL_1, 2: ECCL_2, 3: ECCL_3, 4: ECCL_4, 5: ECCL_5, 6: ECCL_6 },
 };
 
 export const bookById = (id: string) => BOOKS.find((b) => b.id === id);

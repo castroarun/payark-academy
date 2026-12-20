@@ -372,4 +372,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       Delitzsch (verse 13 repeated in public reading), Weeks (Durham) on the epilogue, NET notes.
 - [x] Day 2 (Ecclesiastes 3–4): no video (none good enough found; Watch tab says so). Gilgamesh three-ply rope (Cohen,
       Cambridge 2025), olam debate (NET), "Turn! Turn! Turn!" history (no lyrics quoted).
-- [ ] Days 3–5 (ch. 5–10).
+- [x] Days 3–5 (ch. 5–10), 20 Dec: same format; no videos. Gilgamesh/Siduri parallel to 9:7–9 (BAS; Samet, Biblica 2015);
+      "a little bird told me" (Phrase Finder); shem/shemen and sirim/sir puns (NET, Cambridge Bible). 7:26–28 given with
+      the main readings.
+- [x] Fixed: text converter merged poem lines of different verses (10:3–4 showed under 10:2). New
+      `scripts/bible/build_text.py` regenerates the book and checks all 222 verses are present; all 6 days verified.
+- [ ] Ecclesiastes done. Ask Arun which book is next.
