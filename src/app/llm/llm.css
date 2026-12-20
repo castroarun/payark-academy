@@ -1146,3 +1146,40 @@ html[data-llm-theme="dark"] .llm .ng-root { --ng-bg: #0f0f0f; --ng-ink: #f1f1f1;
 /* Dark mode: lift the black logo tiles off the black page (Bytes and DojoTV). */
 html[data-llm-theme="dark"] .llm .ng-logo svg > rect:first-child,
 html[data-llm-theme="dark"] .llm .ng-dojo svg > rect:first-child { fill: #272727; }
+
+/* Bytes in light mode (20 Dec 2026, Arun: "bytes is in dark mode when dojotv is in light"): the cards turn
+   light too, with a soft wash of the topic colour, dark text, and grey controls. Dark mode keeps the look above. */
+html:not([data-llm-theme="dark"]) .llm .ng-card { color: #0f0f0f; background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--ng-c) 22%, #fff) 0%, #fff 72%); box-shadow: 0 0 0 1px #e5e5e5; }
+html:not([data-llm-theme="dark"]) .llm .ng-from a, html:not([data-llm-theme="dark"]) .llm .ng-from,
+html:not([data-llm-theme="dark"]) .llm .ng-title p, html:not([data-llm-theme="dark"]) .llm .ng-big p,
+html:not([data-llm-theme="dark"]) .llm .ng-vs-side span, html:not([data-llm-theme="dark"]) .llm .ng-start p,
+html:not([data-llm-theme="dark"]) .llm .ng-src a, html:not([data-llm-theme="dark"]) .llm .ng-clip-tag,
+html:not([data-llm-theme="dark"]) .llm .ng-clipp-time { color: #606060; }
+html:not([data-llm-theme="dark"]) .llm .ng-foot, html:not([data-llm-theme="dark"]) .llm .ng-unit,
+html:not([data-llm-theme="dark"]) .llm .ng-vs-side small { color: #606060; }
+html:not([data-llm-theme="dark"]) .llm .ng-note { color: #b45309; }
+html:not([data-llm-theme="dark"]) .llm .ng-check-tag { color: #b45309; }
+html:not([data-llm-theme="dark"]) .llm .ng-caption span { color: #0f0f0f55; }
+html:not([data-llm-theme="dark"]) .llm .ng-caption span.on { color: #0f0f0f; }
+html:not([data-llm-theme="dark"]) .llm .ng-seg { background: #0f0f0f22; }
+html:not([data-llm-theme="dark"]) .llm .ng-seg i { background: #0f0f0f; }
+html:not([data-llm-theme="dark"]) .llm .ng-bar-track, html:not([data-llm-theme="dark"]) .llm .ng-list li,
+html:not([data-llm-theme="dark"]) .llm .ng-vs-side { background: #0f0f0f0d; }
+html:not([data-llm-theme="dark"]) .llm .ng-vs { background: #0f0f0f; color: #fff; }
+html:not([data-llm-theme="dark"]) .llm .ng-icon { color: #fff; }
+html:not([data-llm-theme="dark"]) .llm .ng-opt { border-color: #0f0f0f26; background: #fff; color: #0f0f0f; }
+html:not([data-llm-theme="dark"]) .llm .ng-opt small { color: #303030; }
+html:not([data-llm-theme="dark"]) .llm .ng-replay, html:not([data-llm-theme="dark"]) .llm .ng-review-bar button,
+html:not([data-llm-theme="dark"]) .llm .ng-go.ghost, html:not([data-llm-theme="dark"]) .llm .ng-clipp-btn { background: #f2f2f2; color: #0f0f0f; }
+html:not([data-llm-theme="dark"]) .llm .ng-fresh { color: #b91c1c; background: #fef2f2; }
+html:not([data-llm-theme="dark"]) .llm .ng-fresh b { color: #fff; }
+html:not([data-llm-theme="dark"]) .llm .ng-paused { background: #0f0f0fcc; color: #fff; }
+html:not([data-llm-theme="dark"]) .llm .ng-clip-bg { filter: blur(30px) brightness(1.15) saturate(.7); opacity: .35; }
+html:not([data-llm-theme="dark"]) .llm .ng-clip-why { color: #303030; }
+/* phone: the Save / Again / Notes buttons sit on the card */
+@media (max-width: 719px) {
+  html:not([data-llm-theme="dark"]) .llm .ng-actions > * { color: #0f0f0f; }
+  html:not([data-llm-theme="dark"]) .llm .ng-actions span { background: #f2f2f2e6; }
+  html:not([data-llm-theme="dark"]) .llm .ng-actions small { color: #0f0f0f; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+  html:not([data-llm-theme="dark"]) .llm .ng-card { box-shadow: none; }
+}
