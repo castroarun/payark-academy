@@ -123,6 +123,17 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - Posters (mockups 20 Dec: https://claude.ai/artifact/5QpD8ZyZjAxkbqV37NfpHj):  a well-organised poster library (Claude-made visuals from Ask Claude), searchable,
   Instagram-style swipe for revision, optional free-library music. Claude makes posters as designed graphics, not photo-AI.
 
+### PayArk store on Arun's Contabo server (20 Dec 2026)
+
+- Arun chose his Contabo VPS (13.140.56.99, Ubuntu 24.04, Mumbai) over Google Drive for poster storage, later progress/notes sync.
+- Service `payark-store` at https://store.13-140-56-99.sslip.io (Caddy HTTPS), code in `server/payark-store/` (README there).
+  Token-only API; images reach the browser through short-lived signed links. App-side env: `PAYARK_STORE_URL`, `PAYARK_STORE_TOKEN`
+  (not yet added to Vercel).
+- The server also runs his other apps (Compound First on :3000, Classroom on :5055, Quantifyd/Qntfd on :5000): never touch them
+  without asking. Quantifyd uses ~94 GB of the disk.
+- Claude's access: a Claude-only key (`claude-payark@arun-laptop` in root's authorized_keys), used through his laptop. Promise:
+  once Posters works, move Claude to a limited user and remove root access.
+
 ### Podcast Lab, key decisions
 
 - Mirrors his private YouTube playlist **"MEGA CHALLENGE · Podcasts"** (same videos, same order).

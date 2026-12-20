@@ -1,0 +1,20 @@
+[Unit]
+Description=PayArk store (files + documents for PayArk Academy)
+After=network.target
+
+[Service]
+User=payark
+Group=payark
+WorkingDirectory=/srv/payark-store
+EnvironmentFile=/srv/payark-store/.env
+ExecStart=/srv/payark-store/venv/bin/uvicorn app:app --host 127.0.0.1 --port 5077 --workers 1 --proxy-headers
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/payark-store/data
+
+[Install]
+WantedBy=multi-user.target

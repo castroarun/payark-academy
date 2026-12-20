@@ -423,3 +423,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       History: it shows the moments in place, like the topic chips (thumbnail, ▶ time, kind, note), with "All in History →".
 - [x] (20 Dec) "Send to DojoTV" bookmark showed a globe (browsers give bookmarklets no icon): added "Copy code" and the
       steps to bookmark /dojo first (gets the DojoTV icon) and paste the code into its URL.
+
+## PayArk store (Contabo), 20 Dec 2026
+- [x] Store service live at https://store.13-140-56-99.sslip.io (files + JSON documents, token auth, signed image links). Tested end to end over HTTPS; his other sites unaffected.
+- [ ] Add `PAYARK_STORE_URL` and `PAYARK_STORE_TOKEN` to Vercel (token copy on his laptop: Claude-Tools\contabo-key\payark-store-token.txt).
+- [ ] Nightly backup of /srv/payark-store/data to Google Drive.
+- [ ] Build Posters on it after his mockup feedback.
+- [ ] Afterwards: limited user for Claude, remove Claude's root key (promised).
+- [ ] Suggested, his call: Qntfd behind Caddy HTTPS and close port 5000.
