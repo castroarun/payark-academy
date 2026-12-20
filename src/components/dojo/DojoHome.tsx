@@ -27,7 +27,7 @@ export default function DojoHome() {
   const { state, upsertVideo, hide, unfollow, seen } = useDojo();
   const [feed, setFeed] = useState<FeedVideo[] | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
-  const [topic, setTopic] = useState<DojoTopic | "all">("all");
+  const [topic, setTopic] = useState<DojoTopic | "all" | "moments">("all");
   const [query, setQuery] = useState("");
   const [more, setMore] = useState(24);
   const shared = sp.get("add") || (sp.get("addtext") ?? "").match(/https?:\/\/\S+/)?.[0] || "";
@@ -66,7 +66,7 @@ export default function DojoHome() {
   const newSince = inbox.filter((v) => v.published && Date.parse(v.published) > prevSeen && prevSeen > 0);
   const firstVisit = prevSeen === 0;
 
-  const byTopic = <T extends { topic: DojoTopic }>(xs: T[]) => (topic === "all" ? xs : xs.filter((x) => x.topic === topic));
+  const byTopic = <T extends { topic: DojoTopic }>(xs: T[]) => (topic === "all" || topic === "moments" ? xs : xs.filter((x) => x.topic === topic));
   const q = query.trim().toLowerCase();
   const match = (c: { title: string; channel: string }) => !q || c.title.toLowerCase().includes(q) || c.channel.toLowerCase().includes(q);
 
@@ -116,11 +116,36 @@ export default function DojoHome() {
       <div className="dj-chips" role="tablist" aria-label="Topics">
         <button type="button" className={`dj-chip${topic === "all" ? " on" : ""}`} onClick={() => setTopic("all")}>All</button>
         {DOJO_TOPICS.map((t) => <button key={t.id} type="button" className={`dj-chip${topic === t.id ? " on" : ""}`} onClick={() => setTopic(t.id)}>{t.label}</button>)}
-        <Link href="/dojo/history?tab=moments" className="dj-chip" style={{ display: "inline-grid", placeItems: "center", textDecoration: "none" }}>Saved moments</Link>
+        <button type="button" className={`dj-chip${topic === "moments" ? " on" : ""}`} onClick={() => setTopic("moments")}>Saved moments{state.moments.length ? ` · ${state.moments.length}` : ""}</button>
       </div>
 
       <div className="dj-main">
         <section className="dj-col">
+          {topic === "moments" ? (
+            <>
+              <h2 className="dj-h">Saved moments <small>{state.moments.length ? "tap one to play from that second" : ""}</small><Link href="/dojo/history?tab=moments" className="dj-note" style={{ marginLeft: "auto", fontSize: 14 }}>All in History →</Link></h2>
+              {state.moments.filter((m) => match({ title: `${m.text} ${m.title}`, channel: m.channel })).length === 0 ? (
+                <div className="dj-empty">{q ? "No moments match that search." : "No saved moments yet. While watching, press Save moment, Revisit later or Fact-check under the video. They show up here, and saved ones also play as one-minute Bytes."}</div>
+              ) : (
+                <div className="dj-grid">
+                  {state.moments.filter((m) => match({ title: `${m.text} ${m.title}`, channel: m.channel })).map((m) => (
+                    <Link key={m.id} href={`/dojo/watch/${m.vid}?t=${m.at}`} className="dj-card">
+                      <span className="dj-thumb">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={thumbOf(m.vid)} alt="" loading="lazy" />
+                        <span className="dj-dur" style={{ left: 8, right: "auto" }}>▶ {fmtTime(m.at)}</span>
+                        <span className="dj-dur">{m.kind === "check" ? "Fact-check" : m.kind === "revisit" ? "Revisit" : "Saved"}</span>
+                      </span>
+                      <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                        <span className="dj-title">{m.text ? (m.kind === "check" ? `"${m.text}"` : m.text) : m.title}</span>
+                        <span className="dj-sub">{m.text ? `${m.title} · ` : ""}{m.channel}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (<>
           {cont.length > 0 && (
             <>
               <h2 className="dj-h">Continue watching</h2>
@@ -158,6 +183,7 @@ export default function DojoHome() {
               <div className="dj-grid">{later.map((v) => card(v, {}))}</div>
             </>
           )}
+          </>)}
         </section>
 
         <aside className="dj-rail">
