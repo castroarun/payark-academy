@@ -19,8 +19,10 @@ export default function BibleCard() {
   const s = studyFor(next.book.id, next.day);
   return (
     <Link href={dayHref(next.book.id, next.day)} className="card prac-card">
-      <div className="thumb bb-thumb" aria-hidden="true">
-        <span className="bb-thumb-word" lang="he">הֶבֶל</span>
+      <div className="thumb">
+        {/* Cover made like the other course covers (source: scripts/bible/thumb/bible.html, rendered at 1280×720). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/thumbs/bible.jpg" alt="" loading="lazy" />
         <span className="badge">{next.book.name}</span>
       </div>
       <div className="course-body">

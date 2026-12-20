@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(outfit-latin-wght-normal.woff2)}
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;font-family:Inter;background:radial-gradient(120% 120% at 0% 0%,#7c2d12 0%,#5b1d0c 45%,#2a0d06 100%);position:relative;color:#fff}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1.2px,transparent 1.2px);background-size:26px 26px}
+.glow{position:absolute;right:120px;top:90px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#fbbf2440 0%,#f59e0b14 40%,transparent 70%)}
+.left{position:absolute;left:70px;top:78px;width:620px}
+.pill{display:inline-block;background:#fcd34d;color:#3b1a05;font:800 30px Outfit;letter-spacing:.08em;padding:12px 24px;border-radius:999px}
+h1{font:900 86px/0.98 Outfit;margin-top:34px;letter-spacing:-.01em}
+.badge{display:inline-block;margin-top:30px;background:#fcd34d;color:#3b1a05;font:900 50px Outfit;padding:10px 30px;border-radius:14px;transform:rotate(-2deg)}
+.tag{margin-top:44px;font:700 32px Inter;color:#fde68a}
+.foot{margin-top:18px;font:700 20px Inter;letter-spacing:.12em;color:#fdba74}
+/* open book */
+.book{position:absolute;right:46px;top:160px;width:560px;height:400px;transform:rotate(-6deg) scale(.9);transform-origin:right center}
+.page{position:absolute;top:0;width:280px;height:380px;background:#fffaf0;box-shadow:0 30px 60px #0008;padding:34px 30px}
+.pl{left:0;border-radius:16px 4px 4px 16px;transform:skewY(4deg);transform-origin:right}
+.pr{right:0;border-radius:4px 16px 16px 4px;transform:skewY(-4deg);transform-origin:left}
+.spine{position:absolute;left:276px;top:-4px;width:8px;height:392px;background:linear-gradient(90deg,#d6c7a8,#a08a5f,#d6c7a8);z-index:2}
+.heb{font:400 92px FreeSerif;color:#7c2d12;text-align:center;direction:rtl;margin-top:30px}
+.tr{font:800 22px Inter;color:#b45309;text-align:center;letter-spacing:.06em;margin-top:6px}
+.ln{height:10px;border-radius:6px;background:#e7dcc4;margin:16px 0}
+.ln.s{width:70%}.ln.m{width:85%}
+.ref{font:800 16px Inter;color:#92400e;letter-spacing:.12em;margin-bottom:12px}
+.hl{height:10px;border-radius:6px;background:#fcd34d;margin:16px 0;width:90%}
+.xr{position:absolute;right:-30px;bottom:30px;background:#fff;color:#7c2d12;font:800 20px Inter;padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px #0007;transform:rotate(6deg);z-index:3}
+.xr2{position:absolute;left:-40px;top:250px;background:#fff;color:#7c2d12;font:800 20px Inter;padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px #0007;transform:rotate(-4deg);z-index:3}
+</style></head><body><div class="dots"></div><div class="glow"></div>
+<div class="left">
+  <span class="pill">BIBLE STUDY</span>
+  <h1>A STUDY,<br>NOT A READ</h1>
+  <span class="badge">2 CHAPTERS A DAY</span>
+  <p class="tag">Read it. Study it. Live it.</p>
+  <p class="foot">CONTEXT · HEBREW · CROSS-REFERENCES</p>
+</div>
+<div class="book">
+  <div class="page pl"><div class="ref">ECCLESIASTES 1:2</div><div class="heb">הֶבֶל</div><div class="tr">HEVEL · BREATH</div><div class="ln m"></div><div class="ln s"></div></div>
+  <div class="spine"></div>
+  <div class="page pr"><div class="ref">STUDY NOTES</div><div class="ln m"></div><div class="hl"></div><div class="ln"></div><div class="ln s"></div><div class="hl" style="width:60%"></div><div class="ln m"></div><div class="ln s"></div></div>
+  <div class="xr">↔ James 4:14</div>
+  <div class="xr2">✓ Quiz</div>
+</div>
+</body></html>
