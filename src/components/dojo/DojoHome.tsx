@@ -35,6 +35,11 @@ export default function DojoHome() {
   // When he last looked, read once: what came after it is "new".
   const [prevSeen] = useState(() => (typeof window === "undefined" ? 0 : readDojo().lastSeen));
   const bookmarklet = useRef<HTMLAnchorElement>(null);
+  const [copied, setCopied] = useState(false);
+  const copyCode = async () => {
+    const code = `javascript:(()=>{location.href='${window.location.origin}/dojo?add='+encodeURIComponent(location.href)})()`;
+    try { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { window.prompt("Copy this code:", code); }
+  };
 
   const followIds = useMemo(() => state.channels.filter((c) => c.bring === "all").map((c) => c.id), [state.channels]);
   useEffect(() => {
@@ -217,7 +222,19 @@ export default function DojoHome() {
           <div className="dj-railbox">
             <b>Send videos to DojoTV</b>
             <span className="dj-note">Laptop: drag this button to your bookmarks bar. On any YouTube video, click it and the video opens here at the same second.</span>
-            <a ref={bookmarklet} className="dj-pill" style={{ alignSelf: "flex-start", marginTop: 6 }} onClick={(e) => e.preventDefault()} title="Drag me to your bookmarks bar">＋ Send to DojoTV</a>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
+              <a ref={bookmarklet} className="dj-pill" onClick={(e) => e.preventDefault()} title="Drag me to your bookmarks bar">＋ Send to DojoTV</a>
+              <button type="button" className="dj-pill" onClick={copyCode}>{copied ? "Copied" : "Copy code"}</button>
+            </div>
+            <details style={{ marginTop: 6 }}>
+              <summary className="dj-note" style={{ cursor: "pointer" }}>Want the DojoTV icon on it instead of a globe?</summary>
+              <ol className="dj-note" style={{ margin: "6px 0 0", paddingLeft: 18, display: "grid", gap: 4 }}>
+                <li>Bookmark this page (Ctrl+D) into your bookmarks bar. It gets the DojoTV icon.</li>
+                <li>Press <b>Copy code</b> above.</li>
+                <li>Right-click that new bookmark → Edit. Name it &quot;Send to DojoTV&quot;, paste the code into the URL box, Save.</li>
+                <li>Delete the old globe one. Edge and Chrome usually keep the icon; if it turns back into a globe, that&apos;s the browser, not the button.</li>
+              </ol>
+            </details>
             <span className="dj-note" style={{ marginTop: 6 }}>Phone: add PayArk Academy to your home screen (browser menu → Add to Home screen / Install). Then in the YouTube app tap Share → PayArk Academy.</span>
           </div>
         </aside>

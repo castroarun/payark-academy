@@ -421,3 +421,5 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [ ] Posters: his feedback on the mockups, then build (storage for images needs a decision: browser-only won't hold many).
 - [x] (20 Dec, Arun: "saved moment - UI placement changes?") The "Saved moments" chip on DojoTV home no longer jumps to
       History: it shows the moments in place, like the topic chips (thumbnail, ▶ time, kind, note), with "All in History →".
+- [x] (20 Dec) "Send to DojoTV" bookmark showed a globe (browsers give bookmarklets no icon): added "Copy code" and the
+      steps to bookmark /dojo first (gets the DojoTV icon) and paste the code into its URL.
