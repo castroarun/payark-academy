@@ -414,4 +414,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Scheduled task "Dojo: video recommendations" (Mon/Thu 22:17 IST) fills the Recommended shelf; first run Mon 21 Dec.
 - [ ] Possible next: phone notifications for new uploads (needs web push), durations and search by name (YouTube Data API
       key, his choice), transcripts for Ask Claude.
-- [ ] Posters library (design first): organised, searchable, swipe view, optional music from a free library.
+- [x] Posters library mockups (20 Dec): https://claude.ai/artifact/5QpD8ZyZjAxkbqV37NfpHj (P1 library with topics,
+      made-by, collections, search inside posters, "Revise today"; P2 one poster with links, tags, music, revision, versions,
+      words on the poster; P3 phone story-style revision swipe with Again / Got it; P4 make a poster with Claude, 3 styles,
+      save to a topic and collection; P5 phone library grid with topic circles). Uses his 3 real lipid posters.
+- [ ] Posters: his feedback on the mockups, then build (storage for images needs a decision: browser-only won't hold many).

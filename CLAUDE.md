@@ -120,7 +120,7 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 - **Bytes** = the new name for Nuggets (chosen and done 20 Dec). Display-only: page at `/bytes`, `/nuggets` redirects
   (next.config.ts), storage key `payark-nuggets-v1`, code folder `components/nuggets` and ids unchanged. Bytes tab icon = the block play button.
 - Logos: Dojo = black tile, open brush circle, red play button. Bytes = black tile, play button made of small red blocks.
-- Later (his ask): Posters, a well-organised poster library (Claude-made visuals from Ask Claude), searchable,
+- Posters (mockups 20 Dec: https://claude.ai/artifact/5QpD8ZyZjAxkbqV37NfpHj):  a well-organised poster library (Claude-made visuals from Ask Claude), searchable,
   Instagram-style swipe for revision, optional free-library music. Claude makes posters as designed graphics, not photo-AI.
 
 ### Podcast Lab, key decisions
