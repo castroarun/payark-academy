@@ -1,5 +1,7 @@
 "use client";
 
+import FlowSummary from "@/components/bloodwork/FlowSummary";
+import { FLOWS } from "@/data/bloodwork/flows";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { BLOODWORK, LESSONS, PLANNED_LESSONS, lessonHref, lessonKey, neighbours, unitById } from "@/data/bloodwork";
@@ -61,8 +63,10 @@ function ListenButton({ l }: { l: Lesson }) {
 
 function LearnTab({ l, goCheck }: { l: Lesson; goCheck: () => void }) {
   const [first, ...rest] = l.sections;
+  const flow = FLOWS[l.id];
   return (
     <div className="stack" style={{ gap: 18 }}>
+      {flow && <FlowSummary flow={flow} />}
       {first && (
         <section className="stack" style={{ gap: 6 }}>
           <h2 className="bw-h2">{first.heading}</h2>

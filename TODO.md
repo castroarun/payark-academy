@@ -378,3 +378,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Fixed: text converter merged poem lines of different verses (10:3–4 showed under 10:2). New
       `scripts/bible/build_text.py` regenerates the book and checks all 222 verses are present; all 6 days verified.
 - [ ] Ecclesiastes done. Ask Arun which book is next.
+
+### Bloodwork, 20 Dec 2026: flow summaries
+- [x] A poster-style "flow summary" at the top of every lesson (all 12), modelled on Arun's own posters
+      (OneDrive\Pictures\Posters\HDL journey*.png, How high LDL leads to Atherosclerosis.png): title bar, numbered steps
+      with arrows, explainer panels, Key takeaway. Content in `src/data/bloodwork/flows.ts`, taken only from the lesson
+      text (which carries the sources); component `src/components/bloodwork/FlowSummary.tsx`. New lessons need a flow too.
