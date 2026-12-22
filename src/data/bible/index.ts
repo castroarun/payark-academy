@@ -6,6 +6,8 @@ import { ECCL_3 } from "./ecclesiastes/day03";
 import { ECCL_4 } from "./ecclesiastes/day04";
 import { ECCL_5 } from "./ecclesiastes/day05";
 import { ECCL_6 } from "./ecclesiastes/day06";
+import { ACTS_WEB } from "./text/acts";
+import { ACTS_1 } from "./acts/day01";
 
 // ─────────────────────────────────────────────────────────────
 // Bible Study: two chapters a day, studied in depth. All days are open
@@ -23,6 +25,13 @@ export const BIBLE = {
 
 export const BOOKS: BibleBook[] = [
   {
+    id: "acts",
+    name: "Acts",
+    chapters: 28,
+    blurb: "Volume two of Luke's story: the Spirit comes, and the good news runs from Jerusalem to Rome.",
+    intro: "Twenty-eight chapters, fourteen days. Jesus ascends, the Spirit comes at Pentecost, and a small group of Jewish followers becomes a movement of every nation, following the map of 1:8: Jerusalem, Judea and Samaria, the ends of the earth. Started 22 Dec 2026; days are written a few at a time.",
+  },
+  {
     id: "ecclesiastes",
     name: "Ecclesiastes",
     chapters: 12,
@@ -31,9 +40,10 @@ export const BOOKS: BibleBook[] = [
   },
 ];
 
-const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB };
+const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB, acts: ACTS_WEB };
 
 const STUDIES: Record<string, Record<number, BibleStudy>> = {
+  acts: { 1: ACTS_1 },
   ecclesiastes: { 1: ECCL_1, 2: ECCL_2, 3: ECCL_3, 4: ECCL_4, 5: ECCL_5, 6: ECCL_6 },
 };
 

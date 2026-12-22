@@ -442,3 +442,10 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] DojoTV without the PayArk top bar (20 Dec, Arun: "I don't want that row itself"): light/dark button moved into DojoTV's own header; on a phone the header is one line (Add shows as +); topic chips sit on one line and scroll sideways. Old layout kept in work/orig/dojo-layout.bak.
 - [x] DojoTV cards (20 Dec): "Not for me" / "Follow channel" buttons replaced by a YouTube-style ⋮ menu on every card (Save for later · Follow this channel · Open on YouTube · Not interested); channel and age on one line ("Chris Williamson · 3 days ago"). Original in work/orig/DojoHome.notforme.bak.
 - [x] Bytes cards follow light mode too (20 Dec, Arun: "bytes is in dark mode when dojotv is in light"): light cards with a soft topic-colour wash, dark text, grey buttons; dark mode unchanged. CSS block at the end of llm.css; backup work/orig/llm.css.bak-bytes-light.
+
+## Bible Study: Acts (22 Dec 2026)
+- [x] Arun: "more modules… start with Acts, complete chapters; do the first two and let me know, then proceed with the rest." Acts added (28 chapters = 14 days, listed first). Text built by build_text.py (1004/1004 verses). Day 1 (Acts 1–2) written and checked: sources in the file header, quiz lengths balanced, WEB quotes checked, xrefs regenerated (142).
+- [ ] Days 2–14 (Acts 3–28): write after Arun's go-ahead on Day 1's format.
+
+## Reminders for Arun
+- [ ] Posters: come back to review the library and close the formats (asked 22 Dec 2026; reminder set for Sat 26 Dec). Still waiting: PAYARK_STORE_URL / PAYARK_STORE_TOKEN in Vercel.
