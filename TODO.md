@@ -344,6 +344,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] 19 Dec 2026 update run: 2 new. `u-20261219-vitd-kids` (Hauta-Alus 2026, JAMA Netw Open, PMID 43153224, 1 Dec 2026;
       400 vs 1200 IU vitamin D in infancy, with check) and `u-20261219-ada-2027` (ADA Standards of Care 2027, from ADA's press
       release of 14 Dec 2026). PubMed record pages were blocked for most other candidates this run, so they were left out.
+- [x] 22 Dec 2026 update run: 4 new (all checked on PubMed via the E-utilities API, which worked this run).
+      `u-20261222-protein-dieting` (Belfield 2026, Am J Clin Nutr, PMID 43119536, online 12 Nov; protein while dieting, with check),
+      `u-20261222-sets-per-session` (Remmert 2026, Sports Med, PMID 43155272, 8 Dec), `u-20261222-nexaf-af` (Nes 2026, BMJ NEXAF
+      RCT, PMID 43126528, 2 Dec; exercise and AF burden), `u-20261222-whish-walking` (Stefanick 2026, JAMA Cardiol WHISH RCT,
+      PMID 43197428, 16 Dec; with check). Left out: Larsson 2026 alcohol cohort (Ann Intern Med, PMID 43112585): observational
+      "moderate drinkers live longer" message too easy to mislead in 60 s.
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [x] Clip timeline (19 Dec, Arun asked): clips now show their own bar, 0:00 → 1:00, instead of the whole video's timeline.
       `src/components/nuggets/ClipPlayer.tsx` (YouTube API with controls hidden; tap to pause/play, drag to move within the
