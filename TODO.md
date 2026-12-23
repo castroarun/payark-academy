@@ -451,7 +451,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 
 ## Bible Study: Acts (22 Dec 2026)
 - [x] Arun: "more modules… start with Acts, complete chapters; do the first two and let me know, then proceed with the rest." Acts added (28 chapters = 14 days, listed first). Text built by build_text.py (1004/1004 verses). Day 1 (Acts 1–2) written and checked: sources in the file header, quiz lengths balanced, WEB quotes checked, xrefs regenerated (142).
-- [ ] Days 2–14 (Acts 3–28): write after Arun's go-ahead on Day 1's format.
+- [x] Day 2 (Acts 3–4) written 24 Dec (Arun: "do acts 1 and 2 now"; Day 1 was already live). Sources in the file header, WEB quotes checked, quiz balanced, xrefs 167.
+- [ ] Days 3–14 (Acts 5–28).
 
 ## Reminders for Arun
 - [ ] Posters: come back to review the library and close the formats (asked 22 Dec 2026; reminder set for Sat 26 Dec). Still waiting: PAYARK_STORE_URL / PAYARK_STORE_TOKEN in Vercel.

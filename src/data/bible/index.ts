@@ -8,6 +8,7 @@ import { ECCL_5 } from "./ecclesiastes/day05";
 import { ECCL_6 } from "./ecclesiastes/day06";
 import { ACTS_WEB } from "./text/acts";
 import { ACTS_1 } from "./acts/day01";
+import { ACTS_2 } from "./acts/day02";
 
 // ─────────────────────────────────────────────────────────────
 // Bible Study: two chapters a day, studied in depth. All days are open
@@ -43,7 +44,7 @@ export const BOOKS: BibleBook[] = [
 const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB, acts: ACTS_WEB };
 
 const STUDIES: Record<string, Record<number, BibleStudy>> = {
-  acts: { 1: ACTS_1 },
+  acts: { 1: ACTS_1, 2: ACTS_2 },
   ecclesiastes: { 1: ECCL_1, 2: ECCL_2, 3: ECCL_3, 4: ECCL_4, 5: ECCL_5, 6: ECCL_6 },
 };
 
