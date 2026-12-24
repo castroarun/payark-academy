@@ -419,6 +419,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       7 channel IDs checked against their RSS feeds. Tested at 1440 and 390 px. Shorts left out of the inbox.
 - [x] Scheduled task "Dojo: video recommendations" (Mon/Thu 22:17 IST) fills the Recommended shelf; first run Mon 21 Dec.
 - [x] (21 Dec) Recommended shelf, first run: added fWOGR_HnBjk, GXNq1Vs3cFw, F84aoIU0aiw, WBllzAb_vAk, HN6WlO4T2zo.
+- [x] (24 Dec) Recommended shelf: added -vQV9JGJ0K8, T16Mdbo2kXA, 4TzMY9OLf1I, VJGDLnjsBzk (cholesterol guideline, back pain, sarcopenia, blood pressure).
 - [ ] Possible next: phone notifications for new uploads (needs web push), durations and search by name (YouTube Data API
       key, his choice), transcripts for Ask Claude.
 - [x] Posters library mockups (20 Dec): https://claude.ai/artifact/5QpD8ZyZjAxkbqV37NfpHj (P1 library with topics,
