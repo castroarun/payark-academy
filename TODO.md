@@ -350,6 +350,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       RCT, PMID 43126528, 2 Dec; exercise and AF burden), `u-20261222-whish-walking` (Stefanick 2026, JAMA Cardiol WHISH RCT,
       PMID 43197428, 16 Dec; with check). Left out: Larsson 2026 alcohol cohort (Ann Intern Med, PMID 43112585): observational
       "moderate drinkers live longer" message too easy to mislead in 60 s.
+- [x] 25 Dec 2026 update run: 4 new (PubMed E-utilities). `u-20261225-plant-upf` (Wang 2026, Eur Heart J, PMID 43181251,
+      13 Dec; plant-based diet quality vs ultra-processing, with check), `u-20261225-tre-teens` (Bakhsh 2026, JAMA Netw Open RCT,
+      PMID 43131048, 1 Dec; early vs late eating window in youths with obesity), `u-20261225-mms-pregnancy` (Dominguez 2026,
+      Cochrane update, PMID 43205459, 18 Dec; multiple micronutrients vs iron in pregnancy, LMICs), `u-20261225-rehydration`
+      (Rezaei 2026, Sports Med, PMID 43179389, 12 Dec; post-exercise drink composition, with check). Alcohol cohort again left
+      out (22 Dec decision). No new-episode clips this run (chapter times not verified).
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [x] Clip timeline (19 Dec, Arun asked): clips now show their own bar, 0:00 → 1:00, instead of the whole video's timeline.
       `src/components/nuggets/ClipPlayer.tsx` (YouTube API with controls hidden; tap to pause/play, drag to move within the
