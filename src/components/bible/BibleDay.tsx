@@ -9,8 +9,8 @@ import QuizList from "@/components/bible/QuizList";
 import { XrefContext, verseText } from "@/components/bible/Passage";
 import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
 import { findRefs } from "@/lib/bible-refs";
-import Listen from "@/components/bible/Listen";
-import { BIBLE, listenFor, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
+import Podcast from "@/components/bible/Podcast";
+import { BIBLE, podcastFor, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
 import { XREF_TEXT } from "@/data/bible/xrefs";
 import { dayRec, useBibleProgress, type BibleDayRecord } from "@/lib/bible-progress";
 
@@ -39,7 +39,7 @@ function NoStudy({ label }: { label: string }) {
 export default function BibleDay({ bookId, day }: { bookId: string; day: number }) {
   const book = bookById(bookId)!;
   const study = studyFor(bookId, day);
-  const episode = listenFor(bookId, day);
+  const episode = podcastFor(bookId, day);
   const key = dayKey(bookId, day);
   const { progress, updateDay } = useBibleProgress();
   const rec = dayRec(progress, key);
@@ -91,7 +91,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
         </div>
 
         <div role="tabpanel" className="rl-panel">
-          {tab === "listen" && episode && study && <Listen ep={episode} study={study} bookId={bookId} bookName={book.name} />}
+          {tab === "listen" && episode && <Podcast ep={episode} subtitle={`${book.name} ${chapters.join(" & ")}`} />}
           {tab === "warmup" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
               <p className="muted" style={{ fontSize: 14 }}>Before you read: guess. Not scored. It wakes up the questions the chapters answer.</p>
