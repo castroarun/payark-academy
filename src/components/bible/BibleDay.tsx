@@ -9,7 +9,8 @@ import QuizList from "@/components/bible/QuizList";
 import { XrefContext, verseText } from "@/components/bible/Passage";
 import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
 import { findRefs } from "@/lib/bible-refs";
-import { BIBLE, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
+import Listen from "@/components/bible/Listen";
+import { BIBLE, listenFor, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
 import { XREF_TEXT } from "@/data/bible/xrefs";
 import { dayRec, useBibleProgress, type BibleDayRecord } from "@/lib/bible-progress";
 
@@ -19,8 +20,9 @@ import { dayRec, useBibleProgress, type BibleDayRecord } from "@/lib/bible-progr
 // A day without written study material still shows the text and notes box.
 // ─────────────────────────────────────────────────────────────
 
-type Tab = "warmup" | "read" | "study" | "words" | "watch" | "quiz" | "reflect";
+type Tab = "listen" | "warmup" | "read" | "study" | "words" | "watch" | "quiz" | "reflect";
 const TABS: { id: Tab; label: string }[] = [
+  { id: "listen", label: "🎧 Listen" },
   { id: "warmup", label: "Warm-up" },
   { id: "read", label: "Read" },
   { id: "study", label: "Study" },
@@ -37,6 +39,7 @@ function NoStudy({ label }: { label: string }) {
 export default function BibleDay({ bookId, day }: { bookId: string; day: number }) {
   const book = bookById(bookId)!;
   const study = studyFor(bookId, day);
+  const episode = listenFor(bookId, day);
   const key = dayKey(bookId, day);
   const { progress, updateDay } = useBibleProgress();
   const rec = dayRec(progress, key);
@@ -81,13 +84,14 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
         {study && <p className="bb-hook">{study.hook}</p>}
 
         <div className="tabs" role="tablist" aria-label="Steps for today">
-          {TABS.map((t) => {
+          {TABS.filter((t) => t.id !== "listen" || episode).map((t) => {
             const done = (t.id === "warmup" && study?.warmup.every((q) => rec.warmup[q.id] !== undefined)) || (t.id === "read" && rec.readAt) || (t.id === "quiz" && quizDone) || (t.id === "reflect" && Object.values(rec.reflect).some((v) => v.trim()));
             return <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}{done ? " ✓" : ""}</button>;
           })}
         </div>
 
         <div role="tabpanel" className="rl-panel">
+          {tab === "listen" && episode && study && <Listen ep={episode} study={study} bookId={bookId} bookName={book.name} />}
           {tab === "warmup" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
               <p className="muted" style={{ fontSize: 14 }}>Before you read: guess. Not scored. It wakes up the questions the chapters answer.</p>

@@ -9,6 +9,8 @@ import { ECCL_6 } from "./ecclesiastes/day06";
 import { ACTS_WEB } from "./text/acts";
 import { ACTS_1 } from "./acts/day01";
 import { ACTS_2 } from "./acts/day02";
+import { ACTS_2_LISTEN } from "./acts/day02-listen";
+import type { ListenEpisode } from "./listen";
 
 // ─────────────────────────────────────────────────────────────
 // Bible Study: two chapters a day, studied in depth. All days are open
@@ -60,3 +62,7 @@ export const dayLabel = (b: BibleBook, day: number) => {
   return `${b.name} ${ch.length > 1 ? `${ch[0]}–${ch[ch.length - 1]}` : ch[0]}`;
 };
 export const allDays = () => BOOKS.flatMap((b) => Array.from({ length: daysInBook(b) }, (_, i) => ({ book: b, day: i + 1 })));
+
+/** Podcast versions of study days (Listen tab). */
+const LISTEN: Record<string, Record<number, ListenEpisode>> = { acts: { 2: ACTS_2_LISTEN } };
+export const listenFor = (bookId: string, day: number): ListenEpisode | undefined => LISTEN[bookId]?.[day];

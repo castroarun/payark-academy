@@ -463,3 +463,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 
 ## Reminders for Arun
 - [ ] Posters: come back to review the library and close the formats (asked 22 Dec 2026; reminder set for Sat 26 Dec). Still waiting: PAYARK_STORE_URL / PAYARK_STORE_TOKEN in Vercel.
+
+## Bible Study: Listen (podcast), 26 Dec 2026
+- [x] Arun wants every Bible day as a podcast in the same flow (quiz first, explain, verses with Greek words and links, did-you-know, quiz, reflect), two people talking. Built a "🎧 Listen" tab (first tab when an episode exists): script format `src/data/bible/listen.ts`, player `src/components/bible/Listen.tsx` (device voices via speechSynthesis; 3 voices: Mira guide, Joel asks, Reader for Scripture; quiz = question, options A–D, 6 s ticking think gap, answer + why; tap any line; sections; speed; keeps screen awake; resumes where stopped, key `payark-bible-listen-v1`).
+- [x] Test episode: Acts Day 2 (Acts 3–4), `src/data/bible/acts/day02-listen.ts`, ~28 min, 170 lines. Verses read from the WEB text by reference; facts only from day02.ts.
+- [ ] His verdict on the format; then natural voices (TTS service, MP3s on the Contabo store, screen-off playback) and episodes for the other days.
