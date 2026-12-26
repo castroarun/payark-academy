@@ -18,6 +18,11 @@ export default function BibleOverview() {
           <h1>{BIBLE.title}</h1>
           <p className="muted" style={{ maxWidth: 760 }}>Two chapters a day, studied, not just read. Each day: a warm-up, the text with notes beside the verses, the setting and the author’s aim, key Hebrew words, cross references, a video where one helps, a hard quiz and a few questions to reflect on. Every day is open: go to wherever you are in your reading.</p>
         </div>
+        <Link href="/bible/devotions" className="card pad bb-dayrow" style={{ gridTemplateColumns: "auto 1fr auto", alignItems: "center" }}>
+          <span style={{ fontSize: 22 }}>🎧</span>
+          <span><b>Daily devotions</b><span className="muted"> · a short two-host podcast for each day of your devotions calendar</span></span>
+          <span className="faint">open →</span>
+        </Link>
         {BOOKS.map((b) => (
           <section key={b.id} className="card pad stack" style={{ gap: 12 }}>
             <div className="stack" style={{ gap: 4 }}>

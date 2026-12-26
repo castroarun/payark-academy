@@ -65,6 +65,7 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
               : <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>}
           </button>
         </div>
+        <Stage who={ep.lines[cur]?.who} line={clean(ep.lines[cur]?.text ?? "")} playing={playing} />
         <audio
           ref={audio}
           src={ep.audio.src}
@@ -100,6 +101,27 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+/** The animation: two hosts; the one speaking now grows, glows and has moving sound bars. The caption is the
+ *  current line. Plain CSS, no audio analysis, so the episode still plays with the screen off. Stops under
+ *  reduced motion. */
+function Stage({ who, line, playing }: { who?: "Mira" | "Joel"; line: string; playing: boolean }) {
+  return (
+    <div className={`ls-stage${playing ? " play" : ""}`} aria-hidden="true">
+      <div className="ls-hosts">
+        {(["Mira", "Joel"] as const).map((h) => (
+          <div key={h} className={`ls-host${who === h ? " talk" : ""}`} style={{ ["--c" as string]: COLOR[h] }}>
+            <span className="ls-ring" />
+            <span className="ls-face">{h[0]}</span>
+            <span className="ls-bars">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ animationDelay: `${i * 0.11}s` }} />)}</span>
+            <span className="ls-name">{h}</span>
+          </div>
+        ))}
+      </div>
+      <p className="ls-cap" key={line}>{line}</p>
     </div>
   );
 }

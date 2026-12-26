@@ -469,4 +469,12 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Test episode: Acts Day 2 (Acts 3–4), `src/data/bible/acts/day02-listen.ts`, ~28 min, 170 lines. Verses read from the WEB text by reference; facts only from day02.ts.
 - [ ] His verdict on the format; then natural voices (TTS service, MP3s on the Contabo store, screen-off playback) and episodes for the other days.
 - [x] v1 (device voices, quiz-show style) rejected by Arun the same morning: "doesn't sound like a proper podcast". Replaced by v2: natural two-host script (puzzle opening, questions inside the conversation), Gemini 3.8 Flash TTS two-speaker audio, MP3 in public/audio/bible/acts-2.mp3 (10:23), real audio player (screen-off, lock screen, follow-along script, tap to jump). v1 files kept in work/orig/listen-v1.
-- [ ] Arun's verdict on v2; then episodes for Acts Day 1 and the rest. Gemini TTS standard tier is free until 31 Dec 2026, paid from 1 Jan 2027. Arun pasted his Gemini key in chat: suggested he rotate it.
+- [x] Arun approved v2 (26 Dec: "this is good, integrate it").
+- [ ] Episodes for Acts Day 1 and Days 3–14. Gemini TTS standard tier is free until 31 Dec 2026, paid from 1 Jan 2027. Arun pasted his Gemini key in chat: suggested he rotate it.
+
+## Bible Study: Daily devotions, 26 Dec 2026
+- [x] Arun follows a one-year devotions calendar that goes by sections, not chapters. Asked for one combined episode per day, with setting first where needed. Built `/bible/devotions` (list, newest first, "today" marked in IST) and `/bible/devotions/<date>` (the passages with setting greyed, then the podcast). Linked from the Bible Study home.
+- [x] 26 Dec: Acts 2:41–47 (setting 2:36–40), "Three thousand strangers, one table", 7:45. 27 Dec: Genesis 1:1–2 + Job 12:7–10 (setting Job 12:1–6), "Ask the animals", 7:17. Facts and sources in each file's header; whisper check: every word spoken, no cues read aloud.
+- [x] Animation in the player (Arun asked, "not a compulsion"): two hosts, the speaker grows and glows with sound bars, caption of the current line; CSS only; off under reduced motion. Also fixed the player's white card in dark mode.
+- [ ] Get his devotions calendar (the plan's name or a photo/list of the readings) so episodes are made ahead.
+- [ ] Free Gemini limit: 10 requests a day per model; paid from 1 Jan 2027. Decide with Arun (billing on his key, or another voice service).
