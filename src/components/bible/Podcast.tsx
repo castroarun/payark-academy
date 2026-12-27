@@ -91,7 +91,7 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
           <button type="button" onClick={() => seek(t - 15)} aria-label="Back 15 seconds">↺ 15s</button>
           <button type="button" onClick={() => seek(t + 30)} aria-label="Forward 30 seconds">30s ↻</button>
           <select value={rate} onChange={(e) => { const r = Number(e.target.value); setRate(r); if (audio.current) audio.current.playbackRate = r; }} aria-label="Speed">
-            {[0.9, 1, 1.15, 1.25, 1.5].map((r) => <option key={r} value={r}>{r}×</option>)}
+            {[0.8, 0.9, 1, 1.15, 1.25, 1.5].map((r) => <option key={r} value={r}>{r}×</option>)}
           </select>
         </div>
       </div>
