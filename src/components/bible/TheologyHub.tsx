@@ -14,8 +14,13 @@ export default function TheologyHub() {
         <div className="stack" style={{ gap: 6 }}>
           <span className="label">Section</span>
           <h1>Theology</h1>
-          <p className="muted" style={{ maxWidth: 760 }}>Studying Scripture in depth: the text, its setting, its words and how it connects to the rest of the Bible. Starting with Ecclesiastes.</p>
+          <p className="muted" style={{ maxWidth: 760 }}>Studying Scripture in depth: the text, its setting, its words and how it connects to the rest of the Bible. Book studies (Acts, Ecclesiastes) and a daily devotion podcast.</p>
         </div>
+        <Link href="/bible/devotions" className="card pad bb-dayrow" style={{ gridTemplateColumns: "auto 1fr auto", alignItems: "center" }}>
+          <span style={{ fontSize: 22 }}>🎧</span>
+          <span><b>Daily devotions</b><span className="muted"> · Coffee with God: one podcast per day’s passage</span></span>
+          <span className="faint">open →</span>
+        </Link>
         <div className="courses"><BibleCard /></div>
       </main>
     </>

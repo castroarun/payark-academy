@@ -30,7 +30,7 @@ export default function Devotion({ id }: { id: string }) {
       <main className="dash">
         <nav className="crumb" aria-label="Breadcrumb"><Link href={DEVOTIONS_PATH}>← Daily devotions</Link></nav>
         <div className="stack" style={{ gap: 4 }}>
-          <span className="label">{longDate(d.date)}</span>
+          <span className="label">{d.bookDay ? `Coffee with God · ${d.bookDay}${d.bookEntry ? ` · ${d.bookEntry}` : ""}` : longDate(d.date)}</span>
           <h1>{d.title}</h1>
           <p className="muted">{d.passages.map(nice).join(" · ")}</p>
         </div>
@@ -56,13 +56,13 @@ export function DevotionList() {
         <div className="stack" style={{ gap: 6 }}>
           <span className="label">Theology</span>
           <h1>Daily devotions</h1>
-          <p className="muted" style={{ maxWidth: 760 }}>One short podcast for each day of your devotions calendar, covering all of that day’s passages together, with any setting needed first. The passages follow below the player.</p>
+          <p className="muted" style={{ maxWidth: 760 }}>One podcast for each day of your book, The One Year Coffee with God (Sarah Arthur): that day’s passage in one episode, setting first where needed, never over 45 minutes. The passage is on the page above the player.</p>
         </div>
         <ol className="bb-days">
           {DEVOTIONS.map((d) => (
             <li key={d.id}>
-              <Link href={`${DEVOTIONS_PATH}/${d.id}`} className="bb-dayrow">
-                <span className="mono faint">{d.date.slice(8)}/{d.date.slice(5, 7)}</span>
+              <Link href={`${DEVOTIONS_PATH}/${d.id}`} className="bb-dayrow" style={{ gridTemplateColumns: "92px 1fr auto" }}>
+                <span className="mono faint">{d.bookDay ?? `${d.date.slice(8)}/${d.date.slice(5, 7)}`}</span>
                 <span><b>{d.passages.map(nice).join(" · ")}</b><span className="muted"> · {d.title}</span></span>
                 <span className="faint">{d.date === today ? "today" : d.date > today ? "coming" : ""}</span>
               </Link>

@@ -15,6 +15,9 @@ export interface Devotion {
   /** YYYY-MM-DD, the calendar day it's for */
   date: string;
   title: string;
+  /** Day in his book, The One Year Coffee with God (Sarah Arthur), e.g. "January 2", and that entry's title */
+  bookDay?: string;
+  bookEntry?: string;
   /** The day's reading, e.g. "Genesis 1:1-2" */
   passages: string[];
   /** Verses read for setting, shown greyed before the reading */

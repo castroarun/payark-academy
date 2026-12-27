@@ -16,6 +16,8 @@ import type { Devotion } from "../devotions";
 export const DEVOTION_2026_12_27: Devotion = {
   id: "2026-12-27",
   date: "2026-12-27",
+  bookDay: "January 3",
+  bookEntry: "The Spiritual Life",
   title: "Ask the animals",
   passages: ["Genesis 1:1-2", "Job 12:7-10"],
   context: ["Job 12:1-6"],

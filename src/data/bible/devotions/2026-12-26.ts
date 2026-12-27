@@ -8,6 +8,8 @@ import type { Devotion } from "../devotions";
 export const DEVOTION_2026_12_26: Devotion = {
   id: "2026-12-26",
   date: "2026-12-26",
+  bookDay: "January 2",
+  bookEntry: "The Real Calendar",
   title: "Three thousand strangers, one table",
   passages: ["Acts 2:41-47"],
   context: ["Acts 2:36-40"],
