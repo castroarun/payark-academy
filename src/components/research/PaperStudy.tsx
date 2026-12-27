@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import type { PaperStudy as PS, StudyVisual, TreeNode } from "@/data/research/types";
 import Md from "./Md";
+import BlockChat from "./BlockChat";
 
 // ─────────────────────────────────────────────────────────────
 // Read tab, paper + study (Arun, 27 Dec 2026): the paper's own paragraphs on the left (word for word, repeats left out),
@@ -109,7 +110,7 @@ function Visual({ v }: { v: StudyVisual }) {
   );
 }
 
-export default function PaperStudy({ study }: { study: PS }) {
+export default function PaperStudy({ study, day }: { study: PS; day: number }) {
   const [mode, setMode] = useState<"both" | "study">("both");
   const byId = new Map(study.text.paras.map((p) => [p.id, p]));
   const secs = study.blocks.map((b) => byId.get(b.paras[0])?.sec ?? "");
@@ -145,6 +146,11 @@ export default function PaperStudy({ study }: { study: PS }) {
               {b.visual && <Visual v={b.visual} />}
               {b.visual2 && <Visual v={b.visual2} />}
               {b.points && <Md text={b.points} />}
+              <BlockChat
+                day={day} id={b.paras.join("-")} title={b.title}
+                paper={paras.map((p) => `${p.sec}\n${p.text.replace(/⟦[^⟧]*⟧/g, "")}`).join("\n\n")}
+                study={[b.points ?? "", b.visual ? JSON.stringify(b.visual) : "", b.visual2 ? JSON.stringify(b.visual2) : ""].filter(Boolean).join("\n")}
+              />
             </aside>
           </section>
         );

@@ -1327,3 +1327,20 @@ html[data-llm-theme="dark"] .llm .ps-band:nth-child(2) { background: #14532d; } 
 
 .llm .ps-u { background: none; color: inherit; text-decoration: underline; text-decoration-color: #b45309; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .llm .ps-study .rl-md b { text-decoration: underline; text-decoration-color: #b4530955; text-underline-offset: 3px; }
+
+/* Ask Claude about one block (components/research/BlockChat.tsx) */
+.llm .ps-chat { border-top: 1px solid var(--l-border); padding-top: 8px; }
+.llm .ps-chat summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--l-muted); list-style: none; }
+.llm .ps-chat summary::-webkit-details-marker { display: none; }
+.llm .ps-chat[open] summary { color: inherit; }
+.llm .ps-chat-n { font-weight: 500; font-size: 12px; background: var(--l-surface-2); border-radius: 999px; padding: 1px 8px; }
+.llm .ps-chat-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.llm .ps-chat-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.llm .ps-chat-log > * { border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.llm .ps-chat-log .user { background: var(--l-surface-2); }
+.llm .ps-chat-log .assistant { border: 1px solid var(--l-border); }
+.llm .ps-chat-log p { margin: 0; }
+.llm .ps-chat-who { display: block; font-size: 11px; color: var(--l-muted); margin-bottom: 3px; }
+.llm .ps-chat-ask { display: flex; flex-direction: column; gap: 6px; }
+.llm .ps-chat-ask textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; }
+.llm .ps-chat-err { font-size: 13px; color: #b91c1c; }

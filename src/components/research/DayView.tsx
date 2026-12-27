@@ -105,7 +105,7 @@ function ReadTab({ day }: { day: number }) {
   if (m?.paperStudy) {
     return (
       <div className="stack" style={{ gap: 14 }}>
-        <PaperStudy study={m.paperStudy} />
+        <PaperStudy study={m.paperStudy} day={day} />
         <details className="card pad">
           <summary><b>The three passes</b> (checklist and timers)</summary>
           <div className="stack" style={{ gap: 10, marginTop: 10 }}>

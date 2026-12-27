@@ -19,7 +19,7 @@ import { ASK_OPEN_EVENT, noteFor, toNoteHtml, type AskCourse } from "@/lib/ask-n
 // ─────────────────────────────────────────────────────────────
 
 const ASK_KEY = "payark-ask-v1";
-const MAX_PAGE = 20_000;
+const MAX_PAGE = 60_000; // long enough for a whole Research Lab paper + study (27 Dec 2026)
 const WIDTH_KEY = "payark-ask-width";
 const MIN_W = 360;
 

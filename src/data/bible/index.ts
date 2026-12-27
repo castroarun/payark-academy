@@ -7,6 +7,7 @@ import { ECCL_4 } from "./ecclesiastes/day04";
 import { ECCL_5 } from "./ecclesiastes/day05";
 import { ECCL_6 } from "./ecclesiastes/day06";
 import { ACTS_WEB } from "./text/acts";
+import { GENESIS_WEB } from "./text/genesis";
 import { ACTS_1 } from "./acts/day01";
 import { ACTS_2 } from "./acts/day02";
 import { ACTS_2_PODCAST } from "./acts/day02-podcast";
@@ -43,7 +44,8 @@ export const BOOKS: BibleBook[] = [
   },
 ];
 
-const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB, acts: ACTS_WEB };
+// Text of books used by Bible in a Year (src/data/bibleyear) is here too, even when the book has no Bible Study days.
+const TEXT: Record<string, Record<number, ScriptureBlock[]>> = { ecclesiastes: ECCLESIASTES_WEB, acts: ACTS_WEB, genesis: GENESIS_WEB };
 
 const STUDIES: Record<string, Record<number, BibleStudy>> = {
   acts: { 1: ACTS_1, 2: ACTS_2 },

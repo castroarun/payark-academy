@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { SiteTopBar, Icon, ICONS } from "@/components/site/SiteParts";
 import Md from "@/components/research/Md";
 import NotesPanel from "@/components/notes/NotesPanel";
@@ -10,6 +10,8 @@ import { XrefContext, verseText } from "@/components/bible/Passage";
 import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
 import { findRefs } from "@/lib/bible-refs";
 import Podcast from "@/components/bible/Podcast";
+import type { Podcast as PodcastEp } from "@/data/bible/podcast";
+import type { BibleStudy } from "@/data/bible/types";
 import { BIBLE, podcastFor, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
 import { XREF_TEXT } from "@/data/bible/xrefs";
 import { dayRec, useBibleProgress, type BibleDayRecord } from "@/lib/bible-progress";
@@ -36,18 +38,46 @@ function NoStudy({ label }: { label: string }) {
   return <div className="notice">The study material for {label} isn’t written yet. The text is in Read, and Ask Claude (bottom right) can walk you through it meanwhile.</div>;
 }
 
-export default function BibleDay({ bookId, day }: { bookId: string; day: number }) {
+/** Everything a day page needs. Book days (Bible Study) and plan days (Bible in a Year) both build one. */
+export interface DayCtx {
+  key: string;
+  course: string;
+  crumbs: { href: string; label: string }[];
+  kicker: string;
+  label: string;
+  bookId: string;
+  bookName: string;
+  chapters: number[];
+  study?: BibleStudy;
+  episode?: PodcastEp;
+  href: string;
+  prev?: { href: string; label: string };
+  next?: { href: string; label: string; long: string };
+}
+
+function bookCtx(bookId: string, day: number): DayCtx {
   const book = bookById(bookId)!;
-  const study = studyFor(bookId, day);
-  const episode = podcastFor(bookId, day);
-  const key = dayKey(bookId, day);
+  const last = daysInBook(book);
+  const chapters = chaptersForDay(book, day);
+  return {
+    key: dayKey(bookId, day), course: BIBLE.title,
+    crumbs: [{ href: "/theology", label: "← Theology" }, { href: BIBLE.basePath, label: "Bible Study" }, { href: "", label: book.name }],
+    kicker: `${book.name} · Day ${day} of ${last} · chapters ${chapters.join(" & ")}`,
+    label: dayLabel(book, day), bookId, bookName: book.name, chapters,
+    study: studyFor(bookId, day), episode: podcastFor(bookId, day), href: dayHref(bookId, day),
+    prev: day > 1 ? { href: dayHref(bookId, day - 1), label: `← Day ${day - 1}` } : undefined,
+    next: day < last ? { href: dayHref(bookId, day + 1), label: `Day ${day + 1} →`, long: `Day ${day + 1}: ${dayLabel(book, day + 1)}` } : undefined,
+  };
+}
+
+export default function BibleDay({ bookId, day, plan }: { bookId?: string; day?: number; plan?: DayCtx }) {
+  const ctx = plan ?? bookCtx(bookId!, day!);
+  const { study, episode, key, chapters, label } = ctx;
+  const book = { name: ctx.bookName };
   const { progress, updateDay } = useBibleProgress();
   const rec = dayRec(progress, key);
   const update = (fn: (r: BibleDayRecord) => BibleDayRecord) => updateDay(key, fn);
-  const [tab, setTab] = useState<Tab>(study ? "warmup" : "read");
-  const chapters = chaptersForDay(book, day);
-  const label = dayLabel(book, day);
-  const last = daysInBook(book);
+  const [tab, setTab] = useState<Tab>(study ? (episode ? "listen" : "warmup") : "read");
   const quizDone = Boolean(study?.quiz.length && study.quiz.every((q) => rec.quiz[q.id] !== undefined));
   // From Words & links: jump to the verse in Read and flash it
   const showVerse = (at: string) => {
@@ -68,17 +98,17 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
       <SiteTopBar />
       <main className="dash rl-day bb-day">
         <nav className="crumb" aria-label="Breadcrumb">
-          <Link href="/theology">← Theology</Link><span>/</span><Link href={BIBLE.basePath}>Bible Study</Link><span>/</span><span>{book.name}</span>
+          {ctx.crumbs.map((c, i) => <Fragment key={i}>{i > 0 && <span>/</span>}{c.href ? <Link href={c.href}>{c.label}</Link> : <span>{c.label}</span>}</Fragment>)}
         </nav>
         <div className="row wrap" style={{ justifyContent: "space-between" }}>
           <div className="stack" style={{ gap: 4 }}>
-            <span className="label">{book.name} · Day {day} of {last} · chapters {chapters.join(" & ")}</span>
+            <span className="label">{ctx.kicker}</span>
             <h1>{study?.title ?? label}</h1>
           </div>
           <div className="row" style={{ gap: 8 }}>
             {quizDone && <span className="pill ok">Quiz done</span>}
-            {day > 1 && <Link className="btn small" href={dayHref(bookId, day - 1)}>← Day {day - 1}</Link>}
-            {day < last && <Link className="btn small primary" href={dayHref(bookId, day + 1)}>Day {day + 1} →</Link>}
+            {ctx.prev && <Link className="btn small" href={ctx.prev.href}>{ctx.prev.label}</Link>}
+            {ctx.next && <Link className="btn small primary" href={ctx.next.href}>{ctx.next.label}</Link>}
           </div>
         </div>
         {study && <p className="bb-hook">{study.hook}</p>}
@@ -91,7 +121,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
         </div>
 
         <div role="tabpanel" className="rl-panel">
-          {tab === "listen" && episode && <Podcast ep={episode} subtitle={`${book.name} ${chapters.join(" & ")}`} />}
+          {tab === "listen" && episode && <Podcast ep={episode} subtitle={label} />}
           {tab === "warmup" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
               <p className="muted" style={{ fontSize: 14 }}>Before you read: guess. Not scored. It wakes up the questions the chapters answer.</p>
@@ -108,9 +138,9 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                   <ul className="rl-list">{study.lookFor.map((l) => <li key={l}><Md text={l} /></li>)}</ul>
                 </section>
               )}
-              <Scripture onOpenWords={() => { setTab("words"); window.scrollTo({ top: 0 }); }} bookId={bookId} bookName={book.name} chapters={chapters} study={study} noteKey={`bible:${key}`} noteMeta={{ course: BIBLE.title, title: `${label} · ${study?.title ?? "Study"}`, href: dayHref(bookId, day) }} />
+              <Scripture onOpenWords={() => { setTab("words"); window.scrollTo({ top: 0 }); }} bookId={ctx.bookId} bookName={book.name} chapters={chapters} study={study} noteKey={`bible:${key}`} noteMeta={{ course: ctx.course, title: `${label} · ${study?.title ?? "Study"}`, href: ctx.href }} />
               <div className="row wrap" style={{ gap: 8 }}>
-                <button type="button" className="btn" disabled={Boolean(rec.readAt)} onClick={() => update((r) => ({ ...r, readAt: Date.now() }))}>{rec.readAt ? "Read ✓" : "I've read both chapters"}</button>
+                <button type="button" className="btn" disabled={Boolean(rec.readAt)} onClick={() => update((r) => ({ ...r, readAt: Date.now() }))}>{rec.readAt ? "Read ✓" : "I've read today's chapters"}</button>
                 {study && next("study", "Study")}
               </div>
             </div>
@@ -147,7 +177,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                       <b>{w.translit}</b><span className="faint">“{w.word}”</span>
                     </div>
                     {w.at && (
-                      <blockquote className="bb-today"><b>{book.name} {w.at}</b> {verseText(bookId, w.at)}
+                      <blockquote className="bb-today"><b>{book.name} {w.at}</b> {verseText(ctx.bookId, w.at)}
                         <button type="button" className="bb-at" onClick={() => showVerse(w.at!)}>Read in context ↗</button></blockquote>
                     )}
                     <Md text={w.body} />
@@ -162,7 +192,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                       {x.at && (
                         <div className="stack" style={{ gap: 6 }}>
                           <span className="label">Today · {book.name} {x.at}</span>
-                          <blockquote className="bb-today">{verseText(bookId, x.at)}
+                          <blockquote className="bb-today">{verseText(ctx.bookId, x.at)}
                             <button type="button" className="bb-at" onClick={() => showVerse(x.at!)}>Read in context ↗</button></blockquote>
                         </div>
                       )}
@@ -209,7 +239,7 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
           {tab === "reflect" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
               {(() => {
-                const marks = Object.entries(progress.verses ?? {}).filter(([k]) => { const [bk, r] = k.split(" "); return bk === bookId && chapters.includes(Number(r.split(":")[0])); })
+                const marks = Object.entries(progress.verses ?? {}).filter(([k]) => { const [bk, r] = k.split(" "); return bk === ctx.bookId && chapters.includes(Number(r.split(":")[0])); })
                   .sort(([a], [b]) => { const [c1, v1] = a.split(" ")[1].split(":").map(Number); const [c2, v2] = b.split(" ")[1].split(":").map(Number); return c1 - c2 || v1 - v2; });
                 return marks.length ? (
                   <section className="card pad stack" style={{ gap: 8 }}>
@@ -236,14 +266,14 @@ export default function BibleDay({ bookId, day }: { bookId: string; day: number 
                 <span className="label">Sources for today’s study</span>
                 <ul className="rl-list">{study.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>)}</ul>
               </section>
-              {day < last && <div><Link className="btn primary" href={dayHref(bookId, day + 1)}>Day {day + 1}: {dayLabel(book, day + 1)} <Icon d={ICONS.arrow} /></Link></div>}
+              {ctx.next && <div><Link className="btn primary" href={ctx.next.href}>{ctx.next.long} <Icon d={ICONS.arrow} /></Link></div>}
             </div>
           ) : <NoStudy label={label} />)}
         </div>
 
         <NotesPanel
           noteKey={`bible:${key}`}
-          meta={{ course: BIBLE.title, title: `${label} · ${study?.title ?? "Study"}`, href: dayHref(bookId, day) }}
+          meta={{ course: ctx.course, title: `${label} · ${study?.title ?? "Study"}`, href: ctx.href }}
           hint="Your own notes on these chapters: what struck you, questions, verses to remember."
         />
       </main>

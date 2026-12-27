@@ -15,9 +15,9 @@ import { chatEnv, passcodeError, streamClaude, trimMessages, type ChatMsg } from
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-interface Body { day: number; messages: ChatMsg[]; journal?: Record<string, string>; submitted?: boolean; passcode?: string }
+interface Body { day: number; messages: ChatMsg[]; journal?: Record<string, string>; submitted?: boolean; passcode?: string; block?: { title: string; paper: string; study: string } }
 
-const MAX_TEXT = 60_000; // characters of paper text sent as context
+const MAX_TEXT = 80_000; // characters of paper text sent as context
 const textCache = new Map<string, string>();
 
 const sectionsText = (s: Section[] = []) => s.map((x) => `## ${x.heading}\n${x.body}`).join("\n\n");
@@ -73,7 +73,8 @@ Today is Day ${day}: ${dayTitle(day)}.
 
 How to help:
 - Teach appraisal, don't just hand over verdicts. When he asks "is this good?", ask what he noticed first or point him to the section and number to check, unless he clearly wants the answer.
-- Ground every claim about the paper in its text. Quote numbers exactly (effect, 95% CI, n, p). If something isn't in the text you have, say so rather than guess.
+- Ground every claim about the paper in its text. Quote numbers exactly (effect, 95% CI, n, p).
+- The paper is the main reference, not the limit. When he asks about a term, a method, a related question or what other research shows, answer fully from well-established knowledge too, marked "Beyond this paper:" with its source named (guideline and year, well-known study or review, textbook consensus). Never invent studies or numbers; say when you're unsure.
 - Plain language. Explain any statistic you use in one sentence.
 - Practical: when relevant, say what the finding does and doesn't mean for training or coaching clients. This is education, not medical advice; for anything about a person's own medication, condition or lab results, say to check with their doctor.
 - Short answers (under about 250 words) unless he asks for depth. Use a few bullets when it helps.
@@ -90,7 +91,17 @@ ${sectionsText(m?.brief)}
 <his_journal>
 ${journal}
 </his_journal>
-${b.submitted && m ? `\n<worked_appraisal>\n${sectionsText(m.appraisal)}\n</worked_appraisal>` : ""}`;
+${b.submitted && m ? `\n<worked_appraisal>\n${sectionsText(m.appraisal)}\n</worked_appraisal>` : ""}${b.block ? `
+
+He is asking from the Read tab, about one block of the paper and the study notes beside it. Answer about this block first, in plain words; use the rest of the paper only when it helps. Explain any number or term he asks about, and point out if the block's numbers disagree with elsewhere in the paper.
+<focus_block title="${b.block.title.slice(0, 200)}">
+<paper_paragraphs>
+${b.block.paper.slice(0, 8000)}
+</paper_paragraphs>
+<study_notes>
+${b.block.study.slice(0, 4000)}
+</study_notes>
+</focus_block>` : ""}`;
 }
 
 export async function POST(req: Request) {
