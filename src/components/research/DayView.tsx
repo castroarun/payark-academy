@@ -7,6 +7,7 @@ import type { Paper, QuizQuestion } from "@/data/research/types";
 import { dayRecord, isDayComplete, isDayOpen, useResearchProgress, type ChatMessage, type DayRecord } from "@/lib/research-progress";
 import { Icon, ICONS, SiteTopBar } from "@/components/site/SiteParts";
 import Md from "./Md";
+import PaperStudy from "./PaperStudy";
 import NotesPanel from "@/components/notes/NotesPanel";
 
 // ─────────────────────────────────────────────────────────────
@@ -100,6 +101,25 @@ function ReadTab({ day }: { day: number }) {
     return <div className="notice">Capstone day: pick a paper (from the spare pool in the paper list, or your own), put its link in the Journal, and read it in the same three passes.</div>;
   }
   if (day === 1) return <div className="notice">Today there&apos;s no paper. The Brief is the lesson; read it once properly, then do the Journal and the Quiz.</div>;
+  // Paper + study (27 Dec): when a day has it, read here; the three passes stay below as a checklist.
+  if (m?.paperStudy) {
+    return (
+      <div className="stack" style={{ gap: 14 }}>
+        <PaperStudy study={m.paperStudy} />
+        <details className="card pad">
+          <summary><b>The three passes</b> (checklist and timers)</summary>
+          <div className="stack" style={{ gap: 10, marginTop: 10 }}>
+            {passes.map((ps) => (
+              <div key={ps.n} className="stack" style={{ gap: 6 }}>
+                <div className="row wrap" style={{ justifyContent: "space-between" }}><b>{ps.title}</b><Timer minutes={ps.min} /></div>
+                <ul className="rl-list">{ps.items.map((it, i) => <li key={i}>{it}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      </div>
+    );
+  }
   return (
     <div className="stack" style={{ gap: 14 }}>
       {/* Arun, 16 Dec: "not sure what to do here?" — say it on the page. */}

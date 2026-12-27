@@ -10,7 +10,7 @@ lines = [(w, json.loads('"' + t + '"')) for w, t in re.findall(r'\{ who: "(Mira|
 chunks, cur, n = [], [], 0
 for w, t in lines:
     cur.append(f"{w}: {t}"); n += len(t)
-    if n > 1400: chunks.append(cur); cur, n = [], 0
+    if n > int(os.environ.get("CHUNK", "1400")): chunks.append(cur); cur, n = [], 0
 if cur: chunks.append(cur)
 tmp = tempfile.mkdtemp()
 gap = 0.35; starts = []; t0 = 0.0; parts = []

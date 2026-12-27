@@ -479,3 +479,13 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] 27 Dec: the calendar is The One Year Coffee with God (Sarah Arthur, Tyndale): 26 Dec = its January 2 (Acts 2:41–47), 27 Dec = January 3. Days now labelled with the book's day and entry title; Daily devotions linked from Theology. Arun: one day's passage = one episode, max 45 min of audio.
 - [ ] The book's full reading list isn't free online (copyrighted; only a preview). Ask Arun for photos of the next pages' references to work ahead.
 - [ ] Free Gemini limit: 10 requests a day per model; paid from 1 Jan 2027. Decide with Arun (billing on his key, or another voice service).
+
+## Research Lab: paper + study view, 27 Dec 2026
+- [x] Arun: PMC pages are too many paragraphs, with repeats. Wanted the paper on the left (no repeats) and the study on the right beside each block: bullets with key words, trees/visuals where numbers have a shape, full stats (CI, n, P, certainty) not SMD alone.
+- [x] Built for Day 6 (Nunes 2022): 29 blocks, all 35 paragraphs except 2 repeats (p24, p32). Exact Table 2 numbers from the PMC XML. "Study only" switch. Passes kept as a checklist under it. Flags the paper's own inconsistencies (CI 0.29 vs 0.30; counts in p14 vs p21/p28; guideline 0.67–0.8 vs 0.83).
+- [ ] Next: same view for Days 13+ as they're written (check each paper's licence), then back-fill Days 2–12.
+
+## Bible devotions: longer episodes, 27 Dec 2026
+- [x] Acts 2:41–47 rewritten as a verse-by-verse study, 20:55 (Arun: 7 min "way too short"; then "28 minutes is fine"). Old short version kept in work/orig/devotion-short.
+- [x] Transcript no longer scrolls the page; it follows along inside its own box.
+- [ ] Redo 27 Dec (Genesis 1:1–2 + Job 12:7–10) at the same depth when the voice quota allows.

@@ -45,7 +45,14 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
     set("seekforward", () => { if (a) a.currentTime = Math.min(dur, a.currentTime + 30); });
   }, [ep.title, subtitle, dur]);
 
-  useEffect(() => { listRef.current?.querySelector(`[data-i="${cur}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [cur]);
+  // Follow along inside the script box only, so the page itself never moves (Arun, 27 Dec).
+  useEffect(() => {
+    const box = listRef.current;
+    const li = box?.querySelector<HTMLElement>(`[data-i="${cur}"]`);
+    if (!box || !li) return;
+    const top = li.offsetTop; // box is position: relative, so this is measured from the box
+    if (top < box.scrollTop || top + li.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTo({ top: Math.max(0, top - 40), behavior: "smooth" });
+  }, [cur]);
 
   const seek = (s: number) => { const a = audio.current; if (!a) return; a.currentTime = Math.max(0, Math.min(dur, s)); setT(a.currentTime); };
   const toggle = () => { const a = audio.current; if (!a) return; if (a.paused) void a.play(); else a.pause(); };
@@ -89,7 +96,7 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
         </div>
       </div>
 
-      <p className="ls-note">Plays with the screen off. The script follows along below; tap a line to jump there (times are approximate).</p>
+      <p className="ls-note">Plays with the screen off. The script follows along in the box below; tap a line to jump there (times are approximate).</p>
 
       <ol className="ls-script" ref={listRef}>
         {ep.lines.map((l, k) => (

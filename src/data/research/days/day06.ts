@@ -1,4 +1,5 @@
 import type { DayMaterial } from "../types";
+import { DAY06_STUDY } from "../study/day06";
 
 // Day 6: Nunes et al. 2022, protein intake to support muscle mass and function in healthy adults
 // (J Cachexia Sarcopenia Muscle 13(2):795–810). PMID 35187864. PROSPERO CRD42020159001.
@@ -134,4 +135,5 @@ export const DAY06: DayMaterial = {
   links: [
     { title: "Day 3 for comparison: Morton et al. 2018", url: "/research/day/3", note: "Same question, earlier review, same research group." },
   ],
+  paperStudy: DAY06_STUDY,
 };
