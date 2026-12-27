@@ -53,7 +53,7 @@ export const UNIT1: Unit = {
             { text: "One may have far more HDL in that total", correct: true, why: "A total of 220 with HDL 80 leaves non-HDL 140; with HDL 35 it leaves 185." },
             { text: "Their LDL particle counts can differ", correct: true, why: "The same cholesterol can sit in many small particles or fewer large ones (ApoB lesson)." },
             { text: "Their Lp(a) levels can differ", correct: true, why: "Lp(a) is inherited and adds risk that the total doesn't show." },
-            { text: "Total cholesterol is unreliable as a lab test", correct: false, why: "The test is precise. The issue is that it lumps good and harmful particles together." },
+            { text: "Total cholesterol varies too much from day to day", correct: false, why: "It varies a little, but that's not why risk differs. The make-up of the total (HDL, LDL particles, Lp(a)) is." },
           ],
         },
         {
@@ -177,7 +177,7 @@ export const UNIT1: Unit = {
           options: [
             { text: "He needs a supplement to raise HDL", correct: false, why: "Raising HDL with pills hasn't reduced heart attacks. The pair is a signal to fix the cause." },
             { text: "Insulin resistance driving both numbers", correct: true, why: "High TG with low HDL is the classic signature. Fasting insulin and HbA1c are the next tests." },
-            { text: "A lab error, since HDL and TG are unrelated", correct: false, why: "They're closely linked: when TG-rich particles pile up, HDL loses cholesterol to them." },
+            { text: "Low HDL from genes, with TG high from diet", correct: false, why: "Possible, but the pair together most often points to insulin resistance driving both." },
             { text: "Inherited high Lp(a)", correct: false, why: "Lp(a) doesn't produce this pattern and is read on its own." },
           ],
         },
@@ -187,7 +187,7 @@ export const UNIT1: Unit = {
             { text: "HDL-raising drugs didn't cut heart attacks", correct: true, why: "Niacin and CETP inhibitors raised HDL in trials with little or no event benefit." },
             { text: "Anabolic steroids can push HDL very low", correct: true, why: "A well-known effect, relevant in gyms." },
             { text: "An HDL of 75 offsets an LDL of 180 mg/dL", correct: false, why: "It doesn't. Risk follows LDL and ApoB particles." },
-            { text: "Very high HDL is always protective for the heart", correct: false, why: "Very high HDL has been linked to higher mortality in cohort studies." },
+            { text: "Raising HDL with exercise lowers heart risk by itself", correct: false, why: "Exercise helps the heart, but raising the HDL number itself hasn't been shown to cut risk (HDL-raising drugs failed)." },
           ],
         },
         {
@@ -309,7 +309,7 @@ export const UNIT1: Unit = {
             { text: "VLDL was measured and happens to match", correct: false, why: "It's no coincidence: 160 ÷ 5 = 32." },
             { text: "VLDL was calculated as TG ÷ 5", correct: true, why: "Almost all Indian reports calculate it, so it repeats the TG result in another form." },
             { text: "VLDL is high, so a separate problem exists", correct: false, why: "It's just TG restated; there's no separate VLDL finding." },
-            { text: "The lab confused VLDL and TG", correct: false, why: "No mistake: this is how VLDL is usually reported." },
+            { text: "VLDL was measured, and its link to TG is a coincidence", correct: false, why: "When VLDL is exactly TG ÷ 5, it was calculated (Friedewald), not measured." },
           ],
         },
         {
@@ -454,8 +454,8 @@ export const UNIT1: Unit = {
           options: [
             { text: "Its risk-enhancer cut-off fell to 120", correct: true, why: "Table 13 of the 2026 guideline lists ApoB of 120 mg/dL or more." },
             { text: "ApoB replaced LDL as the only target", correct: false, why: "LDL and non-HDL goals remain the main targets." },
-            { text: "ApoB testing is no longer recommended", correct: false, why: "It's recommended more, especially with high TG or diabetes." },
-            { text: "ApoB now needs a 24-hour fast", correct: false, why: "ApoB isn't affected by fasting." },
+            { text: "ApoB replaced non-HDL as the second target", correct: false, why: "LDL stays the main target with non-HDL alongside; ApoB's change is its lower risk-enhancer cut-off of 120." },
+            { text: "ApoB is now advised for everyone at their first check", correct: false, why: "It's most worth testing in specific situations (high TG, diabetes, on treatment); the change was the cut-off falling to 120." },
           ],
         },
         {

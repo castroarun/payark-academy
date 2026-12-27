@@ -57,7 +57,7 @@ export const UNIT0: Unit = {
           q: "A report says \"Tests marked * are not in the NABL scope of accreditation\". What does that tell you?",
           multi: false,
           options: [
-            { text: "Starred tests are invalid and should be ignored", correct: false, why: "Not accredited doesn't mean wrong. It means an outside body hasn't audited this particular test at this lab." },
+            { text: "Starred tests were run without quality checks", correct: false, why: "Accreditation scope isn't the same as quality control: labs still run internal checks. It means NABL didn't audit those tests at this lab." },
             { text: "Starred tests weren't audited by NABL here", correct: true, why: "NABL accredits labs test by test. A starred test may be done well, but it hasn't been checked to the ISO 15189 standard here." },
             { text: "Starred tests were outsourced to another lab", correct: false, why: "Outsourced tests are usually labelled separately (\"referred test\"). The asterisk here is about accreditation scope." },
             { text: "Starred tests are less precise than the rest", correct: false, why: "Not necessarily. Accreditation is about an outside audit of the lab's process, not a measure of each test's precision." },
@@ -124,7 +124,7 @@ export const UNIT0: Unit = {
             { text: "Two separate problems that each need treatment", correct: false, why: "With 40 tests, a couple of borderline flags are expected even in perfect health, because each range leaves out 5% of healthy people." },
             { text: "Maybe chance: look for a pattern, then repeat", correct: true, why: "Each range excludes 1 healthy person in 20, so isolated borderline flags are common. Related flags, or a big miss, matter more." },
             { text: "The lab most likely made errors on those two tests", correct: false, why: "There's no reason to suspect error. Borderline flags are what reference intervals produce by design." },
-            { text: "Proof that this lab's ranges are set wrongly", correct: false, why: "The ranges may be fine. A healthy person landing outside a 95% interval now and then is expected." },
+            { text: "Two early warning signs that need a doctor now", correct: false, why: "Ranges cover about 95% of healthy people, so in 40 tests one or two slightly out is expected by chance. Look for a pattern and repeat first." },
           ],
         },
         {
@@ -154,10 +154,10 @@ export const UNIT0: Unit = {
           q: "You moved from Lab A to Lab B, and Lab B's printed vitamin D range is different. What should you do?",
           multi: false,
           options: [
-            { text: "Use the lower of the two ranges", correct: false, why: "Mixing ranges doesn't help. Each lab's range belongs to its own method." },
+            { text: "Convert both results to Lab A's range to compare", correct: false, why: "Ranges reflect each lab's method; read each result against its own lab's range, and compare trends at one lab where you can." },
             { text: "Read each result against its own lab's range", correct: true, why: "Methods and reference groups differ. For trends, stick to one lab where you can." },
-            { text: "Ignore printed ranges and use Lab A's forever", correct: false, why: "Lab A's range was set for Lab A's method, not Lab B's." },
-            { text: "Average the two labs' ranges for a fair middle", correct: false, why: "An averaged range doesn't belong to any method." },
+            { text: "Use the guideline cut-off and ignore both printed ranges", correct: false, why: "For vitamin D, guideline cut-offs do matter, but each lab's method still shapes its numbers. Read each result against its own range." },
+            { text: "Treat Lab B's range as the more up to date", correct: false, why: "Newer isn't better here; each range matches its own lab's method. Read each result against its own lab's range." },
           ],
         },
       ],
@@ -281,7 +281,7 @@ export const UNIT0: Unit = {
             { text: "Mention creatine on the form", correct: true, why: "Creatine raises creatinine without kidney harm; the reader needs to know." },
             { text: "Do a light session the morning of the test", correct: false, why: "Even moderate exercise before the draw can nudge muscle enzymes and glucose. Rest that morning." },
             { text: "Pause high-dose biotin for a few days first", correct: true, why: "Biotin can distort immunoassays such as thyroid tests." },
-            { text: "Skip water so the blood is concentrated", correct: false, why: "Water is allowed and helps. Dehydration slightly concentrates the blood and can make the draw harder." },
+            { text: "Fast for 24 hours for the most accurate lipids", correct: false, why: "Long fasts can shift results; a normal overnight fast (if asked for) is enough. Drink water as usual." },
           ],
         },
         {

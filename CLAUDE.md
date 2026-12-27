@@ -192,6 +192,12 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
 
 ## Content rules (from Arun)
 
+- **Quiz options, every module (27 Dec 2026):** wrong options must be convincing, close enough that he has to think. Use real
+  misreadings, half-truths, the right idea misapplied, the right number from the wrong place; never strawmen, absolutes
+  ("always", "never", "at all", "proves", "ignore") or silly answers. Right answer not the longest or shortest. Every option's
+  `why` says what's tempting about it and what's wrong. Run `python3 scripts/quizcheck.py` before pushing (flags lengths and
+  giveaway words; a flag means look again).
+
 - Never invent stats, studies, numbers or results. Every health claim needs a real, checked source
   (PubMed ID, guideline name and year); say so when something is unsourced.
 - Health, lab, drug and supplement content carries a short "check with your doctor" note.

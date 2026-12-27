@@ -126,8 +126,8 @@ export const UPDATES: Short[] = [
       q: "WHISH found no fewer heart events. What's the fairest reading?",
       options: [
         { text: "The nudges barely changed activity, so walking was never really tested", why: "Right: walking rose by only about 3%, so the trial tested the nudge, not walking itself." },
-        { text: "Walking more does not lower heart attack or stroke risk in women over 66", why: "The trial didn't test walking itself; activity hardly changed between the groups." },
-        { text: "Women in their late 70s are too set in their habits for advice to help them", why: "Light-touch messages did shift habits a little. Nothing here says advice is wasted at that age." },
+        { text: "Walking more didn't lower heart events in older women, at least in the short term", why: "That reads the trial as a test of walking. The nudges barely changed how much people walked, so walking itself wasn't really tested." },
+        { text: "Walking helps the heart, but the effect takes longer than the trial ran", why: "Possible in general, but the trial's own problem comes first: the nudges barely changed activity, so walking was never really tested." },
       ],
       answer: 0,
     },

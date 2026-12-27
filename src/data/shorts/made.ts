@@ -24,8 +24,8 @@ export const MADE: MadeShort[] = [
       q: "A trial reports p = 0.03. Which reading is right?",
       options: [
         { text: "Chance alone would rarely give a result this big", why: "Right: it's about how surprising the result is if there's no real effect." },
-        { text: "There's a 97% chance the treatment really works", why: "The most common misreading. The p-value isn't the chance the treatment works." },
-        { text: "The effect is large enough to matter in real life", why: "A p-value says nothing about size; a tiny effect can have a small p." },
+        { text: "The treatment probably works, since p is below 0.05", why: "Below 0.05 is the usual cut-off, but a p value doesn't give the chance the treatment works; it says how surprising the result would be if there were no effect." },
+        { text: "The result would come up again 97 times in 100 repeats", why: "A common misreading. p doesn't predict replication; it's how often chance alone would give a result this big." },
       ],
       answer: 0,
     },
@@ -100,8 +100,8 @@ export const MADE: MadeShort[] = [
       q: "In Nunes 2022, what happened with extra protein without resistance training?",
       options: [
         { text: "No clear effect on lean mass, in only 6 studies", why: "Right: the estimate crossed zero, and there were few studies." },
-        { text: "A small gain, the same as with lifting", why: "The gain showed up with resistance training; without it, the effect wasn't clear." },
-        { text: "Lean mass went down slightly over time", why: "No loss was found; the result was simply not clear either way." },
+        { text: "A small gain, about the same size as with lifting", why: "The estimate (0.21) was similar, but from 6 studies with an interval crossing zero: not a clear effect." },
+        { text: "A clear gain, but smaller than with lifting", why: "The gain wasn't clear: the interval crossed zero, from only 6 studies." },
       ],
       answer: 0,
     },
@@ -174,8 +174,8 @@ export const MADE: MadeShort[] = [
       q: "Naci 2013 found no clear difference between exercise and statins. Why be careful?",
       options: [
         { text: "Few exercise trials, so a difference could be missed", why: "Right: only 57 exercise trials, so the comparison is thin." },
-        { text: "Statins were clearly better in every condition", why: "Not so: for heart disease, no clear difference was found either way." },
-        { text: "Exercise was shown to be fully equal to statins", why: "\"No clear difference\" isn't proof of equal; the evidence was too thin to say." },
+        { text: "Statins did a bit better, though not significantly", why: "The estimates went both ways by condition; the real issue is that so few exercise trials existed that a difference could be missed." },
+        { text: "Exercise matched statins, so either can be chosen", why: "No clear difference isn't equality. With few exercise trials, the intervals were too wide to call them equal." },
       ],
       answer: 0,
     },

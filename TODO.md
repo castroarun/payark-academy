@@ -498,3 +498,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Options researched (Bible Recap, Fr. Mike's Bible in a Year, Daily Audio Bible, M'Cheyne + Carson, BibleProject); Arun chose The Bible Recap's order.
 - [x] Module `/bible/year` + Day 1 (Genesis 1–3): study (warm-up, notes beside 26 verses, 6 study sections, 6 Hebrew words, 12 cross references, BibleProject video, 6-question quiz, reflect) and a Mira-and-Joel episode "Where are you?".
 - [ ] Arun's review of Day 1, then Days 2+ (check each day's readings on the Recap's plan first). Mixed-book days need YearDayView to show more than one reading.
+
+## Quiz options rewrite, all modules (27 Dec 2026)
+- [x] Arun: "B, C and D look too far from reality… options should be convincing… for the entire academy." Rule added to CLAUDE.md; `scripts/quizcheck.py` added.
+- [x] Rewritten: Research Lab Days 1–12 (65 Qs, 69 options), Bible Study Ecclesiastes (36 Qs) and Acts (12), Bible in a Year Day 1 (7), Bytes checks (4 options), Bloodwork (12 options). Originals in work/orig/quiz-before (session only) and git history.
+- [ ] Practice (INFS CPT bank, 321+ Qs; quizcheck flags ~190) and Payments M01 (50 Qs, right answer usually longest): next, in batches by module.
