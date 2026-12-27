@@ -1324,3 +1324,6 @@ html[data-llm-theme="dark"] .llm .ps-band:nth-child(2) { background: #14532d; } 
   .llm .ps-kids { flex-direction: column; }
   .llm .ps-paper p { font-size: 15px; }
 }
+
+.llm .ps-u { background: none; color: inherit; text-decoration: underline; text-decoration-color: #b45309; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.llm .ps-study .rl-md b { text-decoration: underline; text-decoration-color: #b4530955; text-underline-offset: 3px; }

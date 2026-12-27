@@ -67,7 +67,7 @@ export const DAY06_STUDY: PaperStudy = {
 - 2) does extra protein help people who **don't** do resistance exercise?`,
     },
     {
-      paras: ["p1"], tag: "Background", title: "How much protein the guidelines say",
+      paras: ["p1"], tag: "Background", title: "How much protein the guidelines say", marks: ["0.8–0.9 g protein/kg", "1.2–1.6 g/kg"],
       points: `- Official advice is about **0.8–0.9 g of protein per kg of body weight a day**, set to keep **nitrogen balance** (no net protein loss) in about **98%** of people.
 - The same number for **every adult**, whatever the age or sex.
 - Some experts suggest **1.2–1.6 g/kg/day** for better muscle gain or upkeep.`,
@@ -84,7 +84,7 @@ export const DAY06_STUDY: PaperStudy = {
 - Protein **without** resistance exercise was rarely studied on its own.`,
     },
     {
-      paras: ["p3"], tag: "Aim", title: "The question, in PICO",
+      paras: ["p3"], tag: "Aim", title: "The question, in PICO", marks: ["healthy adult subjects", "additional dietary protein", "independent of RE and age", "dose–response effect"],
       visual: {
         kind: "table", head: ["", "This review"],
         rows: [
@@ -104,7 +104,7 @@ export const DAY06_STUDY: PaperStudy = {
 - **Why it matters:** a fixed plan makes it harder to change the method after seeing the results.`,
     },
     {
-      paras: ["p5"], tag: "Method", title: "Who was let in",
+      paras: ["p5"], tag: "Method", title: "Who was let in", marks: ["weight loss diet protocols", "obese", "diagnosed or self-reported disease", "creatine", "No restrictions were imposed"],
       visual: {
         kind: "table", head: ["In", "Out"],
         rows: [
@@ -133,7 +133,7 @@ export const DAY06_STUDY: PaperStudy = {
 - **Watch:** data were **not** extracted independently (one person extracted, a second checked); authors were **not contacted** for missing data; some numbers were **read off graphs** (WebPlotDigitizer).`,
     },
     {
-      paras: ["p8"], tag: "Jargon", title: "How they judged quality",
+      paras: ["p8"], tag: "Jargon", title: "How they judged quality", marks: ["Cochrane Collaboration risk-of-bias tool", "Cochrane's Q", "GRADE", "Funnel plots", "publication bias", "remove 1"],
       visual: {
         kind: "table", head: ["Tool", "What it checks", "Their rule"],
         rows: [
@@ -146,7 +146,7 @@ export const DAY06_STUDY: PaperStudy = {
       },
     },
     {
-      paras: ["p9", "p10"], tag: "Jargon", title: "SMD: the effect size used throughout",
+      paras: ["p9", "p10"], tag: "Jargon", title: "SMD: the effect size used throughout", marks: ["standardized mean difference (SMD)", "Hedge's g", "0.2–0.5, 0.5–0.8, and >0.8"],
       points: `- Trials measured "muscle" and "strength" in **different ways and units**, so results were **standardised** before pooling: the **standardised mean difference (SMD)**, using **Hedges' g**.
 - SMD = how far apart the two groups ended, in units of **standard deviation**. No kilograms.
 - Their size rule: **0.2–0.5 small**, **0.5–0.8 medium**, **above 0.8 large**.
@@ -159,7 +159,7 @@ export const DAY06_STUDY: PaperStudy = {
       },
     },
     {
-      paras: ["p11"], tag: "Method", title: "Three-level model and meta-regression",
+      paras: ["p11"], tag: "Method", title: "Three-level model and meta-regression", marks: ["three-level meta-analytic approach", "dependency between effect sizes", "meta-regression", "<65 vs. ≥65", "continuous as g/kg/day"],
       points: `- Some trials gave **several results** (two protein groups against one control, or several strength tests).
 - A **three-level random-effects model** groups those results inside their trial, so one trial **isn't counted as several**.
 - **Meta-regression** then asks whether the effect changes with:
@@ -168,7 +168,7 @@ export const DAY06_STUDY: PaperStudy = {
 - protein intake, as a **number (g/kg/day)** or in **bands: under 1.2, 1.2–1.59, 1.6+**.`,
     },
     {
-      paras: ["p12"], tag: "Method", title: "From 23,757 records to 74 trials",
+      paras: ["p12"], tag: "Method", title: "From 23,757 records to 74 trials", marks: ["23 757 records", "164 studies", "74 RCT"],
       visual: {
         kind: "funnel",
         steps: [
@@ -180,7 +180,7 @@ export const DAY06_STUDY: PaperStudy = {
       },
     },
     {
-      paras: ["p13"], tag: "Context", title: "What the trials looked like",
+      paras: ["p13"], tag: "Context", title: "What the trials looked like", marks: ["baseline protein ingestion was at least 1.2", "19 to 85 years", "6 to 108 weeks", "5 to 100 g/day", "blend of proteins", "plant-based"],
       points: `- **Protein eaten** in the protein groups: **1 to 4.4 g/kg/day** (33% of trials at 1.2–1.59, 54% at 1.6+). Control groups: **0.8 to 2.3**.
 - **Key point:** in about **80%** of trials people **already ate at least 1.2 g/kg/day** before the study. That's well above the 0.8 guideline.
 - **Ages** 19 to 85. **Length** 6 to 108 weeks, mostly (**76%**) **8–12 weeks**.
@@ -208,7 +208,7 @@ export const DAY06_STUDY: PaperStudy = {
 - **Watch:** the counts don't always agree inside the paper. Lower-body trials without exercise are "three" here but "four" in p21. For handgrip, this paragraph says **four** trials used exercise, while p28 says **five** did **not**.`,
     },
     {
-      paras: ["p15"], tag: "Caveat", title: "Where the trials were weak",
+      paras: ["p15"], tag: "Caveat", title: "Where the trials were weak", marks: ["six studies", "Seventeen studies", "performance bias", "Fourteen studies", "detection bias", "attrition bias", "reporting bias"],
       visual: {
         kind: "table", head: ["Kind of bias", "High risk", "Unclear"],
         rows: [
@@ -235,7 +235,7 @@ export const DAY06_STUDY: PaperStudy = {
       },
     },
     {
-      paras: ["p17"], tag: "Main result", title: "Main result: lean body mass",
+      paras: ["p17"], tag: "Main result", title: "Main result: lean body mass", marks: ["SMD = 0.22", "n = 6 studies"],
       visual: { kind: "tree", root: LBM_TREE, legend: true },
       points: `- In real terms: protein groups gained about **1.3–1.4 kg** of lean mass, control groups about **0.8 kg**: a difference of about **0.5–0.7 kg**.
 - **"Probably"** in the first sentence is GRADE language for **moderate certainty**.
@@ -243,7 +243,7 @@ export const DAY06_STUDY: PaperStudy = {
 - **Watch:** the overall interval is **0.15 to 0.30** in the text but **0.15 to 0.29** in Table 2.`,
     },
     {
-      paras: ["p18"], tag: "Subgroup", title: "Age and protein dose",
+      paras: ["p18"], tag: "Subgroup", title: "Age and protein dose", marks: ["Nakayama et al.", "1.2–1.59 g/kg/day", "1.6 g/kg/day or higher", "no studies"],
       visual: { kind: "tree", root: LBM_SUB_TREE },
       visual2: { kind: "tree", root: LBM_DOSE_TREE, legend: true },
       points: `- **Younger** people show a clear effect; in **65+** it's small and **not significant**. But the **difference between ages wasn't significant** either, so don't over-read it.
@@ -253,7 +253,7 @@ export const DAY06_STUDY: PaperStudy = {
 - **Certainty:** low for the age split; moderate for 1.6 g+ in younger adults.`,
     },
     {
-      paras: ["p19"], tag: "Subgroup", title: "Protein as a sliding scale",
+      paras: ["p19"], tag: "Subgroup", title: "Protein as a sliding scale", marks: ["continuous variable", "SMD = 0.14", "51 studies and 72 intervention groups", "no significant results"],
       visual: {
         kind: "table", head: ["Meta-regression (protein in g/kg/day)", "SMD (95% CI)", "Trials / groups", "P"],
         rows: [
@@ -319,7 +319,7 @@ export const DAY06_STUDY: PaperStudy = {
 - Sliding-scale analysis: **not significant** for either.`,
     },
     {
-      paras: ["p25"], tag: "Context", title: "How this fits with earlier reviews",
+      paras: ["p25"], tag: "Context", title: "How this fits with earlier reviews", marks: ["Cermak et al.", "Tagawa et al.", "Wirth et al.", "Haaf et al.", "divergent inclusion criteria", "only six studies"],
       visual: {
         kind: "table", head: ["Earlier review", "Who", "Found"],
         rows: [

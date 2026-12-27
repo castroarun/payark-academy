@@ -483,6 +483,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ## Research Lab: paper + study view, 27 Dec 2026
 - [x] Arun: PMC pages are too many paragraphs, with repeats. Wanted the paper on the left (no repeats) and the study on the right beside each block: bullets with key words, trees/visuals where numbers have a shape, full stats (CI, n, P, certainty) not SMD alone.
 - [x] Built for Day 6 (Nunes 2022): 29 blocks, all 35 paragraphs except 2 repeats (p24, p32). Exact Table 2 numbers from the PMC XML. "Study only" switch. Passes kept as a checklist under it. Flags the paper's own inconsistencies (CI 0.29 vs 0.30; counts in p14 vs p21/p28; guideline 0.67–0.8 vs 0.83).
+- [x] Key words underlined in the paper (27 Dec, Arun): the study's **bold** words that appear in the paper as written, first mention only, plus `marks` per block for exact phrases; common words skipped (STOP list in PaperStudy.tsx). Styling only, words unchanged.
 - [ ] Next: same view for Days 13+ as they're written (check each paper's licence), then back-fill Days 2–12.
 
 ## Bible devotions: longer episodes, 27 Dec 2026

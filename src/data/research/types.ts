@@ -126,6 +126,8 @@ export interface StudyBlock {
   visual?: StudyVisual;
   /** A second visual, under the first */
   visual2?: StudyVisual;
+  /** Extra phrases to underline in the paper (exact words as in the paper), besides the **bold** words that match */
+  marks?: string[];
 }
 
 export interface PaperStudy {

@@ -10,10 +10,44 @@ import Md from "./Md";
 // wherever the numbers have a shape. Phone: the study sits under its block. "Study only" hides the paper.
 // ─────────────────────────────────────────────────────────────
 
-/** Paper text with reference numbers (⟦1,2⟧ from the builder) shown small. */
-function PaperPara({ text }: { text: string }) {
+// Any kind of dash in a term matches any dash in the paper (PMC text uses ‐ U+2010).
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-‐–]/g, "[-‐–]");
+const norm = (s: string) => s.toLowerCase().replace(/[-‐–]/g, "-");
+// Bold words too common to point anywhere useful.
+const STOP = new Set(["not", "before", "more", "older", "younger", "age", "strength", "measured by", "certainty", "funding", "without", "four", "small", "only one", "muscle", "read it as", "watch", "so", "ties", "note", "also asked"]);
+
+/** Words to underline in a block's paragraphs: the study's **bold** words (and its extra marks) that appear in the paper as written. */
+function termsFor(points: string | undefined, marks: string[] | undefined, paper: string): RegExp | null {
+  const bold = [...(points ?? "").matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1].replace(/[:.,]$/, "").trim());
+  const words = [...bold, ...(marks ?? [])]
+    .flatMap((w) => [w, w.replace(/\s*\([^)]*\)\s*/g, " ").trim()]) // "lean body mass (LBM)" also matches "lean body mass"
+    .filter((w) => w.length >= 3 && !STOP.has(w.toLowerCase()) && !/^[\d.,–\-\s%]+$/.test(w) && norm(paper).includes(norm(w)));
+  const uniq = [...new Set(words)].sort((a, b) => b.length - a.length);
+  return uniq.length ? new RegExp(`(${uniq.map(esc).join("|")})`, "gi") : null;
+}
+
+/** Paper text with reference numbers (⟦1,2⟧ from the builder) shown small and key words underlined. Styling only: the words are unchanged. */
+function PaperPara({ text, re, seen }: { text: string; re: RegExp | null; seen: Set<string> }) {
   const parts = text.split(/⟦([^⟧]*)⟧/);
-  return <p>{parts.map((t, i) => (i % 2 ? <sup key={i} className="ps-ref">{t}</sup> : <Fragment key={i}>{t}</Fragment>))}</p>;
+  return (
+    <p>
+      {parts.map((t, i) => {
+        if (i % 2) return <sup key={i} className="ps-ref">{t}</sup>;
+        if (!re) return <Fragment key={i}>{t}</Fragment>;
+        return (
+          <Fragment key={i}>
+            {t.split(re).map((u, j) => {
+              if (j % 2 === 0) return u;
+              const k = norm(u);
+              if (seen.has(k)) return u; // underline the first time only
+              seen.add(k);
+              return <mark key={j} className="ps-u">{u}</mark>;
+            })}
+          </Fragment>
+        );
+      })}
+    </p>
+  );
 }
 
 function Tree({ node, top = true }: { node: TreeNode; top?: boolean }) {
@@ -95,13 +129,14 @@ export default function PaperStudy({ study }: { study: PS }) {
       {study.blocks.map((b, i) => {
         const paras = b.paras.map((id) => byId.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
         const sec = secs[i];
+        const re = termsFor(b.points, b.marks, paras.map((p) => p.text).join(" "));
         const showSec = i === 0 || sec !== secs[i - 1];
         return (
           <section key={i} className={`ps-row${mode === "study" ? " only" : ""}`}>
             {mode === "both" && (
               <div className="ps-paper">
                 {showSec && <h4 className="ps-sec">{sec}</h4>}
-                {paras.map((p) => <PaperPara key={p.id} text={p.text} />)}
+                {(() => { const seen = new Set<string>(); return paras.map((p) => <PaperPara key={p.id} text={p.text} re={re} seen={seen} />); })()}
               </div>
             )}
             <aside className="ps-study">
