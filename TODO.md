@@ -356,6 +356,13 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       Cochrane update, PMID 43205459, 18 Dec; multiple micronutrients vs iron in pregnancy, LMICs), `u-20261225-rehydration`
       (Rezaei 2026, Sports Med, PMID 43179389, 12 Dec; post-exercise drink composition, with check). Alcohol cohort again left
       out (22 Dec decision). No new-episode clips this run (chapter times not verified).
+- [x] 29 Dec 2026 update run: 4 new (PubMed E-utilities). `u-20261229-peanut-gi` (Bhupathiraju 2026, Am J Clin Nutr, PMID 43228351,
+      22 Dec; 30 g roasted peanut powder and the GI of 19 Indian starchy dishes, MDRF Chennai crossover), `u-20261229-heavy-practice`
+      (Hammert 2026, Med Sci Sports Exerc RCT, PMID 43217809, 18 Dec; high vs low load vs extra 1RM test, with check),
+      `u-20261229-sweet-taste` (Appleton 2026, Am J Clin Nutr SR/MA, PMID 43223738, 14 Dec; sweet taste exposure and later
+      preference, industry funding flagged, with check), `u-20261229-cancer-activity` (Bates-Fraser 2026, Med Sci Sports Exerc,
+      six pooled cohorts, PMID 43243550, 22 Dec; activity after breast/colon/prostate cancer, confounding flagged). Left out:
+      2026 ACC/AHA primary prevention guideline (PMID 43170459; abstract has no numbers, full text not checked this run).
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [x] Clip timeline (19 Dec, Arun asked): clips now show their own bar, 0:00 → 1:00, instead of the whole video's timeline.
       `src/components/nuggets/ClipPlayer.tsx` (YouTube API with controls hidden; tap to pause/play, drag to move within the
