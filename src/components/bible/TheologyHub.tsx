@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SiteTopBar } from "@/components/site/SiteParts";
 import BibleCard from "@/components/bible/BibleCard";
+import YearCard from "@/components/bible/YearCard";
 
 /** Theology section: one home for faith study. Starts with Bible Study. */
 export default function TheologyHub() {
@@ -26,7 +27,7 @@ export default function TheologyHub() {
           <span><b>Daily devotions</b><span className="muted"> · Coffee with God: one podcast per day’s passage</span></span>
           <span className="faint">open →</span>
         </Link>
-        <div className="courses"><BibleCard /></div>
+        <div className="courses"><YearCard /><BibleCard /></div>
       </main>
     </>
   );

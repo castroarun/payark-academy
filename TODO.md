@@ -498,6 +498,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ## Bible in a Year, 27 Dec 2026
 - [x] Options researched (Bible Recap, Fr. Mike's Bible in a Year, Daily Audio Bible, M'Cheyne + Carson, BibleProject); Arun chose The Bible Recap's order.
 - [x] Module `/bible/year` + Day 1 (Genesis 1–3): study (warm-up, notes beside 26 verses, 6 study sections, 6 Hebrew words, 12 cross references, BibleProject video, 6-question quiz, reflect) and a Mira-and-Joel episode "Where are you?".
+- [x] 29 Dec: Arun couldn't find it (the dashboard only showed the Bible Study card, pointing to Acts). Added a Bible in a Year card (YearCard.tsx, its own drawn cover) on the dashboard and Theology page, and a link on the Bible Study home.
 - [ ] Arun's review of Day 1, then Days 2+ (check each day's readings on the Recap's plan first). Mixed-book days need YearDayView to show more than one reading.
 
 ## Quiz options rewrite, all modules (27 Dec 2026)

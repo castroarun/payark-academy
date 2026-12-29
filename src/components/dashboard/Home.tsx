@@ -9,6 +9,7 @@ import Course from "./CourseCard";
 import ResearchCard from "@/components/research/ResearchCard";
 import BloodworkCard from "@/components/bloodwork/BloodworkCard";
 import BibleCard from "@/components/bible/BibleCard";
+import YearCard from "@/components/bible/YearCard";
 import NuggetsBanner from "@/components/nuggets/NuggetsBanner";
 import DojoBanner from "@/components/dojo/DojoBanner";
 
@@ -115,6 +116,7 @@ export default function Home({ name }: { name: string }) {
             <Link href="/theology" className="faint" style={{ fontSize: 13 }}>Bible study, two chapters a day, in depth</Link>
           </div>
           <div className="courses">
+            <YearCard />
             <BibleCard />
           </div>
         </section>
