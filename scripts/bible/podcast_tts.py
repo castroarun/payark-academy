@@ -13,8 +13,8 @@ parts_in = [{"text": t.strip(), "speechMetadata": {"speaker": w.strip()}} for w,
 if "3.8" not in model: parts_in = [{"text": prompt}]
 body = {"contents": [{"parts": parts_in}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
-            {"speaker": "Mira", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("V_MIRA", "Aoede")}}},
-            {"speaker": "Joel", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("V_JOEL", "Puck")}}}]}}}}
+            {"speaker": "Mira", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("V_MIRA", "Sulafat")}}},
+            {"speaker": "Joel", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("V_JOEL", "Charon")}}}]}}}}
 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                              data=json.dumps(body).encode(), headers={"content-type": "application/json", "x-goog-api-key": key})
 try:

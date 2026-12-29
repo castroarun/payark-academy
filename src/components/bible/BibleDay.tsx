@@ -10,6 +10,7 @@ import { XrefContext, verseText } from "@/components/bible/Passage";
 import Scripture, { COLORS, RefQuotes } from "@/components/bible/Scripture";
 import { findRefs } from "@/lib/bible-refs";
 import Podcast from "@/components/bible/Podcast";
+import ListenNotes from "@/components/bible/ListenNotes";
 import type { Podcast as PodcastEp } from "@/data/bible/podcast";
 import type { BibleStudy } from "@/data/bible/types";
 import { BIBLE, podcastFor, bookById, chaptersForDay, dayHref, dayKey, dayLabel, daysInBook, studyFor } from "@/data/bible";
@@ -53,6 +54,8 @@ export interface DayCtx {
   href: string;
   prev?: { href: string; label: string };
   next?: { href: string; label: string; long: string };
+  /** Bible in a Year: notes sit under the podcast, so no Read or Words & links tabs (Arun, 29 Dec 2026) */
+  notesUnderPodcast?: boolean;
 }
 
 function bookCtx(bookId: string, day: number): DayCtx {
@@ -91,7 +94,11 @@ export default function BibleDay({ bookId, day, plan }: { bookId?: string; day?:
     });
     go(0);
   };
-  const next = (t: Tab, text: string) => <div><button type="button" className="btn primary" onClick={() => { setTab(t); window.scrollTo({ top: 0 }); }}>Next: {text} <Icon d={ICONS.arrow} /></button></div>;
+  const hidden = (t: Tab) => Boolean(ctx.notesUnderPodcast && episode?.links && (t === "read" || t === "words"));
+  const next = (t0: Tab, text0: string) => {
+    const [t, text] = hidden(t0) ? (t0 === "read" ? (["study", "Study"] as const) : (["watch", "Watch"] as const)) : ([t0, text0] as const);
+    return <div><button type="button" className="btn primary" onClick={() => { setTab(t); window.scrollTo({ top: 0 }); }}>Next: {text} <Icon d={ICONS.arrow} /></button></div>;
+  };
 
   return (
     <>
@@ -114,14 +121,14 @@ export default function BibleDay({ bookId, day, plan }: { bookId?: string; day?:
         {study && <p className="bb-hook">{study.hook}</p>}
 
         <div className="tabs" role="tablist" aria-label="Steps for today">
-          {TABS.filter((t) => t.id !== "listen" || episode).map((t) => {
+          {TABS.filter((t) => (t.id !== "listen" || episode) && !hidden(t.id)).map((t) => {
             const done = (t.id === "warmup" && study?.warmup.every((q) => rec.warmup[q.id] !== undefined)) || (t.id === "read" && rec.readAt) || (t.id === "quiz" && quizDone) || (t.id === "reflect" && Object.values(rec.reflect).some((v) => v.trim()));
             return <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}{done ? " ✓" : ""}</button>;
           })}
         </div>
 
         <div role="tabpanel" className="rl-panel">
-          {tab === "listen" && episode && <Podcast ep={episode} subtitle={label} />}
+          {tab === "listen" && episode && <Podcast ep={episode} subtitle={label} below={ctx.notesUnderPodcast && study && episode.links ? (cur, seekLine) => <ListenNotes ep={episode} study={study} bookId={ctx.bookId} bookName={book.name} cur={cur} seekLine={seekLine} /> : undefined} />}
           {tab === "warmup" && (study ? (
             <div className="stack" style={{ gap: 16 }}>
               <p className="muted" style={{ fontSize: 14 }}>Before you read: guess. Not scored. It wakes up the questions the chapters answer.</p>

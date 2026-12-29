@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Podcast as Ep } from "@/data/bible/podcast";
 
 // ─────────────────────────────────────────────────────────────
@@ -15,7 +15,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).p
 const clean = (t: string) => t.replace(/\[[^\]]*\]\s*/g, "");
 const getPos = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
 
-export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) {
+export default function Podcast({ ep, subtitle, below }: { ep: Ep; subtitle: string; below?: (cur: number, seekLine: (i: number) => void) => ReactNode }) {
   const audio = useRef<HTMLAudioElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const [t, setT] = useState(0);
@@ -55,6 +55,7 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
   }, [cur]);
 
   const seek = (s: number) => { const a = audio.current; if (!a) return; a.currentTime = Math.max(0, Math.min(dur, s)); setT(a.currentTime); };
+  const seekLine = (i: number) => { seek(ep.audio.starts[i] ?? 0); const a = audio.current; if (a && a.paused) void a.play(); };
   const toggle = () => { const a = audio.current; if (!a) return; if (a.paused) void a.play(); else a.pause(); };
 
   return (
@@ -96,8 +97,19 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
         </div>
       </div>
 
-      <p className="ls-note">Plays with the screen off. The script follows along in the box below; tap a line to jump there (times are approximate).</p>
+      {below && below(cur, seekLine)}
 
+      {below ? <details className="ls-full"><summary>Full transcript</summary>{script()}</details> : (
+        <>
+          <p className="ls-note">Plays with the screen off. The script follows along in the box below; tap a line to jump there (times are approximate).</p>
+          {script()}
+        </>
+      )}
+    </div>
+  );
+
+  function script() {
+    return (
       <ol className="ls-script" ref={listRef}>
         {ep.lines.map((l, k) => (
           <li key={k} data-i={k} className={k === cur ? "on" : ""}>
@@ -108,8 +120,8 @@ export default function Podcast({ ep, subtitle }: { ep: Ep; subtitle: string }) 
           </li>
         ))}
       </ol>
-    </div>
-  );
+    );
+  }
 }
 
 /** The animation: two hosts; the one speaking now grows, glows and has moving sound bars. The caption is the

@@ -510,3 +510,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Arun: 21 min too long for Genesis 1–3; length should follow the content, no fixed minutes per chapter. Day 1 script cut to ~2,300 words: 12:42 (Aoede/Puck). Cut: literal-days debate, sun/moon aside, toledot, two-accounts debate, Eden-priest detail, the end summary (all still in the Study tab).
 - [x] Two samples sent for his choice: A = current voices (Aoede for Mira, Puck for Joel), B = Sulafat and Charon (13:36). App has A for now.
 - [ ] His pick of voices; then use them for all new episodes.
+
+### Bible in a Year: notes under the podcast, new voices (29 Dec 2026)
+- Arun didn't want the Read page. For Year days the Read and Words & links tabs are gone; under the player, `ListenNotes`
+  shows only the verse notes, Hebrew words and cross references the hosts discuss (`links` in `dayNNN-podcast.ts`),
+  each group with a ▶ time; the group being discussed is highlighted; full transcript folded under the player;
+  notes not discussed sit in a closed "Other notes" box. Next buttons skip the removed tabs.
+- Voices: he chose Sample B. Sulafat (Mira) and Charon (Joel) are now the defaults in `podcast_tts.py`; Day 1 audio redone (13:36).
+- Every new Year day needs a `links` list in its podcast file (line → notes/words/xrefs).

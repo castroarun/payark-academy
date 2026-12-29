@@ -8,9 +8,15 @@
 
 export interface PodcastLine { who: "Mira" | "Joel"; text: string }
 
+/** What's being discussed from a given line on: the verse notes ("c:v"), key words (translit) and cross references
+ *  shown under the player while that part plays (Bible in a Year, Arun 29 Dec 2026). */
+export interface PodcastLink { line: number; notes?: string[]; words?: string[]; xrefs?: string[] }
+
 export interface Podcast {
   dayId: string;
   title: string;
   audio: { src: string; seconds: number; starts: number[] };
   lines: PodcastLine[];
+  /** Optional: notes, words and cross references tied to the line where the hosts discuss them */
+  links?: PodcastLink[];
 }

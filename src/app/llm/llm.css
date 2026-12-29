@@ -1344,3 +1344,26 @@ html[data-llm-theme="dark"] .llm .ps-band:nth-child(2) { background: #14532d; } 
 .llm .ps-chat-ask { display: flex; flex-direction: column; gap: 6px; }
 .llm .ps-chat-ask textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; }
 .llm .ps-chat-err { font-size: 13px; color: #b91c1c; }
+
+/* Bible in a Year: notes under the podcast (components/bible/ListenNotes.tsx) */
+.llm .ln { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.llm .ln-h { font-size: 16px; margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.llm .ln-h span { font-size: 12px; font-weight: 400; color: var(--l-muted); }
+.llm .ln-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.llm .ln-group { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; border: 1px solid var(--l-border); border-radius: 12px; padding: 10px 12px; background: var(--l-surface); transition: border-color .2s, box-shadow .2s; }
+.llm .ln-group.on { border-color: #b45309; box-shadow: 0 0 0 2px #b4530933; }
+.llm .ln-jump { border: 0; background: none; padding: 0; cursor: pointer; align-self: start; color: var(--l-muted); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+.llm .ln-group.on .ln-jump { color: #b45309; font-weight: 600; }
+.llm .ln-body { display: flex; flex-direction: column; gap: 10px; }
+.llm .ln-ref { font-size: 12px; font-weight: 600; color: var(--l-muted); margin-bottom: 2px; }
+.llm .ln-heb { font-size: 18px; font-weight: 400; color: inherit; }
+.llm .ln-verse { font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.6; margin: 0 0 4px; padding-left: 10px; border-left: 3px solid #f6c945; }
+.llm .ln-word { background: #f5f3ff; border-radius: 8px; padding: 8px 10px; }
+.llm .ln-xref { background: var(--l-surface-2); border-radius: 8px; padding: 8px 10px; }
+html[data-llm-theme="dark"] .llm .ln-word { background: #2e2650; }
+.llm .ln-body .rl-md { font-size: 14px; }
+.llm .ln-other, .llm .ls-full { border: 1px solid var(--l-border); border-radius: 12px; padding: 10px 12px; }
+.llm .ln-other summary, .llm .ls-full summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.llm .ls-full { margin-top: 10px; }
+.llm .ls-full .ls-script { margin-top: 10px; }
+@media (max-width: 600px) { .llm .ln-group { grid-template-columns: 1fr; gap: 4px; } }

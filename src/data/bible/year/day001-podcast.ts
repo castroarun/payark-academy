@@ -1,12 +1,46 @@
 import type { Podcast } from "../podcast";
 
 // Bible in a Year, Day 1 (Genesis 1–3): Mira and Joel. Cut 29 Dec 2026 (Arun: 21 min too long for these chapters;
-// length follows the content, not a fixed minutes-per-chapter). The 21-min version is in git history. Facts as in day001.ts (sources there). Verse quotes from the WEB.
+// length follows the content, not a fixed minutes-per-chapter). Voices: Sulafat (Mira) and Charon (Joel), his pick 29 Dec. The 21-min version is in git history. Facts as in day001.ts (sources there). Verse quotes from the WEB.
 
 export const YEAR_1_PODCAST: Podcast = {
   dayId: "year-1",
   title: "Where are you?",
-  audio: { src: "/audio/bible/year-001.mp3", seconds: 762, starts: [0.0, 5.68, 13.69, 18.7, 30.05, 35.39, 52.42, 56.76, 68.12, 70.45, 82.14, 83.48, 97.5, 108.52, 114.2, 117.87, 129.22, 130.89, 145.25, 149.26, 160.61, 161.28, 180.98, 183.31, 196.0, 197.34, 213.03, 214.7, 230.41, 234.02, 248.14, 257.99, 273.75, 275.07, 285.25, 288.53, 300.35, 318.08, 323.34, 323.99, 331.87, 350.92, 355.84, 364.38, 368.32, 383.1, 387.37, 402.47, 409.04, 410.68, 422.5, 426.77, 437.61, 439.25, 449.1, 450.74, 467.51, 470.76, 482.14, 484.42, 500.35, 519.86, 522.79, 525.72, 528.32, 544.9, 559.54, 560.84, 566.69, 567.67, 581.65, 582.95, 599.53, 602.78, 609.29, 610.59, 634.0, 637.58, 650.59, 652.54, 677.58, 681.8, 694.51, 696.14, 710.86, 729.5, 736.04, 738.0, 755.0, 760.89] },
+  audio: { src: "/audio/bible/year-001.mp3", seconds: 816, starts: [0.0, 5.98, 14.42, 19.69, 31.65, 37.28, 55.21, 59.78, 71.74, 74.2, 86.51, 87.91, 102.68, 114.29, 120.27, 124.13, 136.09, 137.85, 152.97, 157.19, 169.15, 169.85, 190.6, 193.06, 206.42, 207.83, 224.36, 226.11, 242.64, 246.59, 262.04, 272.82, 290.06, 291.5, 302.64, 306.23, 319.16, 338.56, 344.31, 345.03, 353.65, 374.49, 379.88, 389.22, 393.53, 409.7, 414.37, 430.89, 438.08, 439.88, 452.81, 457.48, 469.34, 471.13, 481.91, 483.71, 502.02, 505.53, 517.8, 520.26, 537.44, 558.48, 561.64, 564.79, 567.6, 585.48, 601.26, 602.67, 608.98, 610.03, 625.11, 626.51, 644.4, 647.91, 654.92, 656.32, 681.57, 685.43, 699.46, 701.56, 728.56, 733.12, 746.8, 748.48, 763.57, 782.69, 789.39, 791.41, 808.85, 814.88] },
+  // Line numbers (0-based) where each note, word or cross reference is discussed; shown under the player.
+  links: [
+    { line: 4, notes: ["1:1"], xrefs: ["John 1:1-3"] },
+    { line: 5, words: ["bara"] },
+    { line: 7, notes: ["1:2"], xrefs: ["Psalm 104:30"] },
+    { line: 9, words: ["tohu wa-bohu"] },
+    { line: 15, notes: ["1:31"] },
+    { line: 17, notes: ["1:26"] },
+    { line: 21, words: ["tselem"] },
+    { line: 23, notes: ["1:27"], xrefs: ["Psalm 8:4-6", "Colossians 1:15-16"] },
+    { line: 25, notes: ["1:28"] },
+    { line: 29, notes: ["2:3"], xrefs: ["Exodus 20:11", "Hebrews 4:9-10"] },
+    { line: 30, notes: ["2:4"] },
+    { line: 31, notes: ["2:7"] },
+    { line: 33, words: ["adam / adamah"] },
+    { line: 35, notes: ["2:15"] },
+    { line: 36, notes: ["2:17"] },
+    { line: 39, notes: ["2:18"] },
+    { line: 40, words: ["ezer"] },
+    { line: 43, notes: ["2:23"] },
+    { line: 44, notes: ["2:24"], xrefs: ["Matthew 19:4-6"] },
+    { line: 46, notes: ["2:25"], words: ["arummim / arum"] },
+    { line: 51, notes: ["3:1"] },
+    { line: 53, xrefs: ["Revelation 12:9"] },
+    { line: 57, notes: ["3:3"] },
+    { line: 60, notes: ["3:6"] },
+    { line: 65, notes: ["3:7"] },
+    { line: 67, notes: ["3:9"] },
+    { line: 73, notes: ["3:12"] },
+    { line: 75, xrefs: ["Romans 5:12", "1 Corinthians 15:22"] },
+    { line: 77, notes: ["3:15"], xrefs: ["Romans 16:20"] },
+    { line: 81, notes: ["3:21"] },
+    { line: 84, notes: ["3:24"], xrefs: ["Revelation 22:1-3"] },
+  ],
   lines: [
       { who: "Joel", text: "Mira, quick question before we open the Bible. What's the first question God ever asks in it?" },
       { who: "Mira", text: "[laughs] It's smaller than you'd think. Three words. \"Where are you?\" By the end of today, I think you'll see why it matters so much." },
