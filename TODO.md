@@ -505,3 +505,8 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] Arun: "B, C and D look too far from reality… options should be convincing… for the entire academy." Rule added to CLAUDE.md; `scripts/quizcheck.py` added.
 - [x] Rewritten: Research Lab Days 1–12 (65 Qs, 69 options), Bible Study Ecclesiastes (36 Qs) and Acts (12), Bible in a Year Day 1 (7), Bytes checks (4 options), Bloodwork (12 options). Originals in work/orig/quiz-before (session only) and git history.
 - [ ] Practice (INFS CPT bank, 321+ Qs; quizcheck flags ~190) and Payments M01 (50 Qs, right answer usually longest): next, in batches by module.
+
+## Bible in a Year: episode length and voices, 29 Dec 2026
+- [x] Arun: 21 min too long for Genesis 1–3; length should follow the content, no fixed minutes per chapter. Day 1 script cut to ~2,300 words: 12:42 (Aoede/Puck). Cut: literal-days debate, sun/moon aside, toledot, two-accounts debate, Eden-priest detail, the end summary (all still in the Study tab).
+- [x] Two samples sent for his choice: A = current voices (Aoede for Mira, Puck for Joel), B = Sulafat and Charon (13:36). App has A for now.
+- [ ] His pick of voices; then use them for all new episodes.
