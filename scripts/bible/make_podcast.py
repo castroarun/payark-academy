@@ -36,3 +36,10 @@ secs = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "f
 s = re.sub(r"seconds: [\d.]+, starts: \[[^\]]*\]", f"seconds: {secs}, starts: {json.dumps(starts)}", s, count=1)
 open(ts, "w").write(s)
 print(f"{out}: {secs}s, {len(lines)} lines")
+
+# Start times above are estimated inside each request; measure them from the audio instead (Arun, 31 Dec 2026:
+# the caption didn't match the voice). Needs faster-whisper; skipped with a note if it isn't installed.
+try:
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "align_starts.py"), ts, out], check=True)
+except Exception as e:  # noqa: BLE001
+    print("align_starts skipped:", e)

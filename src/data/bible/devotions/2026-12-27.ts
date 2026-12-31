@@ -24,7 +24,7 @@ export const DEVOTION_2026_12_27: Devotion = {
   podcast: {
     dayId: "devotion-2026-12-27",
     title: "Ask the animals",
-    audio: { src: "/audio/bible/devotion-2026-12-27.mp3", seconds: 437, starts: [0.0, 12.43, 18.65, 30.6, 40.16, 43.51, 57.38, 60.25, 77.46, 79.85, 104.24, 112.36, 134.23, 137.62, 146.09, 151.59, 170.22, 176.57, 195.2, 197.32, 203.24, 205.36, 222.3, 226.11, 242.62, 246.78, 260.15, 271.84, 274.76, 296.48, 301.5, 314.44, 317.37, 327.81, 334.07, 342.01, 349.53, 372.85, 383.58, 388.95, 392.3, 430.53, 432.55] },
+    audio: { src: "/audio/bible/devotion-2026-12-27.mp3", seconds: 437, starts: [0.0, 13.01, 18.87, 30.09, 39.87, 43.89, 55.33, 60.17, 77.07, 80.15, 104.25, 115.13, 133.69, 137.49, 146.97, 153.37, 172.05, 178.37, 197.05, 202.12, 207.12, 210.55, 226.77, 229.71, 242.55, 247.83, 261.89, 272.95, 277.41, 298.97, 303.95, 315.83, 318.17, 328.23, 334.21, 342.99, 350.05, 372.55, 379.35, 383.39, 387.79, 426.37, 432.74] },
     lines: [
       { who: "Joel", text: "[curious] Mira, today's reading pairs two passages that are, what, a thousand pages apart? The first two verses of the Bible, and a few verses from Job." },
       { who: "Mira", text: "Genesis one, verses one and two. And Job twelve, verses seven to ten." },

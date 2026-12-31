@@ -527,3 +527,9 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - 31 Dec: on screens 1000px and wider the Listen tab is side by side (Arun): player + folded transcript on the left,
   kept in view; notes on the right in their own scroll box that follows the note being discussed. Phone stays stacked.
 - Every new Year day needs a `links` list in its podcast file (line → notes/words/xrefs).
+
+### Podcast captions match the voice (31 Dec 2026)
+- Arun: the caption at 5:11 of Genesis 1–3 didn't match the voice. Line times inside each TTS request were estimated
+  (up to 16 s off). New `scripts/bible/align_starts.py <ts> <mp3>` measures them from the audio (faster-whisper base.en
+  word timestamps, matched to the script); `make_podcast.py` now runs it at the end. Re-timed: Year Day 1, Acts Day 2,
+  devotions 26 and 27 Dec. Originals in work/orig (*.pre-align).
