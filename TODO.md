@@ -524,4 +524,6 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   each group with a ▶ time; the group being discussed is highlighted; full transcript folded under the player;
   notes not discussed sit in a closed "Other notes" box. Next buttons skip the removed tabs.
 - Voices: he chose Sample B. Sulafat (Mira) and Charon (Joel) are now the defaults in `podcast_tts.py`; Day 1 audio redone (13:36).
+- 31 Dec: on screens 1000px and wider the Listen tab is side by side (Arun): player + folded transcript on the left,
+  kept in view; notes on the right in their own scroll box that follows the note being discussed. Phone stays stacked.
 - Every new Year day needs a `links` list in its podcast file (line → notes/words/xrefs).

@@ -1367,3 +1367,14 @@ html[data-llm-theme="dark"] .llm .ln-word { background: #2e2650; }
 .llm .ls-full { margin-top: 10px; }
 .llm .ls-full .ls-script { margin-top: 10px; }
 @media (max-width: 600px) { .llm .ln-group { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Bible in a Year Listen tab, side by side on wide screens (Arun, 31 Dec 2026): player left and kept in view,
+   notes right in their own scroll box. Stacked below 1000px. */
+.llm .ls-split { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 1000px) {
+  .llm .ls-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .llm .ls-split .ls-left { position: sticky; top: 84px; }
+  .llm .ls-split .ln { margin-top: 0; }
+  .llm .ls-split .ln-list { position: relative; max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 4px; }
+  .llm .ls-split .ls-full .ls-script { max-height: calc(100vh - 560px); min-height: 160px; }
+}

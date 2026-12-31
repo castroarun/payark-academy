@@ -59,7 +59,8 @@ export default function Podcast({ ep, subtitle, below }: { ep: Ep; subtitle: str
   const toggle = () => { const a = audio.current; if (!a) return; if (a.paused) void a.play(); else a.pause(); };
 
   return (
-    <div className="ls">
+    <div className={below ? "ls ls-split" : "ls"}>
+      <div className="ls-left">
       <div className="ls-player">
         <div className="ls-top">
           <div>
@@ -97,14 +98,15 @@ export default function Podcast({ ep, subtitle, below }: { ep: Ep; subtitle: str
         </div>
       </div>
 
-      {below && below(cur, seekLine)}
-
       {below ? <details className="ls-full"><summary>Full transcript</summary>{script()}</details> : (
         <>
           <p className="ls-note">Plays with the screen off. The script follows along in the box below; tap a line to jump there (times are approximate).</p>
           {script()}
         </>
       )}
+      </div>
+
+      {below && <div className="ls-right">{below(cur, seekLine)}</div>}
     </div>
   );
 
