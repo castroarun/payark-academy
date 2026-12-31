@@ -533,3 +533,13 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   (up to 16 s off). New `scripts/bible/align_starts.py <ts> <mp3>` measures them from the audio (faster-whisper base.en
   word timestamps, matched to the script); `make_podcast.py` now runs it at the end. Re-timed: Year Day 1, Acts Day 2,
   devotions 26 and 27 Dec. Originals in work/orig (*.pre-align).
+
+### Bible in a Year: Days 2–3 and the nightly writer (31 Dec 2026)
+- Arun saw only Day 1. Written: Day 2 Genesis 4–7 ("Sin at the door", 16:42) and Day 3 Genesis 8–11 ("God remembered", 12:40),
+  readings checked on the Recap's YouVersion plan (Day 4 = Job 1–5, Day 5 = Job 6–9). Audio on gemini-3.8 (9 of the day's 10
+  free requests), Sulafat/Charon, re-timed from the audio. Script sources in scripts/bible/year/dayNNN.txt → scripts/bible/txt2ts.py.
+- Assumed calendar: Day N = N Jan 2027 (to confirm with Arun).
+- Scheduled task "Bible in a Year: next days" (daily 20:33 IST, trig_01TQpUNUjh82Xj3xHAsp8Yho) writes days up to two ahead of
+  tomorrow (max 2 per run). Its cloud runs have no Gemini key, so they publish study only and leave the episode script for
+  audio later; Gemini's free tier ends today, so audio from 1 Jan needs Arun's decision on the paid tier.
+- Video length can be "" (Watch tab hides it).

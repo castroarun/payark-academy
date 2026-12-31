@@ -224,7 +224,7 @@ export default function BibleDay({ bookId, day, plan }: { bookId?: string; day?:
                   <div className="bb-video">
                     <iframe src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?rel=0`} title={v.title} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
                   </div>
-                  <p><b>{v.title}</b> <span className="faint">· {v.channel} · {v.length}</span></p>
+                  <p><b>{v.title}</b> <span className="faint">· {v.channel}{v.length ? ` · ${v.length}` : ""}</span></p>
                   <p className="muted" style={{ fontSize: 14 }}>{v.note}</p>
                 </section>
               ))}
