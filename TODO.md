@@ -434,6 +434,7 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 - [x] (21 Dec) Recommended shelf, first run: added fWOGR_HnBjk, GXNq1Vs3cFw, F84aoIU0aiw, WBllzAb_vAk, HN6WlO4T2zo.
 - [x] (24 Dec) Recommended shelf: added -vQV9JGJ0K8, T16Mdbo2kXA, 4TzMY9OLf1I, VJGDLnjsBzk (cholesterol guideline, back pain, sarcopenia, blood pressure).
 - [x] (28 Dec) Recommended shelf: added 3noH7CIZ6dE, UmBxhDDH7Rk, fNbHYCBWxtg (Christopher Gardner nutrition lecture, Brad Schoenfeld on muscle growth, William Kraemer on training for women and menopause). Only 3: several other finds had unverifiable speakers or seller channels.
+- [x] (31 Dec) Recommended shelf: added ZkPbh4K2P4w, glLlePEHpEM, lw4D-f1C7DE (JoAnn Manson on menopause and hormone therapy, Katy Milkman on behaviour change, Russell Foster on light, body clock and sleep). Skipped finds with unconfirmed speakers or re-uploads.
 - [ ] Possible next: phone notifications for new uploads (needs web push), durations and search by name (YouTube Data API
       key, his choice), transcripts for Ask Claude.
 - [x] Posters library mockups (20 Dec): https://claude.ai/artifact/5QpD8ZyZjAxkbqV37NfpHj (P1 library with topics,
