@@ -543,3 +543,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   tomorrow (max 2 per run). Its cloud runs have no Gemini key, so they publish study only and leave the episode script for
   audio later; Gemini's free tier ends today, so audio from 1 Jan needs Arun's decision on the paid tier.
 - Video length can be "" (Watch tab hides it).
+
+### Research Lab: Day 7 paper + study (31 Dec 2026)
+- Arun on Day 7 asked why the paper wasn't inside the app as on Day 6. Built Day 7 (Momma 2022, PMC9209691, CC BY 4.0):
+  `papertext/PMC9209691.ts` (generated), `study/day07.ts` (26 blocks, every paragraph but the Conclusion, which repeats p39/p45).
+  Trees show RR with 95% CI, studies, people, P, I² and certainty; tree visual now takes `nullAt` ("1" for RR legends).
+  Contradictions pointed out: study counts in p17 (12+2+3 = 17 vs 16 studies); heterogeneity "not explained" by exposure
+  assessment (p20, p28) vs "partially explained" (p44). Reverse causation flagged as not discussed.
+- Order changed: next Days 8–12 (he's reading them now), then 13+.

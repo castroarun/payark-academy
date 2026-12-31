@@ -74,7 +74,7 @@ function Visual({ v }: { v: StudyVisual }) {
     return (
       <div className="ps-tree">
         <Tree node={v.root} />
-        {v.legend && <div className="ps-legend"><span><i className="sig" /> 95% CI clear of 0</span><span><i className="ns" /> crosses or touches 0</span></div>}
+        {v.legend && <div className="ps-legend"><span><i className="sig" /> 95% CI clear of {v.nullAt ?? "0"}</span><span><i className="ns" /> crosses or touches {v.nullAt ?? "0"}</span></div>}
       </div>
     );
   }

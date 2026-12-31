@@ -94,7 +94,7 @@ export interface PaperText {
   paras: { id: string; sec: string; text: string }[];
 }
 
-/** A box in a results tree. tone: "sig" = 95% CI clear of 0, "ns" = CI crosses or touches 0, "base" = neutral. */
+/** A box in a results tree. tone: "sig" = 95% CI clear of the no-effect value (0 for SMD, 1 for RR), "ns" = CI crosses or touches it, "base" = neutral. */
 export interface TreeNode {
   title: string;
   /** e.g. "SMD 0.22 · 95% CI 0.15 to 0.29" */
@@ -108,7 +108,7 @@ export interface TreeNode {
 }
 
 export type StudyVisual =
-  | { kind: "tree"; root: TreeNode; legend?: boolean }
+  | { kind: "tree"; root: TreeNode; legend?: boolean; /** "no effect" value for the legend: 0 for SMD (default), 1 for RR */ nullAt?: string }
   | { kind: "funnel"; steps: { n: string; label: string }[] }
   | { kind: "scale"; unit: string; min: number; max: number; marks: { at: number; label: string; strong?: boolean }[]; bands?: { from: number; to: number; label: string }[] }
   | { kind: "table"; head: string[]; rows: string[][] };

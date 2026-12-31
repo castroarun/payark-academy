@@ -70,7 +70,7 @@ Categories (dashboard tabs): `src/data/categories.ts`. Health courses sit under 
    each block the study (`src/data/research/study/dayNN.ts`, `components/research/PaperStudy.tsx`): a tag, bullets with key
    words in bold, and a tree / funnel / scale / table wherever numbers have a shape. Trees show SMD, 95% CI, trials, P and
    certainty in every box. Paragraphs that only repeat are left out whole (listed in `repeats`); with CC BY-NC-ND papers
-   never trim inside a paragraph. Contradictions inside a paper are pointed out, not smoothed over. Day 6 is the first.
+   never trim inside a paragraph. Contradictions inside a paper are pointed out, not smoothed over. Days 6 and 7 done (31 Dec); do Days 8–12 next, he's reading them now. Trees with risk ratios use `nullAt: "1"`.
    Each study card has "Ask Claude about this block" (`BlockChat.tsx`, `/api/research/chat` with a `block` focus); every question and answer is kept per day and block in `payark-research-blockchat-v1`.
 
 ### Bible Study (Theology), in Arun's words (19 Dec 2026)

@@ -1,4 +1,5 @@
 import type { DayMaterial } from "../types";
+import { DAY07_STUDY } from "../study/day07";
 
 // Day 7: Momma et al. 2022, muscle-strengthening activities and risk of death and non-communicable
 // diseases (Br J Sports Med 56(13):755–763). PMID 35228201. Meta-analysis of cohort studies.
@@ -133,4 +134,5 @@ export const DAY07: DayMaterial = {
   links: [
     { title: "Day 8 next: Paluch 2022, daily steps", url: "/research/day/8", note: "Another dose-response, from pooled raw cohort data." },
   ],
+  paperStudy: DAY07_STUDY,
 };
