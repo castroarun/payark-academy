@@ -555,3 +555,6 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 
 ### Longevity & Healthspan: notes beside the video (1 Jan 2027)
 - Arun asked for the notes panel here too: `notes: true` on the HEALTHSPAN track (same NotesPanel as Podcast Lab, pause-while-writing, key `healthspan:<module id>` in My notes).
+
+### Bible in a Year: voice plan (1 Jan 2027)
+- Arun: no paid voice tier. Free Gemini TTS still worked on 1 Jan (test request OK). The evening task (no key) writes the study + episode script and registers the day without `podcast`; a morning run in the original session (06:41 IST, send_later, re-schedules itself daily) voices those days with the free quota and adds `podcast`. If Google ends the free tier, days stay study-only.
