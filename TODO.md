@@ -552,3 +552,6 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
   Contradictions pointed out: study counts in p17 (12+2+3 = 17 vs 16 studies); heterogeneity "not explained" by exposure
   assessment (p20, p28) vs "partially explained" (p44). Reverse causation flagged as not discussed.
 - Order changed: next Days 8–12 (he's reading them now), then 13+.
+
+### Longevity & Healthspan: notes beside the video (1 Jan 2027)
+- Arun asked for the notes panel here too: `notes: true` on the HEALTHSPAN track (same NotesPanel as Podcast Lab, pause-while-writing, key `healthspan:<module id>` in My notes).

@@ -246,6 +246,8 @@ export const HEALTHSPAN: Track = {
   color: "#0d9488",
   basePath: "/healthspan",
   storageKey: "payark-healthspan-progress-v1",
+  // Notes beside the video, as in Podcast Lab (Arun, 1 Jan 2027). Saved in My notes under healthspan:<module id>.
+  notes: true,
   buildLabel: "Practice",
   hardwareLabel: "Safety",
   navLabel: "Healthspan",
