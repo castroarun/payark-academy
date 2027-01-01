@@ -6,6 +6,8 @@ import { YEAR_2 } from "./day002";
 import { YEAR_2_PODCAST } from "./day002-podcast";
 import { YEAR_3 } from "./day003";
 import { YEAR_3_PODCAST } from "./day003-podcast";
+import { YEAR_4 } from "./day004";
+// Day 4 episode script is ready (day004-podcast.ts); add `podcast: YEAR_4_PODCAST` once public/audio/bible/year-004.mp3 is made.
 
 // ─────────────────────────────────────────────────────────────
 // Bible in a Year (from 27 Dec 2026, Arun's choice): the whole Bible in 365 days, following the reading order of
@@ -29,6 +31,7 @@ export const YEAR_DAYS: YearDay[] = [
   { day: 1, readings: [{ bookId: "genesis", bookName: "Genesis", chapters: [1, 2, 3] }], study: YEAR_1, podcast: YEAR_1_PODCAST },
   { day: 2, readings: [{ bookId: "genesis", bookName: "Genesis", chapters: [4, 5, 6, 7] }], study: YEAR_2, podcast: YEAR_2_PODCAST },
   { day: 3, readings: [{ bookId: "genesis", bookName: "Genesis", chapters: [8, 9, 10, 11] }], study: YEAR_3, podcast: YEAR_3_PODCAST },
+  { day: 4, readings: [{ bookId: "job", bookName: "Job", chapters: [1, 2, 3, 4, 5] }], study: YEAR_4 },
 ];
 
 export const yearDay = (d: number) => YEAR_DAYS.find((x) => x.day === d);

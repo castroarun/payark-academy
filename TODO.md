@@ -559,5 +559,11 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 ### Bible in a Year: voice plan (1 Jan 2027)
 - Arun: no paid voice tier. Free Gemini TTS still worked on 1 Jan (test request OK). The evening task (no key) writes the study + episode script and registers the day without `podcast`; a morning run in the original session (06:41 IST, send_later, re-schedules itself daily) voices those days with the free quota and adds `podcast`. If Google ends the free tier, days stay study-only.
 
+### Bible in a Year: Day 4 (1 Jan 2027, evening run)
+- Written: Day 4 Job 1–5 ("For nothing? Job loses everything"), readings checked on the Recap's YouVersion plan. Job's WEB text added
+  (`text/job.ts`, all 1,070 verses, registered in TEXT). Study published without `podcast`; episode script ready
+  (`scripts/bible/year/day004.txt` → `day004-podcast.ts`, ~2,450 words, about 15 min). Audio pending (no Gemini key here): the morning
+  run should voice it and add `podcast: YEAR_4_PODCAST` in year/index.ts. Day 5 (Job 6–9) is due in tomorrow evening's run.
+
 ### Video courses: video fits the window (1 Jan 2027)
 - Arun: on Longevity with the menu folded, the video was taller than his window. `.llm .video` width is now capped at (window height − 110px) × 16/9, centred, so the whole video fits on screen (all Player courses: Longevity, Podcast Lab, Mindset, LLM).
