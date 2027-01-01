@@ -363,6 +363,14 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
       preference, industry funding flagged, with check), `u-20261229-cancer-activity` (Bates-Fraser 2026, Med Sci Sports Exerc,
       six pooled cohorts, PMID 43243550, 22 Dec; activity after breast/colon/prostate cancer, confounding flagged). Left out:
       2026 ACC/AHA primary prevention guideline (PMID 43170459; abstract has no numbers, full text not checked this run).
+- [x] 1 Jan 2027 update run: 4 new (PubMed E-utilities). `u-20270101-glp1-steps` (Bhandari 2026, JAMA Netw Open, PMID 43253167,
+      1 Dec; device-measured steps after starting semaglutide/tirzepatide, All of Us matched cohort, with check),
+      `u-20270101-folate-mthfr` (Palaniyandi 2026, Am J Clin Nutr, PMID 43254335, online 29 Dec; MTHFR 677C>T and first-trimester
+      folate by folic acid dose, MIREC, with check), `u-20270101-gbd-diet` (GBD 2023 Diet Collaborators, Lancet Public Health,
+      PMID 43192594, online 15 Dec; deaths/DALYs from dietary risks, with check), `u-20270101-animal-swaps` (Zink 2026, Adv Nutr
+      SR/MA of cohorts, PMID 43223256, online 21 Dec; replacing one animal-source food with another). Left out: SMART brain
+      menopause RT pilot (BMC Med, 30 Sep; n=35 pilot), Cochrane GDM screening review (very low certainty, no conclusions).
+      No new-episode clips this run (chapter times not verified).
 - [ ] Weekly batch for upcoming Research/Podcast days (not started; the update agent covers new material only).
 - [x] Clip timeline (19 Dec, Arun asked): clips now show their own bar, 0:00 → 1:00, instead of the whole video's timeline.
       `src/components/nuggets/ClipPlayer.tsx` (YouTube API with controls hidden; tap to pause/play, drag to move within the
