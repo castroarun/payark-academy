@@ -575,3 +575,4 @@ Cross-session source of truth for pending work. Last updated: 2026-12-15. Start 
 
 ### Video courses: video fits the window (1 Jan 2027)
 - Arun: on Longevity with the menu folded, the video was taller than his window. `.llm .video` width is now capped at (window height − 110px) × 16/9, centred, so the whole video fits on screen (all Player courses: Longevity, Podcast Lab, Mindset, LLM).
+- 2 Jan 2027: Day 4 (Job 1–5) voiced in the morning run: 14:35, 3 free requests on gemini-3.8, whisper word count matches the script.
